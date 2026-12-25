@@ -5,3 +5,9 @@ onlyBuiltDependencies:
   - better-sqlite3
   - esbuild
 
+
+# Security fixes that upstream packages have not picked up yet. Remove each one
+# once `pnpm audit --prod` stays clean without it.
+overrides:
+  "css-select>domutils": "^4.1.0"
+  "@emdash-cms/gutenberg-to-portable-text>parse5": "^8.1.1"

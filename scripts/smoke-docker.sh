@@ -14,8 +14,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Production builds need R2 settings to start the CMS. Nothing here reads media,
+# so placeholders are enough.
 start() {
-  docker run -d --name "$name" -p 127.0.0.1::4321 -v "$volume:/app/data" "$image" >/dev/null
+  docker run -d --name "$name" -p 127.0.0.1::4321 -v "$volume:/app/data" \
+    -e S3_ENDPOINT=http://127.0.0.1:9 -e S3_BUCKET=placeholder \
+    -e S3_ACCESS_KEY_ID=placeholder -e S3_SECRET_ACCESS_KEY=placeholder \
+    "$image" >/dev/null
   base="http://$(docker port "$name" 4321/tcp | head -n 1)"
   for _ in $(seq 1 60); do
     if curl -fs -m 5 -o /dev/null "$base/"; then return; fi
@@ -35,6 +40,20 @@ in_db() {
   ' "$1"
 }
 
+# Pages still return 200 when the CMS fails to start, so check the log and content.
+check_cms() {
+  if docker logs "$name" 2>&1 | grep "runtime init failed"; then
+    echo "The CMS did not start" >&2
+    exit 1
+  fi
+  slug="$(in_db "SELECT slug FROM ec_posts WHERE status = 'published' LIMIT 1")"
+  html="$(curl -fs -m 15 "$base/thinking")"
+  case "$html" in
+    *"/thinking/$slug"*) ;;
+    *) echo "CMS article '$slug' is missing from /thinking" >&2; exit 1 ;;
+  esac
+}
+
 start
 for path in / /explorations /thinking /company /contact /_emdash/admin; do
   code="$(curl -s -m 15 -o /dev/null -w '%{http_code}' "$base$path")"
@@ -44,6 +63,7 @@ done
 
 posts="$(in_db 'SELECT count(*) FROM ec_posts')"
 [ "$posts" -gt 0 ] || { echo "Fresh volume was not seeded" >&2; exit 1; }
+check_cms
 in_db 'CREATE TABLE smoke_marker (id INTEGER); INSERT INTO smoke_marker VALUES (42);'
 
 docker stop "$name" >/dev/null
@@ -51,4 +71,5 @@ docker rm "$name" >/dev/null
 start
 [ "$(in_db 'SELECT id FROM smoke_marker')" = 42 ] || { echo "Data lost on redeploy" >&2; exit 1; }
 [ "$(in_db 'SELECT count(*) FROM ec_posts')" = "$posts" ] || { echo "Content changed on redeploy" >&2; exit 1; }
+check_cms
 echo "OK: seeded, serving, and data survived a redeploy"

@@ -155,4 +155,8 @@ a live deployment, either:
 - a Docker build with `scripts/smoke-docker.sh`, which checks that pages load and
   that data survives a redeploy
 
-The dependency audit only reports for now; it does not fail the build.
+The dependency audit fails the build on high or critical advisories in production
+packages.
+
+To run the browser tests locally after a Playwright update, first run
+`pnpm exec playwright install chromium`.

@@ -53,7 +53,7 @@ Not tested: the Docker image, R2 uploads, SMTP delivery, Lighthouse scores and a
 | B5 | **Simulated readings are presented as live**: "Systems Operational", "12ms", "98.4% Kernel Throughput", "400kHz BUS // ONLINE" | `Footer.astro`, `HeroNodeField.astro`, `lab.astro`, `ExplorationCard.astro` |
 | B6 | **No backup** of the SQLite database, which will hold all content and users | No script or config in the repo |
 | B7 | **No CI.** `SETUP.md` describes `.github/workflows/ci.yml`, but it isn't there | Repo root |
-| B8 | **Known security holes in dependencies**: 204 advisories in production packages, 4 critical and 83 high. The most serious is remote code execution through AVIF image optimisation in Astro 7.2.2, fixed in 7.2.8 | `pnpm audit --prod`, 25 December 2026 |
+| B8 | **Resolved 25 December 2026.** Known security holes in dependencies: 204 advisories in production packages, 4 critical and 83 high. The most serious is remote code execution through AVIF image optimisation in Astro 7.2.2, fixed in 7.2.8 | `pnpm audit --prod`, 25 December 2026 |
 
 B5 matters more than it looks. For a company whose first principle is observation, invented measurements are a credibility problem. The essays need the same check: they are credited to "SREDSOL Research" and say "our research suggests", so a named author should confirm or reword them.
 
@@ -216,11 +216,11 @@ Today `/contact` offers only an email link. Replace it with a server-side form:
 
 - Keep the database path fixed at `/app/data/emdash.db`; at startup, fail with a clear message if `DATABASE_URL` says otherwise.
 - Compress once, at Traefik. If compression stays in the app, use quality 5.
-- Add `/healthz`, which checks the database, and a Docker `HEALTHCHECK`.
+- Add `/healthz`, which checks the database, and a Docker `HEALTHCHECK`. It must also fail when the CMS doesn't start: without R2 settings, pages return 200 while the CMS runtime is down.
 - Add `.dockerignore`, run the container as a non-root user, and remove build-only packages from the image.
 - Start HSTS with a short duration and no `preload`. Extend it once every subdomain is confirmed on HTTPS.
 - Protect `/_emdash` with strong sign-in and rate limiting, and check that its keys survive a redeploy.
-- Pin the EmDash version. It is pre-1.0, so test each upgrade on staging with a copy of the database.
+- Pin the EmDash version and test each upgrade on staging with a copy of the database. Version 1.8 is out; the site runs 0.33.
 
 ### 6.5 Database changes
 
@@ -244,7 +244,8 @@ Each phase ends in a working, reviewable site. Content work runs alongside from 
 - Record the six decisions; audit the current live site
 - Add CI (lint, types, unit, build, E2E, registry), `.nvmrc` and `.dockerignore`
 - Fix the failing E2E and registry checks; tune the secret scanner, which reports 321 medium findings, including an ordinary article slug flagged as a token
-- Update dependencies to clear critical and high advisories, then make the audit a required CI check. Some come through EmDash and `astro-icon`, so they may need upstream releases or overrides
+- ~~Update dependencies to clear critical and high advisories, then make the audit a required CI check~~ Done: none critical or high remain, 3 moderate. Two temporary overrides are in `pnpm-workspace.yaml`
+- Move EmDash from 0.33 to 1.8 before Phase 2 builds the content model on it. It fixes no open advisory, but changes types and the database, so test it separately
 - Build the Docker image and deploy it to a private staging site with R2 and SMTP
 
 **Done when:** a pull request runs every check, and staging survives a redeploy with its data intact.
@@ -347,7 +348,7 @@ The last item directly supports the goal of reducing dependency on the founder.
 | Risk | Response |
 |---|---|
 | Content isn't ready | Start now, name an owner per page, and cut sections rather than publish weak ones |
-| EmDash changes before 1.0 | Pin the version, test upgrades on staging, keep regular content exports |
+| EmDash upgrades change behaviour or data | Pin the version, test upgrades on staging, keep regular content exports |
 | Single server and SQLite | Suitable for this traffic; rely on backups and tested restores. Don't run two copies of the app on one database |
 | Scope grows to all 13 sections | Hold to decision 2; add sections only when they have content and an owner |
 | Losing existing search traffic | Audit the current site before launch and redirect old URLs |

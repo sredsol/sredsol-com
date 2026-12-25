@@ -163,7 +163,15 @@ well as the old image. Try each upgrade on a copy of the database first.
 
 ### Backups and restoring
 
-Set `BACKUP_S3_BUCKET` to back up the whole database, accounts included, every hour and
+There are two ways to back up. Use at least one, and restore a copy once before you rely on it.
+
+**1. Dokploy volume backup (daily).** In the service's **Volume Backups**, back up the volume
+mounted at `/app/data`. It holds the database with its accounts. Media in R2 and environment
+variables are separate. Send the copies to a **private** bucket, never the media bucket: the
+website serves that bucket's files to anyone. To restore, stop the service, restore into the
+volume, start it again and check `/healthz`. You can lose up to a day of edits.
+
+**2. Hourly database backup, built in.** Set `BACKUP_S3_BUCKET` to back up the whole database, accounts included, every hour and
 after a deploy. Create a new R2 bucket for it with public access off, and a token that can
 read and write only that bucket. It can't be the media bucket: the website serves those
 files to anyone, so the backup refuses to run.
@@ -199,7 +207,7 @@ is well and 503 when not:
 | Address | Fails when |
 |---|---|
 | `/healthz` | The CMS or database is down. Pages may still seem to load |
-| `/healthz/backup` | There has been no backup for three hours, or backups are not set up |
+| `/healthz/backup` | The built-in hourly backup has not run for three hours, or is not set up. It can't see Dokploy's backups, so don't monitor it if you use only those |
 
 Docker also checks `/healthz` every 30 seconds and marks the container unhealthy after
 three failures.

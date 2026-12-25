@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendulum lab</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1220; --panel: #131c2e; --line: #2b3850; --text: #e8eef8;
+    --soft: #a9b6cb; --blue: #7fb0ff; --green: #5ee0b0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  p { margin: 0; }
+  .task { margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 17px; }
+  .lab { display: grid; gap: 16px; }
+  canvas { display: block; width: 100%; height: 200px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); touch-action: pan-y; cursor: grab; }
+  .controls { display: grid; gap: 10px; align-content: start; }
+  .row { display: flex; justify-content: space-between; gap: 8px; }
+  output, td, .clock { font-variant-numeric: tabular-nums; }
+  output { color: var(--blue); }
+  input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--blue); }
+  button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: #0b1220; font: inherit; font-weight: 600; cursor: pointer; }
+  button.quiet { background: transparent; color: var(--blue); }
+  button:disabled, input:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .status { min-height: 3em; color: var(--soft); }
+  h2 { margin: 16px 0 6px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  th { color: var(--soft); font-weight: 500; }
+  th:first-child, td:first-child { text-align: left; }
+  td:last-child { color: var(--green); font-weight: 600; }
+  .why { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+  .answer { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); display: grid; gap: 8px; }
+  [hidden] { display: none !important; }
+  @media (min-width: 540px) { .lab { grid-template-columns: 1.15fr 1fr; } canvas { height: 300px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>What makes a pendulum swing more slowly?</h1>
+<p class="task">Change one thing at a time, release it, and compare the times.</p>
+
+<div class="lab">
+  <canvas id="view" role="img" aria-label="A pendulum hanging from a fixed point"></canvas>
+  <div class="controls">
+    <div><div class="row"><label for="length">Length</label><output id="length-out" for="length"></output></div>
+      <input type="range" id="length" min="40" max="160" step="10" value="100"></div>
+    <div><div class="row"><label for="mass">Mass</label><output id="mass-out" for="mass"></output></div>
+      <input type="range" id="mass" min="50" max="500" step="50" value="200"></div>
+    <div><div class="row"><label for="angle">Release angle</label><output id="angle-out" for="angle"></output></div>
+      <input type="range" id="angle" min="5" max="60" step="5" value="20"></div>
+    <button id="release" type="button">Release</button>
+    <p class="status" id="status" role="status">Set it up, then release it. It times three full swings.</p>
+  </div>
+</div>
+
+<section id="results" hidden>
+  <h2>Your observations</h2>
+  <table>
+    <thead><tr><th scope="col">Length</th><th scope="col">Mass</th><th scope="col">Angle</th><th scope="col">One swing</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<div class="why">
+  <button id="explain" class="quiet" type="button" aria-expanded="false" aria-controls="answer" disabled>Show the explanation</button>
+  <p id="hint" class="status" style="min-height:0">Opens after three observations. What pattern do you see first?</p>
+  <div id="answer" class="answer" hidden>
+    <p><strong>Length decides it.</strong> For small angles, one swing takes about 2π√(L ÷ g). To double the time, make the pendulum four times as long.</p>
+    <p><strong>Mass makes no difference.</strong> A heavier bob is pulled harder, but it is harder to move by the same amount.</p>
+    <p><strong>Angle matters only a little.</strong> A swing from 60° takes about 7% longer than a very small one.</p>
+    <p>This simulation leaves out air resistance and assumes a light, stiff rod.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const G = 9.81, SWINGS = 3;
+const inputs = { length: $("length"), mass: $("mass"), angle: $("angle") };
+const units = { length: " cm", mass: " g", angle: "°" };
+const value = (name) => Number(inputs[name].value);
+const canvas = $("view"), draw2d = canvas.getContext("2d");
+let theta = 0, omega = 0, running = false, runs = [];
+
+function draw(clock) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  const c = draw2d;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, w, h);
+  c.strokeStyle = "#1d2940"; c.lineWidth = 1; c.beginPath();
+  for (let x = w / 2 % 25; x < w; x += 25) { c.moveTo(x, 0); c.lineTo(x, h); }
+  for (let y = 25; y < h; y += 25) { c.moveTo(0, y); c.lineTo(w, y); }
+  c.stroke();
+  // The longest pendulum at the widest angle must stay inside the picture.
+  const top = 26, radius = 7 + Math.sqrt(value("mass")) * 0.55;
+  const scale = Math.min((h - top - 26) / 1.6, (w / 2 - 24) / (1.6 * Math.sin(Math.PI / 3)));
+  const r = value("length") / 100 * scale, px = w / 2;
+  const x = px + r * Math.sin(theta), y = top + r * Math.cos(theta);
+  c.strokeStyle = "#4a5b7a"; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(px, top); c.lineTo(px, top + r); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = "#a9b6cb"; c.lineWidth = 2; c.beginPath(); c.moveTo(px, top); c.lineTo(x, y); c.stroke();
+  c.lineWidth = 4; c.beginPath(); c.moveTo(px - 26, top); c.lineTo(px + 26, top); c.stroke();
+  c.fillStyle = "#7fb0ff"; c.beginPath(); c.arc(x, y, radius, 0, 7); c.fill();
+  c.fillStyle = "#e8eef8"; c.font = "600 15px ui-monospace, monospace"; c.textAlign = "left";
+  if (clock !== undefined) c.fillText(clock.toFixed(2) + " s", 12, h - 14);
+}
+
+function setUp() {
+  for (const name in inputs) {
+    $(name + "-out").textContent = value(name) + units[name];
+    inputs[name].setAttribute("aria-valuetext", value(name) + { length: " centimetres", mass: " grams", angle: " degrees" }[name]);
+  }
+  theta = value("angle") * Math.PI / 180; omega = 0;
+  draw();
+}
+
+// One step of the full pendulum equation (Runge-Kutta), not the small-angle formula.
+function step(dt, L) {
+  const a = (t) => -G / L * Math.sin(t);
+  const k1 = omega, l1 = a(theta);
+  const k2 = omega + dt / 2 * l1, l2 = a(theta + dt / 2 * k1);
+  const k3 = omega + dt / 2 * l2, l3 = a(theta + dt / 2 * k2);
+  const k4 = omega + dt * l3, l4 = a(theta + dt * k3);
+  theta += dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
+  omega += dt / 6 * (l1 + 2 * l2 + 2 * l3 + l4);
+}
+
+function lock(on) {
+  running = on;
+  $("release").disabled = on;
+  for (const name in inputs) inputs[name].disabled = on;
+}
+
+function release() {
+  if (running) return;
+  setUp(); lock(true);
+  $("status").textContent = "Timing three full swings…";
+  const L = value("length") / 100, dt = 0.001;
+  let time = 0, swings = 0, last = performance.now(), owed = 0;
+  requestAnimationFrame(function frame(now) {
+    owed += Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    while (owed >= dt && swings < SWINGS) {
+      const before = omega;
+      step(dt, L); time += dt; owed -= dt;
+      // It is back at the release point when it stops moving outwards.
+      if (before > 0 && omega <= 0) {
+        swings++;
+        if (swings === SWINGS) time -= dt * omega / (omega - before);
+      }
+    }
+    draw(time);
+    if (swings < SWINGS) requestAnimationFrame(frame);
+    else finish(time / SWINGS, time);
+  });
+}
+
+function finish(period, total) {
+  const run = { length: value("length"), mass: value("mass"), angle: value("angle"), period };
+  const previous = runs[runs.length - 1];
+  runs.push(run);
+  lock(false); draw(total);
+  $("release").textContent = "Release again"; $("release").focus({ preventScroll: true });
+
+  let note = "Now change one thing and release it again.";
+  if (previous) {
+    const changed = ["length", "mass", "angle"].filter((n) => previous[n] !== run[n]);
+    const gap = run.period - previous.period;
+    const result = Math.abs(gap) < 0.005 ? "the time stayed the same" : `the time went ${gap > 0 ? "up" : "down"} by ${Math.abs(gap).toFixed(2)} s`;
+    note = changed.length === 0 ? "Nothing changed, so the time is the same. Try changing one thing."
+      : changed.length === 1 ? `You changed only the ${changed[0]}, and ${result}.`
+      : `You changed ${changed.length} things, so you can't tell which one mattered. Try one at a time.`;
+  }
+  $("status").textContent = `One swing took ${period.toFixed(2)} s. ${note}`;
+
+  const row = $("rows").insertRow(0);
+  for (const cell of [run.length + " cm", run.mass + " g", run.angle + "°", period.toFixed(2) + " s"]) row.insertCell().textContent = cell;
+  if ($("rows").rows.length > 6) $("rows").deleteRow(6);
+  $("results").hidden = false;
+  if (runs.length >= 3) { $("explain").disabled = false; $("hint").hidden = true; }
+  else $("hint").textContent = runs.length === 2 ? "Opens after one more observation." : "Opens after two more observations. What pattern do you see first?";
+}
+
+for (const name in inputs) inputs[name].addEventListener("input", setUp);
+$("release").addEventListener("click", release);
+$("explain").addEventListener("click", () => {
+  const open = $("answer").hidden;
+  $("answer").hidden = !open;
+  $("explain").setAttribute("aria-expanded", String(open));
+  $("explain").textContent = open ? "Hide the explanation" : "Show the explanation";
+});
+// Dragging the bob is a shortcut for the angle slider.
+canvas.addEventListener("pointerdown", (e) => { if (!running) canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", (e) => {
+  if (running || !canvas.hasPointerCapture(e.pointerId)) return;
+  const box = canvas.getBoundingClientRect();
+  const angle = Math.atan2(Math.abs(e.clientX - box.left - box.width / 2), Math.max(1, e.clientY - box.top - 26));
+  inputs.angle.value = angle * 180 / Math.PI; setUp();
+});
+new ResizeObserver(() => { if (!running) draw(); }).observe(canvas);
+setUp();
+</script>
+</body>
+</html>

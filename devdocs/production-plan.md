@@ -1,6 +1,6 @@
 # SREDSOL Website: Restructuring and Production Plan
 
-**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 is open. Phases 1 to 3 built; Phase 0 still needs R2 and SMTP on staging.
+**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 answered: the site at sredsol.com was the founder's personal site, and its articles are not imported. Phases 0 to 3 are done and on staging. Phase 4 is built; what remains is in section 9 and needs people.
 **Date:** 25 December 2026
 **Inputs:** all of `devdocs/`, the "EmDash — SREDSOL corporate website" strategy note, and an audit of the code at commit `d98e6c4`
 
@@ -19,7 +19,7 @@ The site is a good design with template content underneath. The homepage, studio
 
 Launch with a smaller, true site. Sections such as the Virtual Museum and Competitions should open when they have content.
 
-**Six decisions shape this plan, and one is still open; see [section 3](#3-decisions).** The biggest schedule risk is writing and approving the content, not the code.
+**Six decisions shape this plan; see [section 3](#3-decisions).** The biggest schedule risk is writing and approving the content, not the code.
 
 ---
 
@@ -88,7 +88,7 @@ Most devdocs also link to an old folder on your machine (`file:///Users/…/astr
 
 ## 3. Decisions
 
-Decisions 1 to 5 were **agreed as recommended** on 25 December 2026. Decision 6 is **open**.
+Decisions 1 to 5 were **agreed as recommended** on 25 December 2026. Decision 6 was answered later the same day: nothing is migrated from the old site.
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
@@ -335,7 +335,7 @@ Proposed targets; none has been measured yet except where section 2 says so.
 | Data loss after a failure | At most 1 hour of edits |
 | Time to restore | Under 1 hour |
 
-One hour of data loss requires hourly snapshots or continuous replication of SQLite. A nightly backup alone won't meet it.
+One hour of data loss requires hourly snapshots or continuous replication of SQLite. A nightly backup alone won't meet it. Staging now has a nightly Dokploy volume backup, so up to a day of edits can be lost unless the hourly backup is turned on too.
 
 ---
 
@@ -349,15 +349,15 @@ One hour of data loss requires hourly snapshots or continuous replication of SQL
 - [ ] Consent recorded for all identifiable people
 
 **Technical**
-- [ ] All CI checks pass on the release commit
-- [ ] Old URLs redirect; no broken internal links
+- [ ] All CI checks pass on the release commit (staging's commit `65da1c9` passed)
+- [x] Old URLs redirect; no broken internal links (staging, 26 December 2026)
 - [ ] Sitemap, RSS, search and social previews checked on the production domain
 - [ ] Test enquiry received through Ticketing **and** the email fallback
 - [ ] CMS invitation email received
 
 **Operations**
-- [ ] Restore from backup rehearsed
-- [ ] Rollback rehearsed
+- [ ] Restore from backup rehearsed (passed locally with a volume copied while the site was in use; repeat once with a real Dokploy backup)
+- [ ] Rollback rehearsed (passed locally, one version back and forward again; repeat once in Dokploy)
 - [ ] Alerts reach a real person
 - [ ] At least two people can administer the CMS and hosting
 

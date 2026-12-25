@@ -25,7 +25,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 ```
 
 1. **EmDash CMS**: *What does SREDSOL know?*
-   - Manages content intelligence: studios, programmes, research articles (Thinking), contact and legal pages, media on Cloudflare R2, and SQLite database storage.
+   - Manages content intelligence: studios, programmes, research articles, contact and legal pages, media on Cloudflare R2, and SQLite database storage.
    - Collections and fields are defined in `seed/seed.json`. `scripts/update-content-model.mjs` adds new ones to existing databases at container start, so new fields need nothing else; renames and removals need their own migration.
    - Never hardcode studio or programme lists. Read them through `src/lib/explorations.ts` and `src/lib/programmes.ts`.
 2. **Astro**: *How does SREDSOL present it?*
@@ -41,7 +41,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 - `system/globals/` — Canonical design knowledge (colors, typography, spacing, interaction, imagery, effects, responsiveness, accessibility, components, patterns).
 - `devdocs/summary.md` & `devdocs/idea.md` — Detailed transformation blueprint and architectural strategy.
 - `src/config/site.config.ts` — Single source of truth for SREDSOL site metadata and branding tokens.
-- `src/config/nav.config.ts` — Navigation structure: `Explorations` · `Technology` · `Thinking` · `Company` · `[ ↗ LAB ]`.
+- `src/config/nav.config.ts` — Navigation structure: `Explorations` · `Programmes` (once one is published) · `Research` · `Company` · `[ ↗ LAB ]`.
 - `src/registry.json` — Machine-readable catalog of components, sections, and pages.
 
 ---
@@ -55,9 +55,10 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
    - Server-side rendering (`@astrojs/node`, self-hosted via Docker / Dokploy).
    - Dynamic OpenGraph image generation (`src/pages/og/`).
    - SEO / RSS / Sitemap generation and site search.
-4. **Dynamic CMS Integration**: Blog posts, research notes ("Thinking"), and dynamic pages belong in EmDash collections — do not hardcode copy that belongs in the CMS.
+4. **Dynamic CMS Integration**: Blog posts, research notes (listed at `/research`, each at `/thinking/<slug>`), and dynamic pages belong in EmDash collections — do not hardcode copy that belongs in the CMS.
 5. **No Invented Readings**: Simulated instruments carry the "SIMULATION" label (`SignalBadge`). Never show a status, latency, throughput or measurement that nothing measures. `src/test/content.spec.ts` enforces this.
-6. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
+6. **Forms**: EmDash turns off Astro's cross-site form check. Any page that accepts a POST must check the origin itself; use `isOwnForm` from `src/lib/enquiry.ts`. Never log what a visitor wrote.
+7. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { cn } from "../../../../lib/cn";
 
 export interface Props {
@@ -12,6 +13,8 @@ export interface Props {
   class?: string;
   placeholder?: string;
   value?: string;
+  maxlength?: number;
+  autocomplete?: HTMLAttributes<"input">["autocomplete"];
 }
 
 const {
@@ -25,6 +28,8 @@ const {
   class: className,
   placeholder,
   value,
+  maxlength,
+  autocomplete,
 } = Astro.props as Props;
 ---
 
@@ -42,7 +47,10 @@ const {
     name={name}
     rows={rows}
     placeholder={placeholder}
+    maxlength={maxlength}
+    autocomplete={autocomplete}
     required={required}
+    aria-invalid={errorText ? "true" : undefined}
     class={cn("ui-textarea", className, errorText && "ui-textarea--error")}
     >{value}</textarea
   >
@@ -72,7 +80,7 @@ const {
     resize: vertical;
   }
   .ui-textarea--error {
-    border-color: #dc2626;
+    border-color: var(--destructive);
   }
   .ui-field__help,
   .ui-field__error {
@@ -82,6 +90,6 @@ const {
     color: var(--color-text-secondary);
   }
   .ui-field__error {
-    color: #dc2626;
+    color: var(--destructive);
   }
 </style>

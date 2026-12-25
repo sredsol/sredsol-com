@@ -6,7 +6,10 @@ import { loadPosts } from "../../lib/cms";
 import { calcReadingTime } from "../../lib/utils";
 
 export interface Props {
+  /** Most articles to show; all of them when left out. */
   limit?: number;
+  /** Only articles of this type. */
+  type?: string;
   locale?: string;
   class?: string;
   showHeader?: boolean;
@@ -17,17 +20,19 @@ export interface Props {
 }
 
 const {
-  limit = 3,
+  limit,
+  type,
   showHeader = true,
   showViewAll = false,
-  title = "Thinking",
+  title = "Research",
   eyebrow = "RESEARCH & ESSAYS",
   lead = "Notes on computational systems, physical hardware and tools for thinking.",
   class: className,
 } = Astro.props as Props;
 
 const { posts, failed } = await loadPosts();
-const thinkingArticles = posts.map((post) => {
+const matching = type ? posts.filter((post) => post.data.type === type) : posts;
+const thinkingArticles = matching.map((post) => {
   const domainTag = post.data.tags?.[0] || "EXPLORATION";
   return {
     slug: post.id,
@@ -38,6 +43,7 @@ const thinkingArticles = posts.map((post) => {
     date: post.data.publishDate.toISOString().split("T")[0],
     readTime: `${calcReadingTime(post.body || "").minutes} min read`,
     author: post.data.author,
+    kind: post.data.type?.toLowerCase() ?? "article",
     href: `/thinking/${post.id}`,
   };
 });
@@ -87,7 +93,7 @@ const displayedArticles = limit ? thinkingArticles.slice(0, limit) : thinkingArt
             <footer class="thinking-card__footer">
               <span class="thinking-card__author">{article.author}</span>
               <a href={article.href} class="thinking-card__action">
-                <span>Read essay</span>
+                <span>Read {article.kind}</span>
                 <span class="thinking-card__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </footer>
@@ -99,8 +105,8 @@ const displayedArticles = limit ? thinkingArticles.slice(0, limit) : thinkingArt
     {
       showViewAll && (
         <div class="thinking-digest-section__action">
-          <Button variant="secondary" size="lg" href="/thinking">
-            <span>Read All Research Notes</span>
+          <Button variant="secondary" size="lg" href="/research">
+            <span>All research</span>
             <span aria-hidden="true">&rarr;</span>
           </Button>
         </div>

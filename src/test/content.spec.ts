@@ -50,7 +50,9 @@ test("no page has template wording, invented readings or dead links", async ({
   for (const path of [
     "/",
     "/explorations/learning-os",
+    "/research",
     "/thinking/test-article",
+    "/programmes",
     "/programmes/test-programme",
     "/contact",
     "/privacy",
@@ -84,7 +86,9 @@ test("feeds and llms.txt point at the article's only URL", async ({
 
 test("old addresses redirect and removed ones are gone", async ({ request }) => {
   for (const [from, to] of [
-    ["/blog", "/thinking"],
+    ["/thinking", "/research"],
+    ["/blog", "/research"],
+    ["/services", "/programmes"],
     ["/blog/test-article", "/thinking/test-article"],
     ["/about", "/company"],
   ]) {
@@ -92,7 +96,13 @@ test("old addresses redirect and removed ones are gone", async ({ request }) => 
     expect(response.status(), from).toBe(301);
     expect(response.headers().location, from).toBe(to);
   }
-  for (const path of ["/pricing", "/services", "/docs", "/thinking/nope"]) {
+  for (const path of [
+    "/pricing",
+    "/docs",
+    "/thinking/nope",
+    // Drafts that come with the site stay hidden until someone publishes them.
+    "/programmes/teacher-development",
+  ]) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(404);
     expect(await response.text(), path).toContain("Back to Home");
@@ -183,4 +193,35 @@ test("the first studios keep their companion links", async ({ request }) => {
   const html = await (await request.get("/explorations/learning-os")).text();
   expect(html).toContain("COMPANION STUDIO:");
   expect(html).toContain("COGNITIVE-GRAPH-02");
+});
+
+test("a published programme opens the section everywhere", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Test Workshop" }),
+  ).toBeVisible();
+  await page
+    .locator(".header__list")
+    .getByRole("link", { name: "Programmes" })
+    .click();
+  await expect(page).toHaveURL(/\/programmes$/);
+  await expect(page.locator(".programmes li")).toHaveCount(1);
+});
+
+test("research can be filtered by type", async ({ page }) => {
+  await page.goto("/research");
+  await page
+    .getByRole("navigation", { name: "Filter by type" })
+    .getByRole("link", { name: "Report" })
+    .click();
+  await expect(page).toHaveURL(/type=report$/);
+  await expect(page.locator(".thinking-card")).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://sredsol.com/research",
+  );
+  await page.locator(".thinking-card__link").click();
+  await expect(
+    page.locator(".header__list").getByRole("link", { name: "Research" }),
+  ).toHaveAttribute("aria-current", "true");
 });

@@ -6,12 +6,15 @@ import {
   EditorialManifesto,
   ExplorationsGrid,
   SystemsLayerDiagram,
+  ProgrammesGrid,
   ThinkingDigest,
   LabCTA,
 } from "../components/sections";
 import { siteConfig } from "../config/site.config";
+import { loadProgrammes } from "../lib/programmes";
 
 const locale = (Astro.currentLocale || "en") as "en";
+const { programmes } = await loadProgrammes();
 ---
 
 <MarketingLayout
@@ -25,6 +28,7 @@ const locale = (Astro.currentLocale || "en") as "en";
   <EditorialManifesto locale={locale} />
   <ExplorationsGrid featuredOnly limit={4} showViewAll={true} locale={locale} />
   <SystemsLayerDiagram locale={locale} />
+  <ProgrammesGrid programmes={programmes} showHeader limit={3} />
   <ThinkingDigest limit={3} locale={locale} />
   <LabCTA locale={locale} />
 </MarketingLayout>

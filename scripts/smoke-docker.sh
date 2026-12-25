@@ -54,7 +54,7 @@ check_cms() {
 }
 
 start
-for path in / /explorations /thinking /company /contact /_emdash/admin; do
+for path in / /explorations /research /company /contact /_emdash/admin; do
   code="$(curl -s -m 15 -o /dev/null -w '%{http_code}' "$base$path")"
   echo "$code $path"
   case "$code" in 200 | 302) ;; *) echo "Unexpected status" >&2; exit 1 ;; esac

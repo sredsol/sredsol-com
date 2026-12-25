@@ -1,0 +1,67 @@
+[
+  {
+    "id": "professional-support",
+    "slug": "professional-support",
+    "status": "draft",
+    "data": {
+      "title": "Professional Support",
+      "description": "Help with planning, building and running computational and physical learning systems.",
+      "audience": "organisations and project teams",
+      "included": [
+        { "name": "A first conversation about what you need" },
+        { "name": "Technical advice and review" },
+        { "name": "Design and development work" },
+        { "name": "Written handover" }
+      ],
+      "steps": [
+        { "title": "Tell us what you need", "description": "Describe the problem, who it affects and any deadline." },
+        { "title": "Agree the scope", "description": "We write down the work, who does what and the cost before anything starts." },
+        { "title": "Do the work", "description": "You see progress as it happens and can change direction." },
+        { "title": "Hand over", "description": "You receive the results with notes your team can use." }
+      ],
+      "order": 1
+    }
+  },
+  {
+    "id": "teacher-development",
+    "slug": "teacher-development",
+    "status": "draft",
+    "data": {
+      "title": "Teacher Development",
+      "description": "Workshops for teachers who want to use simulation, measurement and physical computing in their lessons.",
+      "audience": "teachers and teacher educators",
+      "included": [
+        { "name": "Hands-on sessions" },
+        { "name": "Activities to use in class" },
+        { "name": "Time to adapt them to your own lessons" }
+      ],
+      "steps": [
+        { "title": "Choose a focus", "description": "Agree the subject, the age group and what equipment you have." },
+        { "title": "Work through the activities", "description": "Teachers try each activity as learners first." },
+        { "title": "Adapt and try", "description": "Teachers fit an activity to their own class and share how it went." }
+      ],
+      "order": 2
+    }
+  },
+  {
+    "id": "school-solutions",
+    "slug": "school-solutions",
+    "status": "draft",
+    "data": {
+      "title": "School Solutions",
+      "description": "Help for schools that want to set up spaces and tools for exploration, experiment and making.",
+      "audience": "schools and school groups",
+      "included": [
+        { "name": "A review of your space, equipment and timetable" },
+        { "name": "A plan that fits your curriculum" },
+        { "name": "Set-up and staff introduction" }
+      ],
+      "steps": [
+        { "title": "Look at what you have", "description": "We start from your rooms, equipment, staff and goals." },
+        { "title": "Plan", "description": "You get a written plan with choices and costs." },
+        { "title": "Set up", "description": "We set things up with your staff, so they can run them." }
+      ],
+      "order": 3
+    }
+  }
+]

@@ -668,7 +668,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Email"
+                  "text": "Messages to us"
                 }
               ]
             },
@@ -678,7 +678,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "If you email us, we receive your address and whatever you write, and use them to reply to you."
+                  "text": "If you email us or use the contact form, we receive your name, your email address and whatever you write, and use them to reply to you. The contact form sends your message to our mailbox; this website does not keep a copy. To prevent abuse, it remembers the sender's IP address for a few minutes."
                 }
               ]
             },

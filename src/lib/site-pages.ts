@@ -20,9 +20,9 @@ export const sitePages: SitePage[] = [
     description: "The methods and technologies behind SREDSOL systems.",
   },
   {
-    path: "/thinking",
-    title: "Thinking",
-    description: "Essays and research notes from SREDSOL.",
+    path: "/research",
+    title: "Research",
+    description: "Essays, reports and curriculum notes from SREDSOL.",
   },
   {
     path: "/lab",
@@ -55,7 +55,7 @@ export const sitePages: SitePage[] = [
 export const programmesPage: SitePage = {
   path: "/programmes",
   title: "Programmes",
-  description: "Services and programmes SREDSOL offers.",
+  description: "Services and programmes for schools, teachers and organisations.",
 };
 
 export const absoluteUrl = (path: string) =>

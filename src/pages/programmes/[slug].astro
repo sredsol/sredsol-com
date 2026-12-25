@@ -67,7 +67,13 @@ if (!programme) return Astro.rewrite("/404");
         )
       }
       <div>
-        <Button variant="primary" size="lg" href="/contact">Contact us</Button>
+        <Button
+          variant="primary"
+          size="lg"
+          href={`/contact?about=${programme.slug}#enquiry`}
+        >
+          Ask about this programme
+        </Button>
       </div>
     </div>
   </section>
@@ -107,6 +113,11 @@ if (!programme) return Astro.rewrite("/404");
     display: grid;
     gap: var(--space-2xl);
     max-width: 48rem;
+  }
+
+  .programme h2 {
+    margin: 0;
+    font-size: 1.5rem;
   }
 
   .programme__list {

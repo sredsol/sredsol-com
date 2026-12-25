@@ -67,13 +67,17 @@ Set these in production (Dokploy → service → Environment). See `.env.example
 | `S3_SECRET_ACCESS_KEY` | for R2 | R2 secret key (secret) |
 | `S3_REGION` | no | `auto` for R2 |
 | `S3_PUBLIC_URL` | no | Inert — media is served via EmDash's proxy route; leave empty |
-| `RESEND_API_KEY` | no | Enables magic-link sign-in / invites via Resend (auto-selected when set) |
-| `EMAIL_FROM` | with Resend | Verified sender, e.g. `Acme <noreply@your-domain>` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | for email | Mail server for CMS invitations and the contact form |
+| `ENQUIRY_EMAIL` | no | Where the contact form sends enquiries. Defaults to `contact@sredsol.com` |
+| `RESEND_API_KEY` | no | Used instead of SMTP. Enables magic-link sign-in / invites via Resend (auto-selected when set) |
+| `EMAIL_FROM` | for email | Verified sender, e.g. `Acme <noreply@your-domain>` |
 | `DISABLE_SECURITY_HEADERS` | no | Set to `1` to turn off the built-in CSP/HSTS middleware |
 
 If `S3_BUCKET` is empty, EmDash falls back to local filesystem storage under `./data/uploads`.
 
-If `RESEND_API_KEY` is unset, EmDash uses copy-link invites instead of sending email.
+Without SMTP or Resend settings, EmDash uses copy-link invites, and the contact form says the
+message wasn't sent and shows the email address. The form's limits (5 messages per visitor and
+50 in total every 10 minutes) are kept in memory, so they reset at a restart.
 When changing the public URL, also update the value stored in the database (used to build
 outbound email links): `pnpm set-site-url https://your-domain`.
 

@@ -9,11 +9,11 @@ Sign in at `/_emdash/admin`. Changes to published entries go live as soon as you
 | In the admin | On the site |
 |---|---|
 | **Studios** | `/explorations`, each studio's page, the home page, the footer |
-| **Programmes** | `/programmes` and each programme's page. The section is hidden until the first one is published |
-| **Posts** | `/thinking`, the home page |
-| **Pages** | Contact, Privacy and Terms |
+| **Programmes** | `/programmes` and each programme's page, the home page, the menu and the contact form. The section is hidden until the first one is published |
+| **Posts** | `/research`, each article at `/thinking/…`, the home page |
+| **Pages** | Contact, Privacy, Terms, and "About SREDSOL" on the Company page |
 
-The Technology, Lab and Company pages, the menu and the home page introduction are still in code. Ask a developer to change those.
+The Technology and Lab pages, the rest of the Company page, the menu and the home page introduction are still in code. Ask a developer to change those.
 
 ## Who can do what
 
@@ -45,11 +45,17 @@ Don't give writers the **Author** role: authors can publish their own work witho
 
 ## Add a programme
 
-Open **Programmes** and fill in **Name**, **Summary**, **Who it is for** (it follows the word "For", as in "For science teachers"), **What is included** and **How it works**. Publish it, then check `/programmes`. It is not in the menu yet.
+Open **Programmes** and fill in **Name**, **Summary**, **Who it is for** (it follows the word "For", as in "For science teachers"), **What is included** and **How it works**. Publish it, then check `/programmes`. Visitors can then also choose it in the contact form.
+
+Three drafts come with the site: Professional Support, Teacher Development and School Solutions. They are suggestions. Check that each describes what SREDSOL really offers before you publish it.
+
+## Add "About SREDSOL"
+
+Open **Pages** and create a page with the slug `company`. Its title and content appear on the Company page, above the principles. Use it for the company's history, people and place.
 
 ## Add an article
 
-Open **Posts**. Choose a **Type**, set **Publish date** and **Author**, and add a **Description**; search engines and social networks show it. **Tags** is a list in this form: `["LEARNING", "OBSERVATION"]`. **Cover image** and **PDF download** are optional; without a cover image, the site draws one.
+Open **Posts**. Choose a **Type**; visitors can filter `/research` by it. Then set **Publish date** and **Author**, and add a **Description**; search engines and social networks show it. **Tags** is a list in this form: `["LEARNING", "OBSERVATION"]`. **Cover image** and **PDF download** are optional; without a cover image, the site draws one.
 
 ## If something goes wrong
 

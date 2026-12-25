@@ -1,6 +1,6 @@
 # SREDSOL Website: Restructuring and Production Plan
 
-**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 is open. Phases 1 and 2 built; Phase 0 still needs R2 and SMTP on staging.
+**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 is open. Phases 1 to 3 built; Phase 0 still needs R2 and SMTP on staging.
 **Date:** 25 December 2026
 **Inputs:** all of `devdocs/`, the "EmDash — SREDSOL corporate website" strategy note, and an audit of the code at commit `d98e6c4`
 
@@ -279,6 +279,14 @@ Each phase ends in a working, reviewable site. Content work runs alongside from 
 **Done when:** an editor can add a studio, article or programme and see it live without a developer.
 
 ### Phase 3: New structure
+**Built 25 December 2026.** Notes on how it was done:
+- Programmes appear in the menu, footer, home page and contact form once one is published. Three draft programmes are added to databases that have none; SREDSOL must correct and publish them
+- `/thinking` redirects to `/research`, which can be filtered by type. Article addresses did not change. `/technology` moved from the menu to Explorations and the footer
+- The enquiry form sends by email. Ticketing (decision 5) can be added in `src/pages/contact.astro` when its specification exists
+- Section 6.2 assumed Astro's origin check was on, but EmDash turns it off, so the form does its own
+- Partnerships are an enquiry route until there are partners to name. "About SREDSOL" shows once an editor creates the page `company`
+- Databases created earlier keep their old Privacy text, which doesn't mention the form; an editor must update it
+
 - New navigation, footer and redirects
 - Build Programmes and Research; extend Company and Contact
 - Enquiry form, site search and SEO

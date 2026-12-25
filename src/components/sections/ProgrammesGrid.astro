@@ -1,0 +1,104 @@
+---
+import { cn } from "../../lib/cn";
+import type { Programme } from "../../lib/programmes";
+import { Card } from "../ui/data-display";
+import { Button } from "../ui/form";
+
+export interface Props {
+  programmes: Programme[];
+  /** Adds a heading and a link to the full list, for use on other pages. */
+  showHeader?: boolean;
+  limit?: number;
+  class?: string;
+}
+
+const {
+  programmes,
+  showHeader = false,
+  limit,
+  class: className,
+} = Astro.props as Props;
+const shown = programmes.slice(0, limit);
+const Title = showHeader ? "h3" : "h2";
+---
+
+{
+  shown.length > 0 && (
+    <section class={cn("programmes-section py-20", className)}>
+      <div class="container">
+        {showHeader && (
+          <header class="section-head">
+            <p class="section-head__eyebrow">Programmes</p>
+            <h2 class="section-head__title">Work with SREDSOL</h2>
+            <p class="section-head__lead">
+              Services and programmes for schools, teachers and organisations.
+            </p>
+          </header>
+        )}
+        <ul class="programmes">
+          {shown.map((programme) => (
+            <li>
+              <Card hover class="programmes__card">
+                <Title class="programmes__title">
+                  <a href={`/programmes/${programme.slug}`}>
+                    {programme.title}
+                  </a>
+                </Title>
+                {programme.audience && (
+                  <p class="programmes__audience">For {programme.audience}</p>
+                )}
+                <p>{programme.description}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+        {showHeader && (
+          <div class="programmes__action">
+            <Button variant="secondary" size="lg" href="/programmes">
+              All programmes
+            </Button>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .programmes-section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .programmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .programmes :global(.programmes__card) {
+    height: 100%;
+  }
+
+  .programmes__title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .programmes__title a:hover {
+    color: var(--primary);
+  }
+
+  .programmes__audience {
+    margin: var(--space-xs) 0 var(--space-md);
+    color: var(--muted-foreground);
+  }
+
+  .programmes__action {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-2xl);
+  }
+</style>

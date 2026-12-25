@@ -180,9 +180,12 @@ export default defineConfig({
     prefixDefaultLocale: false,
   },
   redirects: {
-    "/blog": "/thinking",
+    // The list moved to Research; article addresses did not change.
+    "/thinking": "/research",
+    "/blog": "/research",
     "/blog/[slug]": "/thinking/[slug]",
     "/about": "/company",
+    "/services": "/programmes",
   },
   prefetch: {
     prefetchAll: true,
@@ -239,8 +242,5 @@ export default defineConfig({
   },
   image: {
     layout: "constrained",
-  },
-  security: {
-    checkOrigin: true,
   },
 });

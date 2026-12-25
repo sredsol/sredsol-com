@@ -22,6 +22,7 @@ interface EmailMessage {
   subject: string;
   text: string;
   html?: string;
+  replyTo?: string;
 }
 
 interface DeliverEvent {
@@ -29,7 +30,10 @@ interface DeliverEvent {
   source: string;
 }
 
-async function deliver(event: DeliverEvent) {
+export const isConfigured = () =>
+  Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+
+export async function deliver(event: DeliverEvent) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
 
@@ -57,6 +61,7 @@ async function deliver(event: DeliverEvent) {
       subject: message.subject,
       text: message.text,
       ...(message.html ? { html: message.html } : {}),
+      ...(message.replyTo ? { reply_to: message.replyTo } : {}),
     }),
   });
 
@@ -78,9 +83,7 @@ async function deliver(event: DeliverEvent) {
  *   invites (and the dev console keeps working in `astro dev`).
  */
 export function createPlugin() {
-  const configured = Boolean(
-    process.env.RESEND_API_KEY && process.env.EMAIL_FROM,
-  );
+  const configured = isConfigured();
 
   return definePlugin({
     id: "resend-email",

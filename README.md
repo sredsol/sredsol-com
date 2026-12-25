@@ -29,7 +29,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
    - Strict design tokens (`src/styles/tokens/`) with Tailwind CSS v4 and monochrome/spatial dark canvas aesthetic.
 2. **Knowledge & Content Engine (EmDash CMS)**:
    - Headless CMS backed by SQLite (`better-sqlite3`) with media hosted on Cloudflare R2 via private S3 proxy.
-   - Structured collections for research essays (**Thinking**), dynamic pages, and taxonomies rendered via `<PortableText>`.
+   - Structured collections for research essays (**Research**), dynamic pages, and taxonomies rendered via `<PortableText>`.
 3. **Interactive & Simulation Layer (Canvas)**:
    - Cursor-reactive Hero node field, telemetry scope gauges, and exploration card micro-scenes.
 
@@ -80,7 +80,7 @@ Then open:
 │   │   ├── site.config.ts    # Single source of truth for site metadata & branding
 │   │   └── nav.config.ts     # Main navigation & footer structure
 │   ├── emdash/               # EmDash CMS plugins & email transports
-│   ├── pages/                # Astro routes (/explorations, /technology, /thinking, /company, /lab)
+│   ├── pages/                # Astro routes (/explorations, /programmes, /research, /company, /contact, /lab)
 │   ├── styles/               # CSS design tokens, typography, and OKLCH palette
 │   └── lib/                  # CMS adapters, exploration metadata, and schema utilities
 ├── data/                     # Local SQLite database & uploaded media (gitignored)

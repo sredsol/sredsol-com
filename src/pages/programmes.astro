@@ -1,7 +1,7 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
-import { Card } from "../components/ui/data-display";
+import { ProgrammesGrid } from "../components/sections";
 import { siteConfig } from "../config/site.config";
 import { CmsUnavailableError } from "../lib/cms";
 import { loadProgrammes } from "../lib/programmes";
@@ -27,25 +27,7 @@ if (programmes.length === 0) return Astro.rewrite("/404");
     </div>
   </section>
 
-  <section class="py-20">
-    <ul class="programmes container">
-      {
-        programmes.map((programme) => (
-          <li>
-            <Card hover>
-              <h2 class="programmes__title">
-                <a href={`/programmes/${programme.slug}`}>{programme.title}</a>
-              </h2>
-              {programme.audience && (
-                <p class="programmes__audience">For {programme.audience}</p>
-              )}
-              <p>{programme.description}</p>
-            </Card>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <ProgrammesGrid programmes={programmes} />
 </MarketingLayout>
 
 <style>
@@ -53,12 +35,6 @@ if (programmes.length === 0) return Astro.rewrite("/404");
     position: relative;
     border-bottom: 1px solid var(--border);
     text-align: center;
-  }
-
-  .page-header__meta {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--space-md);
   }
 
   .page-header__title {
@@ -76,21 +52,5 @@ if (programmes.length === 0) return Astro.rewrite("/404");
     color: var(--muted-foreground);
     line-height: 1.6;
     max-width: 38rem;
-  }
-
-  .programmes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: var(--space-xl);
-    list-style: none;
-  }
-
-  .programmes__title {
-    margin: 0;
-    font-size: var(--font-size-xl);
-  }
-
-  .programmes__audience {
-    color: var(--muted-foreground);
   }
 </style>

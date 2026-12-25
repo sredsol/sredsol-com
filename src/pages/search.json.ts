@@ -4,7 +4,7 @@ import { loadPosts } from "../lib/cms";
 import { loadExplorations } from "../lib/explorations";
 import { loadProgrammes } from "../lib/programmes";
 import { searchDocuments, type SearchDocument } from "../lib/search";
-import { sitePages } from "../lib/site-pages";
+import { programmesPage, sitePages } from "../lib/site-pages";
 
 const CACHE_MS = 30_000;
 let cached: { documents: SearchDocument[]; expires: number } | undefined;
@@ -19,7 +19,10 @@ async function getDocuments(): Promise<SearchDocument[]> {
   ]);
   const failed = articles.failed || exploration.failed || programme.failed;
   const documents: SearchDocument[] = [
-    ...sitePages.map((page) => ({ ...page, kind: "Page" as const })),
+    ...(programme.programmes.length > 0
+      ? [...sitePages, programmesPage]
+      : sitePages
+    ).map((page) => ({ ...page, kind: "Page" as const })),
     ...exploration.studios.map((studio) => ({
       path: `/explorations/${studio.slug}`,
       title: studio.title,

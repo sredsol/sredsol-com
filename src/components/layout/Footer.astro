@@ -5,6 +5,7 @@ import { footerNav } from "../../config/nav.config";
 import { t } from "../../i18n/ui";
 import { resolveRoute } from "../../i18n/routes";
 import { loadExplorations } from "../../lib/explorations";
+import { loadProgrammes } from "../../lib/programmes";
 import type { Locale } from "../../lib/site-config";
 import Logo from "./Logo.astro";
 import { SystemMark } from "../ui/data-display";
@@ -14,7 +15,13 @@ export interface Props {
 }
 
 const { currentLocale } = Astro.props as Props;
-const { studios } = await loadExplorations();
+const [{ studios }, { programmes }] = await Promise.all([
+  loadExplorations(),
+  loadProgrammes(),
+]);
+const companyLinks = footerNav.company.filter(
+  (item) => item.href !== "/programmes" || programmes.length > 0,
+);
 const year = new Date().getFullYear();
 
 const socialIcon = (url: string) => {
@@ -61,7 +68,7 @@ const socialIcon = (url: string) => {
         <h2>{t(currentLocale, "footer.company")}</h2>
         <ul>
           {
-            footerNav.company.map((item) => (
+            companyLinks.map((item) => (
               <li>
                 <a href={resolveRoute(currentLocale, item.href)}>
                   {t(currentLocale, item.labelKey)}

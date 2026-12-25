@@ -3,9 +3,27 @@ import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
 import { NodeIndicator, SystemMark } from "../components/ui/data-display";
 import { LabCTA } from "../components/sections";
+import { PortableText } from "emdash/ui";
 import { siteConfig } from "../config/site.config";
+import { getPage } from "../lib/cms";
+import { loadProgrammes } from "../lib/programmes";
 
 const locale = (Astro.currentLocale || "en") as "en";
+
+// "About SREDSOL" is optional: it shows once the CMS has a page "company".
+const [about, { programmes }] = await Promise.all([
+  getPage("company").catch(() => null),
+  loadProgrammes(),
+]);
+
+const enquiryRoutes = [
+  { label: "Propose a partnership", href: "/contact?about=partnership#enquiry" },
+  { label: "Talk about research", href: "/contact?about=research#enquiry" },
+  ...(programmes.length > 0
+    ? [{ label: "See our programmes", href: "/programmes" }]
+    : []),
+  { label: "Ask something else", href: "/contact#enquiry" },
+];
 
 const pipelineStages = [
   {
@@ -109,7 +127,7 @@ const corporateTiers = [
   {
     layer: "03 // PROOF",
     label: "Interactive Studios",
-    description: "Five computational studios: Physical Computing, LearningOS, Observation Studio, OxiGeo, and MathArt.",
+    description: "The studios where these ideas become environments and instruments you can explore.",
     linkText: "Explore Studios →",
     href: "/explorations",
     badge: "Studios",
@@ -179,6 +197,19 @@ const corporateTiers = [
       </div>
     </div>
   </section>
+
+  {
+    about && about.content.length > 0 && (
+      <section class="about py-20" id="about">
+        <div class="container">
+          <h2 class="section-head__title">{about.data.title}</h2>
+          <div class="prose dark:prose-invert">
+            <PortableText value={about.content} />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Principles Section (2x2 Grid with Domain Color Accents) -->
   <section class="principles py-20" id="principles">
@@ -264,12 +295,17 @@ const corporateTiers = [
         <p class="contact-card__lead">
           For collaboration, research partnerships, and inquiries about our studios and tools.
         </p>
-        <div class="contact-card__meta">
-          <a href="/contact" class="contact-card__email">
-            <span class="contact-card__email-icon" aria-hidden="true">✉</span>
-            <span>Contact us</span>
-          </a>
-        </div>
+        <ul class="contact-card__meta">
+          {
+            enquiryRoutes.map(({ label, href }) => (
+              <li>
+                <a href={href} class="contact-card__email">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -475,6 +511,16 @@ const corporateTiers = [
     .hero-pipeline-detail {
       white-space: normal;
     }
+  }
+
+  .about {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about .container {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 48rem;
   }
 
   /* Principles Section (2x2 Grid) */
@@ -789,7 +835,13 @@ const corporateTiers = [
   }
 
   .contact-card__meta {
-    margin-top: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   .contact-card__email {
@@ -798,7 +850,7 @@ const corporateTiers = [
     gap: 0.5rem;
     padding: var(--space-sm) var(--space-lg);
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--color-brand-primary);
     background: var(--color-bg-secondary);

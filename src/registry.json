@@ -290,10 +290,17 @@
       "i18nAware": true
     },
     {
+      "name": "ProgrammesGrid",
+      "tier": "section",
+      "path": "src/components/sections/ProgrammesGrid.astro",
+      "props": ["programmes", "showHeader", "limit", "class"],
+      "i18nAware": false
+    },
+    {
       "name": "ThinkingDigest",
       "tier": "section",
       "path": "src/components/sections/ThinkingDigest.astro",
-      "props": ["limit", "locale", "class"],
+      "props": ["limit", "type", "locale", "class"],
       "i18nAware": true
     },
     {
@@ -343,8 +350,8 @@
       "locales": ["en"]
     },
     {
-      "name": "Thinking",
-      "path": "src/pages/thinking.astro",
+      "name": "Research",
+      "path": "src/pages/research.astro",
       "locales": ["en"]
     },
     {

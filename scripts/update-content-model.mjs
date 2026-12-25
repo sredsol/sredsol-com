@@ -1,12 +1,13 @@
 /**
  * Brings a database up to the collections and fields in seed/seed.json, and
- * loads the first studios from seed/studios.json. The container runs this at
- * every start; it does nothing when the database is current.
+ * loads the first studios from seed/studios.json and the draft programmes from
+ * seed/programmes.json. The container runs this at every start; it does nothing
+ * when the database is current.
  *
  *   pnpm update-content-model            # shows what would change
  *   pnpm update-content-model --apply    # backs up, then changes it
  *
- * It adds collections, fields and the first studios. It never edits or removes
+ * It adds collections, fields, the first studios and draft programmes. It never edits or removes
  * content or fields that are already there.
  */
 import { execFileSync } from "node:child_process";
@@ -27,6 +28,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const seed = JSON.parse(readFileSync(join(root, "seed/seed.json"), "utf8"));
 const studios = JSON.parse(
   readFileSync(join(root, "seed/studios.json"), "utf8"),
+);
+const programmes = JSON.parse(
+  readFileSync(join(root, "seed/programmes.json"), "utf8"),
 );
 const dbPath = (process.env.DATABASE_URL ?? "file:./data/emdash.db").replace(
   /^file:/,
@@ -54,18 +58,22 @@ const missing = seed.collections.flatMap((collection) =>
     .map((field) => `${collection.slug}.${field.slug}`)
     .filter((name) => !present.has(name)),
 );
-// Counts trashed studios too, so deleting one never brings it back.
-const needsStudios =
-  !present.has("explorations.title") ||
-  db.prepare("SELECT count(*) FROM ec_explorations").pluck().get() === 0;
+// Counts trashed entries too, so deleting one never brings it back.
+const isEmpty = (collection) =>
+  !present.has(`${collection}.title`) ||
+  db.prepare(`SELECT count(*) FROM ec_${collection}`).pluck().get() === 0;
+const needsStudios = isEmpty("explorations");
+const needsProgrammes = isEmpty("programmes");
 
-if (missing.length === 0 && !needsStudios) {
+if (missing.length === 0 && !needsStudios && !needsProgrammes) {
   console.log("Content model is up to date.");
   db.close();
   process.exit(0);
 }
 if (missing.length > 0) console.log(`Fields to add: ${missing.join(", ")}`);
 if (needsStudios) console.log("Studios to add: all in seed/studios.json");
+if (needsProgrammes)
+  console.log("Draft programmes to add: all in seed/programmes.json");
 if (!apply) {
   db.close();
   console.log("\nNothing changed. Run again with --apply to make the changes.");
@@ -151,6 +159,9 @@ try {
       },
     }));
     runSeed("links", { content: { explorations: linked } }, "update");
+  }
+  if (needsProgrammes) {
+    runSeed("programmes", { content: { programmes } }, "skip");
   }
 } catch (error) {
   console.error(`Update failed. The database before it is at ${backup}`);

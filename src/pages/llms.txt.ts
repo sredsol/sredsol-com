@@ -3,7 +3,7 @@ import { siteConfig } from "../config/site.config";
 import { loadPosts } from "../lib/cms";
 import { loadExplorations } from "../lib/explorations";
 import { loadProgrammes } from "../lib/programmes";
-import { absoluteUrl, sitePages } from "../lib/site-pages";
+import { absoluteUrl, programmesPage, sitePages } from "../lib/site-pages";
 
 const line = (title: string, path: string, description: string) =>
   `- [${title}](${absoluteUrl(path)}): ${description}`;
@@ -14,9 +14,11 @@ export const GET: APIRoute = async () => {
     loadExplorations(),
     loadProgrammes(),
   ]);
+  const pages =
+    programmes.length > 0 ? [...sitePages, programmesPage] : sitePages;
   const sections = [
     `# ${siteConfig.name}\n\n> ${siteConfig.description}`,
-    `## Pages\n\n${sitePages.map((p) => line(p.title, p.path, p.description)).join("\n")}`,
+    `## Pages\n\n${pages.map((p) => line(p.title, p.path, p.description)).join("\n")}`,
   ];
   if (studios.length > 0) {
     sections.push(

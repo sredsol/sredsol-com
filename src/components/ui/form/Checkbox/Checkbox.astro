@@ -2,16 +2,36 @@
 export interface Props {
   id: string;
   name: string;
-  label: string;
+  /** Leave out to pass the label as slot content, for example with a link. */
+  label?: string;
+  required?: boolean;
+  errorText?: string;
   checked?: boolean;
 }
 
-const { id, name, label, checked = false } = Astro.props as Props;
+const {
+  id,
+  name,
+  label,
+  checked = false,
+  required = false,
+  errorText,
+} = Astro.props as Props;
 ---
 
 <label class="ui-checkbox">
-  <input id={id} name={name} type="checkbox" checked={checked} />
-  <span>{label}</span>
+  <input
+    id={id}
+    name={name}
+    type="checkbox"
+    checked={checked}
+    required={required}
+    aria-invalid={errorText ? "true" : undefined}
+  />
+  <span>
+    <slot>{label}</slot>
+    {errorText && <small class="ui-checkbox__error">{errorText}</small>}
+  </span>
 </label>
 
 <style>
@@ -20,5 +40,10 @@ const { id, name, label, checked = false } = Astro.props as Props;
     align-items: center;
     gap: 0.6rem;
     color: var(--color-text-primary);
+  }
+  .ui-checkbox__error {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--destructive);
   }
 </style>

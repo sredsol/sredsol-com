@@ -36,6 +36,9 @@ const locale = (Astro.currentLocale || "en") as "en";
         Explore the studios, instruments and cognitive tools we build to transform abstract principles into experiential
         environments.
       </p>
+      <p class="page-header__more">
+        <a href="/technology">See the technology behind them &rarr;</a>
+      </p>
     </div>
   </section>
 
@@ -56,6 +59,16 @@ const locale = (Astro.currentLocale || "en") as "en";
     display: flex;
     justify-content: center;
     margin-bottom: var(--space-md);
+  }
+
+  .page-header__more {
+    position: relative;
+    margin: var(--space-md) 0 0;
+  }
+
+  .page-header__more a {
+    color: var(--primary);
+    font-weight: 600;
   }
 
   .page-header__title {

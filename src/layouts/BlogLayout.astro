@@ -141,7 +141,7 @@ const { posts: allPosts } = await loadPosts();
     <RelatedPosts currentPost={post} allPosts={allPosts} locale={locale} />
 
     <nav class="blog-layout__back">
-      <a href={resolveRoute(locale, "/thinking")}>
+      <a href={resolveRoute(locale, "/research")}>
         <span aria-hidden="true">&larr;</span>
         {t(locale, "blog.backToBlog")}
       </a>

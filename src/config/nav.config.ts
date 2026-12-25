@@ -17,26 +17,25 @@ export interface NavItem {
   children?: NavItem[];
 }
 
-/** Main navigation items for header */
+/**
+ * Main navigation items for header. Header and Footer leave out Programmes until
+ * one is published, because the page does not exist before that.
+ */
 export const mainNav: NavItem[] = [
   { href: "/explorations", labelKey: "nav.explorations" },
-  { href: "/technology", labelKey: "nav.technology" },
-  { href: "/thinking", labelKey: "nav.thinking" },
+  { href: "/programmes", labelKey: "nav.programmes" },
+  { href: "/research", labelKey: "nav.research" },
   { href: "/company", labelKey: "nav.company" },
 ] as const;
 
 /** Footer navigation grouped by section */
 export const footerNav = {
-  /** Product alias for backwards compatibility */
-  product: [
-    { href: "/explorations", labelKey: "nav.explorations" },
-    { href: "/technology", labelKey: "nav.technology" },
-  ] as const,
-  /** Company & Research links */
+  /** Company links */
   company: [
     { href: "/company", labelKey: "footer.about" },
+    { href: "/programmes", labelKey: "nav.programmes" },
+    { href: "/research", labelKey: "nav.research" },
     { href: "/technology", labelKey: "footer.technology" },
-    { href: "/thinking", labelKey: "footer.thinking" },
     { href: "/contact", labelKey: "footer.contact" },
   ] as const,
   /** Legal pages and terms */

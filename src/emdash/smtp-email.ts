@@ -7,6 +7,7 @@ interface EmailMessage {
   subject: string;
   text: string;
   html?: string;
+  replyTo?: string;
 }
 
 interface DeliverEvent {
@@ -41,6 +42,10 @@ function getTransporter(): Transporter {
       rejectUnauthorized,
     },
     pool: true,
+    // Someone is waiting for the answer, and the defaults allow minutes.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
     maxConnections: 5,
     maxMessages: 100,
   });
@@ -48,7 +53,10 @@ function getTransporter(): Transporter {
   return cachedTransporter;
 }
 
-async function deliver(event: DeliverEvent) {
+export const isConfigured = () =>
+  Boolean(process.env.SMTP_HOST && process.env.EMAIL_FROM);
+
+export async function deliver(event: DeliverEvent) {
   const from = process.env.EMAIL_FROM;
   if (!from) {
     throw new Error("EMAIL_FROM is not defined — SMTP requires a valid sender address.");
@@ -65,6 +73,7 @@ async function deliver(event: DeliverEvent) {
       subject: message.subject,
       text: message.text,
       html: message.html,
+      replyTo: message.replyTo,
     });
 
     console.info(`[smtp-email] ✅ Email delivered successfully to ${message.to}. MessageId: ${info.messageId}`);
@@ -85,7 +94,7 @@ async function deliver(event: DeliverEvent) {
 export function createPlugin() {
   const host = process.env.SMTP_HOST;
   const from = process.env.EMAIL_FROM;
-  const configured = Boolean(host && from);
+  const configured = isConfigured();
 
   if (configured) {
     console.info(`[smtp-email] Plugin activated with host: ${host}, from: ${from}`);

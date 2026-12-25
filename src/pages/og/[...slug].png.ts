@@ -5,7 +5,7 @@ import { getProgramme } from "../../lib/programmes";
 import { buildOGResponse, buildOGSVG } from "../../lib/og";
 import { programmesPage, sitePages } from "../../lib/site-pages";
 
-/** Social images: /og/home.png, /og/thinking.png, /og/explorations/<slug>.png … */
+/** Social images: /og/home.png, /og/research.png, /og/explorations/<slug>.png … */
 async function resolveMeta(slug: string) {
   const [section, id] = slug.split("/");
   if (section === "thinking" && id) {

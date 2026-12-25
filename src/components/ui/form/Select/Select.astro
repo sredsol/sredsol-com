@@ -44,12 +44,14 @@ const {
     id={id}
     name={name}
     required={required}
+    aria-invalid={errorText ? "true" : undefined}
     class={cn("ui-select", className, errorText && "ui-select--error")}
-    value={value}
   >
     {
       options.map((option) => (
-        <option value={option.value}>{option.label}</option>
+        <option value={option.value} selected={option.value === value}>
+          {option.label}
+        </option>
       ))
     }
   </select>
@@ -78,7 +80,7 @@ const {
     color: var(--color-text-primary);
   }
   .ui-select--error {
-    border-color: #dc2626;
+    border-color: var(--destructive);
   }
   .ui-field__help,
   .ui-field__error {
@@ -88,6 +90,6 @@ const {
     color: var(--color-text-secondary);
   }
   .ui-field__error {
-    color: #dc2626;
+    color: var(--destructive);
   }
 </style>

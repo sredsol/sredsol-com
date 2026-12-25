@@ -20,7 +20,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm exec astro preview --port 4399 --host 127.0.0.1",
+    // Runs the real production server; needs `pnpm build` and a seeded database.
+    command: "node ./dist/server/entry.mjs",
+    env: { HOST: "127.0.0.1", PORT: "4399" },
     url: "http://127.0.0.1:4399",
     reuseExistingServer: false,
     timeout: 120_000,

@@ -14,7 +14,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const SENSITIVE_PATTERNS = [
   {
@@ -69,10 +69,9 @@ const SENSITIVE_PATTERNS = [
   },
   {
     name: 'Cloudflare API Token',
-    pattern: /[A-Za-z0-9_-]{40,}/i,
-    // Only flag specific patterns, not general strings
-    severity: 'medium',
-    minMatch: 60, // Only flag if 60+ chars and looks like a token
+    // Tokens have no distinctive prefix, so require a Cloudflare name beside one.
+    pattern: /(?:cloudflare|cf)[a-z_]*(?:token|key)\s*[=:]\s*['"]?[A-Za-z0-9_-]{37,}/i,
+    severity: 'high',
   },
   {
     name: 'OpenAI API Key',
@@ -86,17 +85,13 @@ const SENSITIVE_PATTERNS = [
   },
   {
     name: 'Generic Secret Pattern',
-    pattern: /(?:secret|password|passwd|pwd|token|api_key|apikey|api-key)\s*[=:]\s*['"]?[^\s'"]{16,}['"]?/i,
+    pattern: /(?:secret|password|passwd|pwd|token|api_key|apikey|api-key)\s*[=:]\s*(?!process\.env)['"]?[^\s'"]{16,}['"]?/i,
     severity: 'medium',
   },
 ];
 
 // Files/dirs to skip
 const SKIP_PATTERNS = [
-  'node_modules',
-  '.git',
-  'dist',
-  '.wrangler',
   'pnpm-lock.yaml',
   'CHANGELOG.md', // May contain example values in docs
 ];
@@ -113,17 +108,12 @@ function scanFile(filePath) {
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      // Skip comments and markdown links
       const trimmed = line.trim();
-      if (trimmed.startsWith('#') || trimmed.startsWith('<!--') || trimmed.startsWith('*')) {
-        continue;
-      }
+      const isComment = /^(#|<!--|\*)/.test(trimmed);
 
       for (const rule of SENSITIVE_PATTERNS) {
-        // Skip the generic Cloudflare pattern unless we have a strong match
-        if (rule.name === 'Cloudflare API Token' && (!rule.minMatch || line.length < rule.minMatch)) {
-          continue;
-        }
+        // Comments often describe settings, so only the loose rules skip them.
+        if (isComment && rule.severity === 'medium') continue;
 
         if (rule.pattern.test(line)) {
           findings.push({
@@ -131,7 +121,6 @@ function scanFile(filePath) {
             line: i + 1,
             rule: rule.name,
             severity: rule.severity,
-            content: trimmed.substring(0, 80),
           });
         }
       }
@@ -142,39 +131,28 @@ function scanFile(filePath) {
   return findings;
 }
 
-function walkDir(dir) {
-  const results = [];
-  try {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.join(dir, entry.name);
-      if (shouldSkip(fullPath)) continue;
-      if (entry.isDirectory()) {
-        results.push(...walkDir(fullPath));
-      } else {
-        results.push(fullPath);
-      }
-    }
-  } catch {
-    // Skip unreadable dirs
-  }
-  return results;
+/**
+ * Files git tracks, plus new files it would track. Ignored files (.env, data/,
+ * dist/) are left out: they are never committed, and hold real local secrets.
+ */
+function listFiles(root) {
+  return execFileSync(
+    'git',
+    ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+    { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  )
+    .split('\0')
+    .filter((file) => file && !shouldSkip(file) && fs.existsSync(path.join(root, file)));
 }
 
 function main() {
   const root = path.resolve(__dirname, '..');
   console.log('🔍 Scanning for secrets...\n');
 
-  const files = walkDir(root);
-  let allFindings = [];
-
-  for (const file of files) {
-    // Skip node_modules entirely (walkDir should already skip, but safety)
-    if (file.includes('node_modules')) continue;
-
-    const findings = scanFile(file);
-    allFindings.push(...findings);
-  }
+  const files = listFiles(root);
+  const allFindings = files.flatMap((file) =>
+    scanFile(path.join(root, file)).map((finding) => ({ ...finding, file })),
+  );
 
   if (allFindings.length === 0) {
     console.log('✅ No secrets detected.\n');
@@ -192,7 +170,6 @@ function main() {
     const icon = f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';
     console.log(`  ${icon} [${f.severity.toUpperCase()}] ${f.rule}`);
     console.log(`     ${f.file}:${f.line}`);
-    console.log(`     ${f.content}`);
     console.log('');
   }
 
@@ -200,7 +177,7 @@ function main() {
     console.log(`❌ ${critical.length} critical + ${high.length} high severity findings — commit blocked.\n`);
     console.log('Fix by:');
     console.log('  1. Remove the secret from the file');
-    console.log('  2. Add it to .dev.vars (local) or Cloudflare Pages secrets (production)');
+    console.log('  2. Add it to .env (local) or the Dokploy environment settings (production)');
     console.log('  3. If it was committed, rotate the secret immediately');
     process.exit(1);
   } else {

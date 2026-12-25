@@ -6,8 +6,8 @@ with SQLite on a persistent volume and media on Cloudflare R2.
 
 ## Prerequisites
 
-- Node.js 24+
-- pnpm 8.15+ (`corepack enable && corepack prepare pnpm@8.15.0 --activate`)
+- Node.js 24+ (`nvm use` reads `.nvmrc`)
+- pnpm 10+ (`corepack enable`; the exact version is pinned in `package.json`)
 - For production media: a Cloudflare account with an R2 bucket (optional)
 
 ## Local development
@@ -148,5 +148,11 @@ a live deployment, either:
 
 ## CI
 
-`.github/workflows/ci.yml` runs lint, type-check, i18n validation, secret
-scanning, dependency review, and a build on every PR.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`:
+
+- lint, type-check, KPI, i18n, registry and secret checks, plus unit tests
+- a production build with the Playwright suite against a freshly seeded database
+- a Docker build with `scripts/smoke-docker.sh`, which checks that pages load and
+  that data survives a redeploy
+
+The dependency audit only reports for now; it does not fail the build.

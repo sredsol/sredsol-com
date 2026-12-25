@@ -61,3 +61,7 @@ lh-*.json
 *.swo
 *~test-results/
 .hermes/
+
+# Playwright output
+test-results/
+playwright-report/

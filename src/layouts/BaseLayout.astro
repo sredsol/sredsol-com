@@ -5,6 +5,7 @@ import SearchModal from "../components/layout/SearchModal.astro";
 import SEO from "../components/seo/SEO.astro";
 import Analytics from "../components/layout/Analytics.astro";
 import { SITE_CONFIG, type Locale } from "../lib/site-config";
+import { ogImagePath } from "../lib/seo";
 import { t } from "../i18n/ui";
 import "../styles/global.css";
 // Preload the Latin subset of the heading + body variable fonts so the real
@@ -39,16 +40,6 @@ const {
   showThemeToggle = true,
 } = restProps;
 
-function defaultOgImage(routePath: string) {
-  if (routePath === "/") return `/og/home/${locale}`;
-  if (routePath === "/blog") return `/og/blog-list/${locale}`;
-  if (routePath.startsWith("/blog/"))
-    return `/og/blog/${locale}/${routePath.replace(/^\/blog\//, "")}`;
-  if (routePath === "/services") return `/og/services-list/${locale}`;
-  if (routePath.startsWith("/services/"))
-    return `/og/service/${locale}/${routePath.replace(/^\/services\//, "")}`;
-  return `/og/page/${locale}${routePath}`;
-}
 ---
 
 <!doctype html>
@@ -79,11 +70,8 @@ function defaultOgImage(routePath: string) {
     <script is:inline>
       function applyTheme() {
         try {
-          // Honor the main-site key first, then Starlight's key (so a choice made
-          // in the /docs section carries over), then the OS preference.
-          const stored =
-            localStorage.getItem("theme") ||
-            localStorage.getItem("starlight-theme");
+          // An explicit choice wins, then the OS preference.
+          const stored = localStorage.getItem("theme");
           if (stored === "dark") {
             document.documentElement.classList.add("dark");
             return;
@@ -110,7 +98,7 @@ function defaultOgImage(routePath: string) {
           description={description}
           locale={locale}
           path={path}
-          ogImage={ogImage ?? defaultOgImage(path)}
+          ogImage={ogImage ?? ogImagePath(path)}
         />
       )
     }

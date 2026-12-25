@@ -1,7 +1,7 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
-import { NodeIndicator, ScopeGauge, SignalBadge } from "../components/ui/data-display";
+import { NodeIndicator, ScopeGauge, Badge } from "../components/ui/data-display";
 import { SystemsLayerDiagram, LabCTA } from "../components/sections";
 import { siteConfig } from "../config/site.config";
 
@@ -36,7 +36,7 @@ const locale = (Astro.currentLocale || "en") as "en";
   <section class="tech-specs py-20">
     <div class="container">
       <header class="section-head">
-        <p class="section-head__eyebrow">KERNEL SPECIFICATIONS</p>
+        <p class="section-head__eyebrow">BUILDING BLOCKS</p>
         <h2 class="section-head__title">Computational Engines & Runtimes</h2>
         <p class="section-head__lead">
           Built on open, portable foundations with zero proprietary lock-in.
@@ -46,40 +46,40 @@ const locale = (Astro.currentLocale || "en") as "en";
       <div class="tech-specs__grid">
         <article class="spec-card">
           <header class="spec-card__header">
-            <SignalBadge protocol="WASM" status="operational" />
+            <Badge variant="outline" size="sm">WASM</Badge>
             <h3 class="spec-card__title">WebAssembly Execution Kernels</h3>
           </header>
           <p class="spec-card__description">
-            High-performance mathematical models and numerical algorithms compiled to WASM for sub-millisecond deterministic calculation.
+            Mathematical models and numerical algorithms compiled to WASM so they run directly in the browser.
           </p>
           <div class="spec-card__scope">
-            <ScopeGauge variant="waveform" label="Execution Throughput" value="60" unit="FPS" channel="WASM-01" />
+            <ScopeGauge variant="waveform" label="Numerical model" channel="WASM" />
           </div>
         </article>
 
         <article class="spec-card">
           <header class="spec-card__header">
-            <SignalBadge protocol="SQLITE" status="operational" />
+            <Badge variant="outline" size="sm">SQLITE</Badge>
             <h3 class="spec-card__title">Embedded Client SQLite</h3>
           </header>
           <p class="spec-card__description">
-            Offline-first persistent state storage via in-browser SQLite with local indexing and zero server latency for LearningOS.
+            Offline-first persistent state storage via in-browser SQLite with local indexing for LearningOS.
           </p>
           <div class="spec-card__scope">
-            <ScopeGauge variant="dial" label="Local IO Latency" value="0.8" unit="ms" channel="SQL-02" />
+            <ScopeGauge variant="dial" label="Local state" channel="SQLITE" />
           </div>
         </article>
 
         <article class="spec-card">
           <header class="spec-card__header">
-            <SignalBadge protocol="I2C / SPI" status="streaming" />
+            <Badge variant="outline" size="sm">I2C / SPI</Badge>
             <h3 class="spec-card__title">Hardware Telemetry Bus</h3>
           </header>
           <p class="spec-card__description">
             Bidirectional streaming bridges connecting virtual software instrumentation directly to microcontrollers and sensor arrays.
           </p>
           <div class="spec-card__scope">
-            <ScopeGauge variant="frequency" label="Bus Clock Rate" value="400" unit="kHz" channel="BUS-03" />
+            <ScopeGauge variant="frequency" label="Bus signals" channel="BUS" />
           </div>
         </article>
       </div>

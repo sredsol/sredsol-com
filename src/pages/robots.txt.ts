@@ -5,7 +5,7 @@ export async function GET() {
     "User-agent: *",
     "Allow: /",
     "Disallow: /api/",
-    `Sitemap: ${siteConfig.url}/sitemap-index.xml`,
+    `Sitemap: ${siteConfig.url}/sitemap.xml`,
   ];
 
   return new Response(lines.join("\n"), {

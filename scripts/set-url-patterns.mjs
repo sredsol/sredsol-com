@@ -1,15 +1,15 @@
 /**
  * Set each EmDash collection's `url_pattern` so the admin "View on site" /
  * Live View link — and all framework routing (sitemaps, menus, redirects,
- * `resolveEmDashPath`) — points at this template's real public routes.
+ * `resolveEmDashPath`) — points at this site's real public routes.
  *
  * Without a `url_pattern`, EmDash falls back to `/{collection}/{slug}`, so the
  * Contact page links to `/pages/contact` (a route that does not exist here)
- * instead of `/contact`. This template serves pages at the top level and posts
- * under `/blog`, so:
+ * instead of `/contact`. This site serves pages at the top level and posts
+ * under `/thinking`, so:
  *
  *   pages -> /{slug}        (e.g. contact -> /contact)
- *   posts -> /blog/{slug}   (e.g. welcome -> /blog/welcome)
+ *   posts -> /thinking/{slug}   (e.g. welcome -> /thinking/welcome)
  *
  * Fresh installs get these from `seed/seed.json`. Run this once against an
  * already-seeded database, then restart the app so the cached URL patterns are
@@ -26,7 +26,7 @@ import Database from "better-sqlite3";
 
 const DEFAULTS = {
   pages: "/{slug}",
-  posts: "/blog/{slug}",
+  posts: "/thinking/{slug}",
 };
 
 const overrides = {};

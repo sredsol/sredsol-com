@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Button } from "../components/ui/form";
+import { t } from "../i18n/ui";
+---
+
+<BaseLayout title={t("en", "notfound.title")} path="/404">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="error-page container">
+    <p class="error-page__code">404</p>
+    <h1 class="error-page__title">{t("en", "notfound.title")}</h1>
+    <p class="error-page__text">{t("en", "notfound.desc")}</p>
+    <Button variant="secondary" href="/">{t("en", "notfound.back")}</Button>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-page {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-3xl);
+    text-align: center;
+  }
+
+  .error-page__code {
+    margin: 0;
+    font-family: var(--font-mono);
+    color: var(--muted-foreground);
+  }
+
+  .error-page__title,
+  .error-page__text {
+    margin: 0;
+  }
+
+  .error-page__text {
+    color: var(--muted-foreground);
+  }
+</style>

@@ -7,7 +7,6 @@ export interface Props {
   locale?: Locale;
 }
 
-const isProd = import.meta.env.PROD;
 const { locale = "en" } = Astro.props as Props;
 ---
 
@@ -33,91 +32,119 @@ const { locale = "en" } = Astro.props as Props;
       </button>
     </div>
 
-    {
-      isProd ? (
-        <div class="search-modal__ui" data-pagefind-ui />
-      ) : (
-        <p class="search-modal__fallback">{t(locale, "search.devFallback")}</p>
-      )
-    }
+    <input
+      type="search"
+      class="search-modal__input"
+      data-search-input
+      data-label-empty={t(locale, "search.noResults")}
+      data-label-loading={t(locale, "search.loading")}
+      data-label-error={t(locale, "search.error")}
+      placeholder={t(locale, "search.placeholder")}
+      aria-label={t(locale, "search.placeholder")}
+      autocomplete="off"
+      maxlength="100"
+    />
+    <p class="search-modal__status" data-search-status role="status"></p>
+    <ul class="search-modal__results" data-search-results></ul>
   </div>
 </dialog>
 
-<script is:inline>
-  const dialog = document.getElementById("search-modal");
-  const triggers = document.querySelectorAll("[data-search-trigger]");
-  const closeButton = dialog?.querySelector("[data-search-close]");
-  // The mount point only exists in production builds (Pagefind index).
-  const pagefindMount = dialog?.querySelector("[data-pagefind-ui]");
-  let pagefindInitialized = false;
-  let pagefindLoading = null;
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#search-modal");
+  const input = dialog?.querySelector<HTMLInputElement>("[data-search-input]");
+  const status = dialog?.querySelector<HTMLElement>("[data-search-status]");
+  const list = dialog?.querySelector<HTMLElement>("[data-search-results]");
 
-  // Load the Pagefind UI bundle + styles on demand, the first time search is
-  // opened, so they never weigh on initial page load (TBT / unused JS).
-  const loadPagefind = () => {
-    if (pagefindLoading) return pagefindLoading;
-    pagefindLoading = new Promise((resolve) => {
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "/pagefind/pagefind-ui.css";
-      document.head.appendChild(css);
+  interface Result {
+    path: string;
+    title: string;
+    description: string;
+    kind: string;
+  }
 
-      const script = document.createElement("script");
-      script.src = "/pagefind/pagefind-ui.js";
-      script.onload = () => resolve();
-      script.onerror = () => resolve();
-      document.head.appendChild(script);
+  if (dialog && input && status && list) {
+    let timer = 0;
+    let request: AbortController | undefined;
+
+    const openSearch = () => {
+      if (!dialog.open) dialog.showModal();
+      input.focus();
+    };
+
+    const showResults = (results: Result[]) => {
+      list.replaceChildren(
+        ...results.map((result) => {
+          const link = document.createElement("a");
+          link.href = result.path;
+          link.className = "search-modal__result";
+          for (const key of ["kind", "title", "description"] as const) {
+            const part = document.createElement("span");
+            part.className = `search-modal__result-${key}`;
+            part.textContent = result[key];
+            link.append(part);
+          }
+          const item = document.createElement("li");
+          item.append(link);
+          return item;
+        }),
+      );
+    };
+
+    const search = async () => {
+      request?.abort();
+      const query = input.value.trim();
+      if (!query) {
+        showResults([]);
+        status.textContent = "";
+        return;
+      }
+      const current = new AbortController();
+      request = current;
+      status.textContent = input.dataset.labelLoading ?? "";
+      try {
+        const response = await fetch(
+          `/search.json?q=${encodeURIComponent(query)}`,
+          { signal: current.signal },
+        );
+        if (!response.ok) throw new Error(`Search returned ${response.status}`);
+        const { results } = (await response.json()) as { results: Result[] };
+        showResults(results);
+        status.textContent = results.length
+          ? ""
+          : (input.dataset.labelEmpty ?? "");
+      } catch {
+        if (current.signal.aborted) return;
+        showResults([]);
+        status.textContent = input.dataset.labelError ?? "";
+      }
+    };
+
+    input.addEventListener("input", () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(search, 200);
     });
-    return pagefindLoading;
-  };
 
-  const openSearch = async () => {
-    if (!dialog || typeof dialog.showModal !== "function") {
-      return;
-    }
+    document.querySelectorAll("[data-search-trigger]").forEach((trigger) => {
+      trigger.addEventListener("click", openSearch);
+    });
 
-    dialog.showModal();
+    dialog.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      if (target === dialog || target.closest("[data-search-close]")) {
+        dialog.close();
+      }
+    });
 
-    if (!pagefindMount) return;
-
-    await loadPagefind();
-
-    if (window.PagefindUI && !pagefindInitialized) {
-      pagefindInitialized = true;
-      window.__pagefindUI = new window.PagefindUI({
-        element: "[data-pagefind-ui]",
-        showSubResults: true,
-        autofocus: true,
-      });
-    }
-  };
-
-  const closeSearch = () => {
-    if (dialog?.open) {
-      dialog.close();
-    }
-  };
-
-  triggers.forEach((trigger) => {
-    trigger.addEventListener("click", openSearch);
-  });
-
-  closeButton?.addEventListener("click", closeSearch);
-
-  dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      closeSearch();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    const isShortcut =
-      (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
-    if (isShortcut) {
-      event.preventDefault();
-      openSearch();
-    }
-  });
+    document.addEventListener("keydown", (event) => {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+  }
 </script>
 
 <style>
@@ -246,24 +273,67 @@ const { locale = "en" } = Astro.props as Props;
     letter-spacing: 0.02em;
   }
 
-  .search-modal__fallback {
+  .search-modal__input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+
+  .search-modal__input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .search-modal__status {
+    margin: var(--space-sm) 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .search-modal__results {
     margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  /* Results are created by the script, so they carry no scope attribute. */
+  .search-modal__results :global(.search-modal__result) {
+    display: grid;
+    gap: 0.15rem;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .search-modal__results :global(.search-modal__result:hover),
+  .search-modal__results :global(.search-modal__result:focus-visible) {
+    background: var(--color-bg-secondary);
+  }
+
+  .search-modal__results :global(.search-modal__result:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .search-modal__results :global(.search-modal__result-kind) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     color: var(--color-text-secondary);
   }
 
-  /* Theme the Pagefind UI to the design tokens (monochrome, on-system). */
-  .search-modal__ui {
-    --pagefind-ui-scale: 0.85;
-    --pagefind-ui-primary: var(--color-text-primary);
-    --pagefind-ui-text: var(--color-text-primary);
-    --pagefind-ui-background: var(--color-bg-primary);
-    --pagefind-ui-border: var(--color-border);
-    --pagefind-ui-tag: var(--color-bg-secondary);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: var(--radius-lg);
-    --pagefind-ui-font: inherit;
+  .search-modal__results :global(.search-modal__result-title) {
+    font-weight: 600;
+  }
 
-    overflow-y: auto;
+  .search-modal__results :global(.search-modal__result-description) {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
   }
 
   @media (prefers-reduced-motion: reduce) {

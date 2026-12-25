@@ -1,6 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { createHash } from "node:crypto";
-import { brotliCompressSync, gzipSync } from "node:zlib";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
 /**
  * Sends a set of "real" security headers for the PUBLIC site (everything except
@@ -120,21 +120,15 @@ function setStaticHeaders(headers: Headers, isHttps: boolean): void {
     "Permissions-Policy",
     "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   );
-  // HSTS only over HTTPS (ignored, but pointless, on plain-HTTP dev).
+  // HSTS only over HTTPS. Kept to one day and to this host until every
+  // sredsol.com subdomain is confirmed on HTTPS; longer values are slow to undo.
   if (isHttps) {
-    headers.set(
-      "Strict-Transport-Security",
-      "max-age=63072000; includeSubDomains; preload",
-    );
+    headers.set("Strict-Transport-Security", "max-age=86400");
   }
 }
 
-// Compress the response body when the client signals support via
-// Accept-Encoding. Brotli is preferred (15-25% smaller than gzip), gzip is
-// the fallback. This is critical for server-rendered HTML pages — the
-// homepage is ~127KB uncompressed but only ~22KB with brotli, which cuts
-// FCP by ~400ms on mobile (4G) and pushes the PageSpeed performance score
-// from 99 to 100.
+// Compress HTML when the client supports it. Quality 5, not the default 11: the
+// default blocked the server for over 100 ms on the homepage to save about 12%.
 function compressBody(
   body: string,
   acceptEncoding: string,
@@ -143,7 +137,12 @@ function compressBody(
   encoding: string;
 } {
   if (acceptEncoding.includes("br")) {
-    return { buffer: brotliCompressSync(Buffer.from(body)), encoding: "br" };
+    return {
+      buffer: brotliCompressSync(Buffer.from(body), {
+        params: { [constants.BROTLI_PARAM_QUALITY]: 5 },
+      }),
+      encoding: "br",
+    };
   }
   if (acceptEncoding.includes("gzip")) {
     return { buffer: gzipSync(Buffer.from(body)), encoding: "gzip" };
@@ -161,6 +160,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const forwardedProto = context.request.headers.get("x-forwarded-proto");
   const isHttps =
     context.url.protocol === "https:" || forwardedProto === "https";
+
+  // Middleware runs again when a page rewrites to /404. That response already
+  // has its headers, and compressing it twice would make it unreadable.
+  if (response.headers.has("content-encoding")) return response;
 
   const contentType = response.headers.get("content-type") ?? "";
   const isHtml = contentType.includes("text/html");

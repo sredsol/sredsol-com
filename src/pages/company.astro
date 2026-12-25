@@ -60,7 +60,7 @@ const principles = [
     thesis:
       "Computation isn't merely a delivery mechanism for static text or video; it is an active medium for constructing and testing ideas.",
     practice:
-      "We build executable simulation kernels, dynamic geometric engines, and real-time state machines as active thinking instruments rather than passive instructional media.",
+      "We build executable simulation kernels, dynamic geometric engines, and state machines as active thinking instruments rather than passive instructional media.",
     systemDomain: "Algorithmic & Mathematical Systems",
   },
   {
@@ -71,7 +71,7 @@ const principles = [
     thesis:
       "Connect mathematical models to sensors, embedded microcontrollers, telemetry streams, and physical reality.",
     practice:
-      "We engineer low-latency hardware bridges (WebSerial, I2C/SPI), microcontroller drivers, and physical computing sandboxes that ground abstract algorithms in tangible physical phenomena.",
+      "We engineer hardware bridges (WebSerial, I2C/SPI), microcontroller drivers, and physical computing sandboxes that ground abstract algorithms in tangible physical phenomena.",
     systemDomain: "Hardware & Edge Computing",
   },
   {
@@ -109,10 +109,10 @@ const corporateTiers = [
   {
     layer: "03 // PROOF",
     label: "Interactive Studios",
-    description: "Five living computational sandboxes: Physical Computing, LearningOS, Observation Studio, OxiGeo, and MathArt.",
+    description: "Five computational studios: Physical Computing, LearningOS, Observation Studio, OxiGeo, and MathArt.",
     linkText: "Explore Studios →",
     href: "/explorations",
-    badge: "Live Systems",
+    badge: "Studios",
     accentColor: "var(--color-accent-amber)",
   },
 ];
@@ -148,7 +148,7 @@ const corporateTiers = [
             <span class="hero-pipeline-status-dot" aria-hidden="true"></span>
             <span class="hero-pipeline-label">METHODOLOGY PIPELINE // COGNITIVE CYCLE</span>
           </div>
-          <span class="hero-pipeline-bus">BUS: 100 Hz SYNC · 5 STAGES</span>
+          <span class="hero-pipeline-bus">5 STAGES</span>
         </div>
 
         <ol class="hero-pipeline-track">
@@ -214,13 +214,6 @@ const corporateTiers = [
                 <span class="principle-card__section-label">WHAT THIS MEANS IN PRACTICE</span>
                 <p class="principle-card__text principle-card__text--practice">{item.practice}</p>
               </div>
-
-              <footer class="principle-card__footer">
-                <span class="principle-card__status-indicator">
-                  <span class="principle-card__status-dot" aria-hidden="true" />
-                  <span>PRINCIPLE VERIFIED</span>
-                </span>
-              </footer>
             </article>
           ))
         }
@@ -272,9 +265,9 @@ const corporateTiers = [
           For collaboration, research partnerships, and inquiries about our studios and tools.
         </p>
         <div class="contact-card__meta">
-          <a href={`mailto:${siteConfig.email}`} class="contact-card__email">
+          <a href="/contact" class="contact-card__email">
             <span class="contact-card__email-icon" aria-hidden="true">✉</span>
-            <span>{siteConfig.email}</span>
+            <span>Contact us</span>
           </a>
         </div>
       </div>
@@ -631,28 +624,8 @@ const corporateTiers = [
     line-height: 1.55;
   }
 
-  .principle-card__footer {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: var(--space-xs);
-  }
 
-  .principle-card__status-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    color: var(--muted-foreground);
-    letter-spacing: 0.05em;
-  }
 
-  .principle-card__status-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--principle-accent, var(--color-brand-primary));
-  }
 
   /* Ecosystem Section (3-Tier Cards) */
   .ecosystem-section {

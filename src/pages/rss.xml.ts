@@ -1,10 +1,10 @@
 import rss from "@astrojs/rss";
 import { siteConfig } from "../config/site.config";
-import { getAllPosts } from "../lib/cms";
+import { loadPosts } from "../lib/cms";
 
 export async function GET() {
   // Published posts from EmDash, newest first.
-  const publishedPosts = await getAllPosts();
+  const { posts: publishedPosts } = await loadPosts();
 
   return rss({
     title: siteConfig.name,
@@ -13,7 +13,7 @@ export async function GET() {
     items: publishedPosts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
-      link: `/blog/${post.id}`,
+      link: `/thinking/${post.id}`,
       pubDate: new Date(post.data.publishDate),
       categories: post.data.tags ?? [],
       author: post.data.author,

@@ -14,14 +14,14 @@ const { class: className, initialFreq = 440, initialAmp = 3.3 } = Astro.props as
   <!-- Scope Header -->
   <div class="scope-header">
     <div class="scope-header__left">
-      <span class="scope-header__tag">SCOPE // CH-A</span>
-      <SignalBadge protocol="I2C" status="operational" latency="0.4ms" variant="terminal" />
+      <span class="scope-header__tag">OSCILLOSCOPE</span>
+      <SignalBadge variant="terminal" />
     </div>
 
     <div class="scope-header__right">
-      <span class="scope-telemetry-val" data-metric="freq">440.0 Hz</span>
+      <span class="scope-telemetry-val" data-metric="freq">{initialFreq.toFixed(1)} Hz</span>
       <span class="scope-telemetry-sep">|</span>
-      <span class="scope-telemetry-val" data-metric="vpp">3.30 Vpp</span>
+      <span class="scope-telemetry-val" data-metric="vpp">{initialAmp.toFixed(2)} Vpp</span>
     </div>
   </div>
 
@@ -116,6 +116,8 @@ const { class: className, initialFreq = 440, initialAmp = 3.3 } = Astro.props as
         if (freqLabel) freqLabel.textContent = `${freq.toFixed(1)} Hz`;
         if (vppLabel) vppLabel.textContent = `${amp.toFixed(2)} Vpp`;
       }
+
+      updateMetrics();
 
       freqSlider?.addEventListener("input", (e) => {
         freq = parseFloat((e.target as HTMLInputElement).value);

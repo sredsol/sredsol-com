@@ -16,11 +16,9 @@ const domains = [
     actionSubtitle: "Model · Simulate · Calculate",
     domain: "computation" as const,
     description:
-      "Mathematical formalisms, dynamic numerical simulation, spatial geometry, and high-performance algorithmic execution kernels.",
+      "Mathematical formalisms, dynamic numerical simulation, spatial geometry, and algorithms.",
     scopeVariant: "waveform" as const,
-    scopeLabel: "Kernel Latency",
-    scopeValue: "0.42",
-    scopeUnit: "ms",
+    scopeLabel: "Waveform",
     technologies: ["WASM", "Discrete Geometry", "Linear Algebra", "Simulation"],
     href: "/explorations/oxigeo",
   },
@@ -32,9 +30,7 @@ const domains = [
     description:
       "Interactive circuits, embedded microcontrollers, sensor buses, actuator drivers, and hardware-software bridges.",
     scopeVariant: "frequency" as const,
-    scopeLabel: "I2C / SPI Bus",
-    scopeValue: "400",
-    scopeUnit: "kHz",
+    scopeLabel: "Bus signals",
     technologies: ["MicroPython", "Embedded C", "UART / I2C", "Robotics"],
     href: "/explorations/physical-computing",
   },
@@ -46,9 +42,7 @@ const domains = [
     description:
       "Scientific telemetry instruments, spatial time-series analysis, astronomical capture, and multi-spectral sensors.",
     scopeVariant: "matrix" as const,
-    scopeLabel: "Telemetry Grid",
-    scopeValue: "16/16",
-    scopeUnit: "CH",
+    scopeLabel: "Sensor grid",
     technologies: ["Time-Series", "GIS / OxiGeo", "Spectrometry", "Sensors"],
     href: "/explorations/observation-studio",
   },
@@ -60,9 +54,7 @@ const domains = [
     description:
       "Constructivist cognitive workbenches, interactive concept modeling, exploratory discovery, and LearningOS.",
     scopeVariant: "dial" as const,
-    scopeLabel: "Cognitive Load",
-    scopeValue: "OPTIMAL",
-    scopeUnit: "",
+    scopeLabel: "Concept dial",
     technologies: ["LearningOS", "Explorable Explanations", "Local State"],
     href: "/explorations/learning-os",
   },
@@ -104,8 +96,6 @@ const domains = [
                 variant={item.scopeVariant}
                 channel={item.code.split(" // ")[0]}
                 label={item.scopeLabel}
-                value={item.scopeValue}
-                unit={item.scopeUnit}
               />
             </div>
 

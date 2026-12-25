@@ -251,6 +251,13 @@ Each phase ends in a working, reviewable site. Content work runs alongside from 
 **Done when:** a pull request runs every check, and staging survives a redeploy with its data intact.
 
 ### Phase 1: Clean base
+**Built 25 December 2026.** Notes on how it was done:
+- D1 to D10 are fixed. Search matches CMS articles, studios and pages in memory rather than through EmDash's full-text index, which would not have covered the studios. Revisit past a few hundred articles
+- The four essays are seeded as drafts, because a named author must confirm or reword them (B5)
+- Privacy and Terms are short, factual drafts and still need legal review. The contact address is unconfirmed
+- Existing databases need `pnpm remove-template-content --apply` once; see `SETUP.md`
+- `/services`, `/pricing` and `/docs` return 404. Add the redirect to `/programmes` when that page exists
+
 - Remove template pages, sections, docs and seed content
 - Fix D1 to D10
 - Label simulations and remove invented readings

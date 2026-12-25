@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { Post } from "../../lib/cms";
 import { Card } from "../ui/index";
 import { resolveRoute } from "../../i18n/routes";
 import { type Locale } from "../../lib/site-config";
@@ -8,7 +8,7 @@ import TagList from "./TagList.astro";
 import BlogImageSVG from "./BlogImageSVG.astro";
 
 export interface Props {
-  post: CollectionEntry<"blog">;
+  post: Post;
   variant?: "grid" | "list";
   locale?: Locale;
   /** Heading level for the card title; use "h2" when cards sit directly under the page h1. */
@@ -31,7 +31,7 @@ const excerpt =
   post.data.description.length > 180
     ? `${post.data.description.slice(0, 177)}...`
     : post.data.description;
-const href = resolveRoute(locale, `/blog/${post.id}`);
+const href = resolveRoute(locale, `/thinking/${post.id}`);
 const dateLabel = publishDate.toLocaleDateString("en-US", {
   year: "numeric",
   month: "short",
@@ -64,7 +64,7 @@ const dateLabel = publishDate.toLocaleDateString("en-US", {
       ><a href={href}>{post.data.title}</a></Heading
     >
     <p class="blog-card__excerpt">{excerpt}</p>
-    <TagList tags={post.data.tags ?? []} locale={locale} />
+    <TagList tags={post.data.tags} />
   </div>
 </Card>
 

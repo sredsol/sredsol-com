@@ -9,7 +9,7 @@ import { ExplorationCard } from "../../components/ui/data-display";
 
 const { slug } = Astro.params as { slug: string };
 const detail = await getPostEntry(slug);
-if (!detail) return new Response(null, { status: 404 });
+if (!detail) return Astro.rewrite("/404");
 
 const { post, content, headings } = detail;
 const locale = "en";
@@ -20,9 +20,9 @@ const portableComponents = {
 };
 
 const relatedSlugs = getRelatedExplorations(slug);
-const relatedExplorations = (
-  await Promise.all(relatedSlugs.map((s) => getExplorationBySlug(s)))
-).filter(Boolean);
+const relatedExplorations = relatedSlugs
+  .map((s) => getExplorationBySlug(s))
+  .filter((studio) => studio !== null);
 ---
 
 <BlogLayout post={post} locale={locale} headings={headings}>
@@ -37,14 +37,13 @@ const relatedExplorations = (
         <div class="related-explorations__grid mt-6">
           {relatedExplorations.map((exp) => (
             <ExplorationCard
-              title={exp!.title}
-              slug={exp!.slug}
-              domain={exp!.domain}
-              domainLabel={exp!.domainLabel}
-              status={exp!.status}
-              description={exp!.description}
-              sceneId={exp!.sceneId}
-              technologies={exp!.technologies}
+              title={exp.title}
+              slug={exp.slug}
+              domain={exp.domain}
+              domainLabel={exp.domainLabel}
+              description={exp.description}
+              sceneId={exp.sceneId}
+              technologies={exp.technologies}
             />
           ))}
         </div>

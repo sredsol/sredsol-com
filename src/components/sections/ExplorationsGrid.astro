@@ -2,7 +2,8 @@
 import { cn } from "../../lib/cn";
 import { ExplorationCard } from "../ui/data-display";
 import { Button } from "../ui/form";
-import { getAllExplorations, getRelatedArticleTitle } from "../../lib/explorations";
+import { loadPosts } from "../../lib/cms";
+import { getAllExplorations } from "../../lib/explorations";
 
 export interface Props {
   title?: string;
@@ -25,19 +26,20 @@ const {
   class: className,
 } = Astro.props as Props;
 
-const rawExplorations = await getAllExplorations();
-const allExplorations = rawExplorations.map((exp) => ({
+const { posts } = await loadPosts();
+const publishedArticle = (slugs: string[] = []) =>
+  posts.find((post) => slugs.includes(post.id));
+const allExplorations = getAllExplorations().map((exp) => ({
   title: exp.title,
   slug: exp.slug,
   domain: exp.domain,
   domainLabel: exp.domainLabel,
-  status: exp.status,
   description: exp.description,
   actionPipeline: exp.actionPipeline,
   sceneId: exp.sceneId,
   technologies: exp.technologies,
-  relatedArticleSlug: exp.relatedArticles?.[0],
-  relatedArticleTitle: getRelatedArticleTitle(exp.relatedArticles?.[0]),
+  relatedArticleSlug: publishedArticle(exp.relatedArticles)?.id,
+  relatedArticleTitle: publishedArticle(exp.relatedArticles)?.data.title,
   relationships: exp.relationships,
   href: `/explorations/${exp.slug}`,
 }));
@@ -68,7 +70,6 @@ const displayedExplorations = limit ? allExplorations.slice(0, limit) : allExplo
               slug={item.slug}
               domain={item.domain}
               domainLabel={item.domainLabel}
-              status={item.status}
               description={item.description}
               actionPipeline={item.actionPipeline}
               sceneId={item.sceneId}

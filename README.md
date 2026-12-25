@@ -2,7 +2,7 @@
 
 The official web platform and interactive gateway for **[SREDSOL](https://sredsol.com)** (*Technology for Exploration*). SREDSOL creates computational environments, interactive instruments, and intelligent tools for learning, observation, and creation.
 
-Built with **Astro 7 (SSR)**, **EmDash CMS** (SQLite + Cloudflare R2), and a lightweight **Svelte / Threlte / Canvas** interactive simulation layer.
+Built with **Astro 7 (SSR)**, **EmDash CMS** (SQLite + Cloudflare R2), and lightweight canvas simulations.
 
 ---
 
@@ -25,13 +25,12 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 
 1. **Presentation Layer (Astro 7 SSR)**:
    - Server-rendered output via `@astrojs/node` standalone adapter.
-   - Zero-JS baseline for public content, dynamic OpenGraph generation, semantic HTML, and Pagefind full-text search.
+   - Zero-JS baseline for public content, dynamic OpenGraph generation, semantic HTML, and site search.
    - Strict design tokens (`src/styles/tokens/`) with Tailwind CSS v4 and monochrome/spatial dark canvas aesthetic.
 2. **Knowledge & Content Engine (EmDash CMS)**:
    - Headless CMS backed by SQLite (`better-sqlite3`) with media hosted on Cloudflare R2 via private S3 proxy.
    - Structured collections for research essays (**Thinking**), dynamic pages, and taxonomies rendered via `<PortableText>`.
-   - Sandboxed plugin ecosystem (`sredsol-explorations`, `sredsol-seo`, `sredsol-relationships`).
-3. **Interactive & Simulation Layer (Svelte / Threlte / Canvas)**:
+3. **Interactive & Simulation Layer (Canvas)**:
    - Cursor-reactive Hero node field, telemetry scope gauges, and exploration card micro-scenes.
 
 ---

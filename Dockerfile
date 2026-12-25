@@ -25,6 +25,10 @@ RUN pnpm build
 # ---- Runtime -------------------------------------------------------------
 FROM base AS runtime
 ENV NODE_ENV=production
+# Social images are drawn with system fonts, and the slim image has none.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core \
+  && rm -rf /var/lib/apt/lists/*
 # Astro Node standalone server settings.
 ENV HOST=0.0.0.0
 ENV PORT=4321
@@ -45,5 +49,5 @@ RUN mkdir -p /app/data
 VOLUME ["/app/data"]
 
 EXPOSE 4321
-# Seeds starter content on a fresh volume, then starts the Astro Node server.
+# Seeds first content on a fresh volume, then starts the Astro Node server.
 ENTRYPOINT ["./docker-entrypoint.sh"]

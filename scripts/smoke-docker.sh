@@ -46,11 +46,10 @@ check_cms() {
     echo "The CMS did not start" >&2
     exit 1
   fi
-  slug="$(in_db "SELECT slug FROM ec_posts WHERE status = 'published' LIMIT 1")"
-  html="$(curl -fs -m 15 "$base/thinking")"
+  html="$(curl -fs -m 15 "$base/privacy")"
   case "$html" in
-    *"/thinking/$slug"*) ;;
-    *) echo "CMS article '$slug' is missing from /thinking" >&2; exit 1 ;;
+    *"What the site stores in your browser"*) ;;
+    *) echo "CMS content is missing from /privacy" >&2; exit 1 ;;
   esac
 }
 
@@ -64,6 +63,17 @@ done
 posts="$(in_db 'SELECT count(*) FROM ec_posts')"
 [ "$posts" -gt 0 ] || { echo "Fresh volume was not seeded" >&2; exit 1; }
 check_cms
+
+# Social images need the fonts installed in the image; without them the text is
+# missing and two different pages give the same picture.
+home="$(curl -fs -m 15 "$base/og/home.png" | cksum)"
+lab="$(curl -fs -m 15 "$base/og/lab.png" | cksum)"
+[ "$home" != "$lab" ] || { echo "Social images have no text" >&2; exit 1; }
+
+if docker run --rm -e DATABASE_URL=file:/elsewhere.db "$image" >/dev/null 2>&1; then
+  echo "The image accepted a database path it would ignore" >&2
+  exit 1
+fi
 in_db 'CREATE TABLE smoke_marker (id INTEGER); INSERT INTO smoke_marker VALUES (42);'
 
 docker stop "$name" >/dev/null

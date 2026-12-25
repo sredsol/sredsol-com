@@ -1,6 +1,6 @@
 # Setup & Deployment
 
-This template is server-rendered Astro backed by the EmDash CMS. Local dev uses
+This site is server-rendered Astro backed by the EmDash CMS. Local dev uses
 SQLite + local file storage with zero config; production self-hosts on Dokploy
 with SQLite on a persistent volume and media on Cloudflare R2.
 
@@ -22,11 +22,11 @@ pnpm dev
 
 1. Starts the Astro dev server on http://localhost:4321
 2. Runs database migrations against `./data/emdash.db` (SQLite)
-3. Seeds `seed/seed.json` on first run (collections + starter content)
+3. Seeds `seed/seed.json` on first run (collections + first content)
 
 Then:
 
-- Site: http://localhost:4321 — default locale at `/` and `/id/`, English at `/en/`
+- Site: http://localhost:4321 — English at `/`
 - Admin: http://localhost:4321/_emdash/admin — create the owner account on first visit
 
 Local uploads are written to `./data/uploads` and served by EmDash. The `./data`
@@ -34,7 +34,7 @@ directory is gitignored and safe to delete to reset to a clean seeded state.
 
 ## Editing content
 
-- Author the **blog** and **pages** collections in the admin panel.
+- Author the **posts** and **pages** collections in the admin panel.
 - Routes read EmDash at request time via `src/lib/cms.ts`; no rebuild is needed.
 - Run `pnpm types:cms` after changing collection schemas to refresh generated types.
 - Run `pnpm export-seed` to snapshot current content back into a seed file.
@@ -55,7 +55,7 @@ Set these in production (Dokploy → service → Environment). See `.env.example
 | Variable | Required | Purpose |
 |----------|----------|---------|
 | `SITE_URL` | recommended | Public production URL (canonical/OG/sitemap) |
-| `DATABASE_URL` | no | SQLite path; defaults to `file:./data/emdash.db` |
+| `DATABASE_URL` | no | Leave unset in Docker. The path is compiled in at build time, and the image refuses to start with any other value |
 | `S3_ENDPOINT` | for R2 | R2 S3 endpoint `https://<accountid>.r2.cloudflarestorage.com` |
 | `S3_BUCKET` | for R2 | R2 bucket name (presence of this switches storage to R2) |
 | `S3_ACCESS_KEY_ID` | for R2 | R2 access key (secret) |
@@ -97,15 +97,15 @@ The Astro Node adapter serves HTML/CSS/JS **uncompressed**. Compress at the **Tr
 reverse proxy Dokploy runs: add a `compress` middleware (excluding `text/event-stream` so
 EmDash live preview keeps working) and attach it to the app's router. Verify with
 `curl -sI -H "Accept-Encoding: br,gzip" https://your-domain | grep -i content-encoding`.
-Full config is in `/docs/deployment/dokploy`.
+The app also compresses its own HTML at a fast setting, so Traefik mainly covers CSS, JS and other assets.
 
 ### Security headers (CSP / HSTS)
 
 `src/middleware/security-headers.ts` sends a strict, hash-based `Content-Security-Policy`
 (no `'unsafe-inline'` for scripts) plus HSTS, `X-Frame-Options`, `X-Content-Type-Options`,
 `Referrer-Policy`, and `Permissions-Policy` on server-rendered pages. Astro middleware
-doesn't run for prerendered routes (`/docs`, `404`) or static assets, so also add a Traefik
-`headers` middleware for blanket coverage — full config is in `/docs/deployment/dokploy`.
+doesn't run for static assets, so also add a Traefik `headers` middleware for blanket
+coverage. HSTS is set to one day, without subdomains, until every subdomain is on HTTPS.
 Disable the app-level middleware with `DISABLE_SECURITY_HEADERS=1`.
 
 ### Cloudflare R2
@@ -123,7 +123,7 @@ volume and is intentionally gitignored. It gets there as follows:
 
 - **Schema migrations** run automatically the first time the server handles a request,
   so the database file and tables are created on the volume with no manual step.
-- **Starter content** is loaded by the container's `docker-entrypoint.sh`, which runs
+- **First content** is loaded by the container's `docker-entrypoint.sh`, which runs
   `emdash seed` from `seed/seed.json` **only when the database doesn't exist yet** (a
   fresh volume). Existing data is never touched, so redeploys are safe.
 
@@ -146,6 +146,23 @@ a live deployment, either:
 - run a targeted migration. For example, after adding `urlPattern` to collections in an
   older database, run `pnpm set-url-patterns` and restart.
 
+**Removing the old template content.** Databases created before December 2026 hold the
+starter template's posts and pages. In the container, from `/app`, preview the change, apply it
+(it makes a backup first), then restart the service:
+
+```bash
+pnpm remove-template-content
+pnpm remove-template-content --apply
+```
+
+The four SREDSOL essays arrive as **drafts**. Review and publish them in the admin.
+
+## Staging
+
+`https://new.sredsol.com` is the staging site. Every host except `sredsol.com` and
+`www.sredsol.com` sends `X-Robots-Tag: noindex`, so staging stays out of search results
+without a setting of its own.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`:
@@ -159,4 +176,6 @@ The dependency audit fails the build on high or critical advisories in productio
 packages.
 
 To run the browser tests locally after a Playwright update, first run
-`pnpm exec playwright install chromium`.
+`pnpm exec playwright install chromium`. They also need the test article:
+`pnpm exec emdash seed src/test/fixtures/article.json --database data/emdash.db`.
+It is published, so delete it afterwards if you keep that database.

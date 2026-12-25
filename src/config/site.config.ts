@@ -1,7 +1,5 @@
 /**
- * Site configuration — Centralized site settings following Astro Rocket reference
- * This is the source of truth for all site-wide configuration
- * It mirrors current SITE_CONFIG but with additional fields for future enhancements
+ * Site configuration: the source of truth for site-wide metadata and branding.
  */
 
 /** Site configuration interface */
@@ -12,7 +10,6 @@ export interface SiteConfig {
   description: string;
   author: string;
   email: string;
-  authorImage?: string;
 
   /* Social media and contact links */
   socialLinks: Array<{
@@ -34,21 +31,6 @@ export interface SiteConfig {
     bing: string;
   };
 
-  /* Open Graph and social image */
-  ogImage: string;
-
-  /* Blog configuration */
-  blog: {
-    postsPerPage: number;
-    tagCloudLimit: number;
-  };
-
-  /* Services configuration */
-  services: {
-    perPage: number;
-    tagCloudLimit: number;
-  };
-
   /* Article features */
   articleFeatures: {
     toc: {
@@ -61,9 +43,6 @@ export interface SiteConfig {
     comments: { enabled: boolean };
   };
 
-  /* Blog image overlay */
-  blogImageOverlay: boolean;
-
   /* Branding configuration */
   branding: {
     colors: {
@@ -75,7 +54,6 @@ export interface SiteConfig {
       border: string;
       ring: string;
     };
-    logo: { light: string; dark: string };
     favicon: string;
   };
 
@@ -96,7 +74,6 @@ export const siteConfig: SiteConfig = {
     "Technology for Exploration — We build computational systems, interactive instruments, and intelligent tools for learning, observation, and creation.",
   author: "SREDSOL",
   email: "contact@sredsol.com",
-  authorImage: "/images/author.jpg",
 
   /* Social links */
   socialLinks: [
@@ -130,21 +107,6 @@ export const siteConfig: SiteConfig = {
     bing: "",
   },
 
-  /* Social image */
-  ogImage: "/images/og-default.jpg",
-
-  /* Blog configuration */
-  blog: {
-    postsPerPage: 10,
-    tagCloudLimit: 20,
-  },
-
-  /* Services configuration */
-  services: {
-    perPage: 12,
-    tagCloudLimit: 20,
-  },
-
   /* Article features */
   articleFeatures: {
     toc: {
@@ -157,9 +119,6 @@ export const siteConfig: SiteConfig = {
     comments: { enabled: false },
   },
 
-  /* Blog image overlay */
-  blogImageOverlay: true,
-
   /* Branding */
   branding: {
     colors: {
@@ -170,10 +129,6 @@ export const siteConfig: SiteConfig = {
       foreground: "#171717",
       border: "#e5e5e5",
       ring: "#171717",
-    },
-    logo: {
-      light: "/logos/logo-light.svg",
-      dark: "/logos/logo-dark.svg",
     },
     favicon: "/favicon.svg",
   },

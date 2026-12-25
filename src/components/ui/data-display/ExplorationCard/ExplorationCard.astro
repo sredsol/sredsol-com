@@ -10,7 +10,6 @@ export interface Props {
   slug: string;
   domain: "computation" | "physical" | "observation" | "learning";
   domainLabel: string;
-  status?: "active" | "lab" | "archived";
   description: string;
   actionPipeline?: string;
   sceneId?: string;
@@ -32,7 +31,6 @@ const {
   slug,
   domain,
   domainLabel,
-  status = "active",
   description,
   actionPipeline,
   sceneId,
@@ -44,13 +42,6 @@ const {
   href = `/explorations/${slug}`,
   class: className,
 } = Astro.props as Props;
-
-const telemetryTag = {
-  physical: "400kHz BUS // ONLINE",
-  learning: "SQLITE KERNEL // SYNCED",
-  observation: "16-CH TELEMETRY // STREAMING",
-  computation: "WASM MATRIX // ACTIVE",
-}[domain];
 ---
 
 <Card
@@ -67,12 +58,8 @@ const telemetryTag = {
     <div class="exploration-card__status-bar">
       <div class="exploration-card__status-left">
         <Badge variant="outline" size="sm">{domainLabel}</Badge>
-        <span class="exploration-card__telemetry-chip">
-          <span class="exploration-card__chip-dot"></span>
-          <span>{telemetryTag}</span>
-        </span>
       </div>
-      <SignalBadge status={status === "active" ? "operational" : "lab"} variant="minimal" />
+      <SignalBadge label="SIMULATED PREVIEW" variant="minimal" />
     </div>
 
     <div class="exploration-card__preview">
@@ -141,7 +128,7 @@ const telemetryTag = {
       <div class="exploration-card__related">
         <span class="exploration-card__related-label">RESEARCH:</span>
         <a href={`/thinking/${relatedArticleSlug}`} class="exploration-card__related-link">
-          <span>{relatedArticleTitle || "Explore related research notes"}</span>
+          <span>{relatedArticleTitle}</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
       </div>
@@ -150,7 +137,7 @@ const telemetryTag = {
 
   <div slot="footer" class="exploration-card__footer">
     <a href={href} class="exploration-card__action">
-      <span>Enter Studio Environment</span>
+      <span>View studio</span>
       <span class="exploration-card__arrow" aria-hidden="true">&rarr;</span>
     </a>
   </div>
@@ -191,26 +178,7 @@ const telemetryTag = {
     gap: var(--space-sm);
   }
 
-  .exploration-card__telemetry-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-brand-primary);
-    background: color-mix(in srgb, var(--color-brand-primary) 10%, transparent);
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid color-mix(in srgb, var(--color-brand-primary) 25%, transparent);
-  }
 
-  .exploration-card__chip-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--color-brand-primary);
-    box-shadow: 0 0 6px var(--color-brand-primary);
-  }
 
   .exploration-card__preview {
     position: relative;

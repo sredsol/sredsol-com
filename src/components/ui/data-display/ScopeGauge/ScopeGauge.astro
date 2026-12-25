@@ -1,11 +1,10 @@
 ---
 import { cn } from "../../../../lib/cn";
 
+/** A decorative instrument. It takes no value, because it measures nothing. */
 export interface Props {
   variant?: "waveform" | "dial" | "frequency" | "matrix";
   label: string;
-  value?: string | number;
-  unit?: string;
   channel?: string;
   animated?: boolean;
   class?: string;
@@ -14,18 +13,15 @@ export interface Props {
 const {
   variant = "waveform",
   label,
-  value,
-  unit,
   channel = "SCOPE-01",
   animated = true,
   class: className,
 } = Astro.props as Props;
 ---
 
-<div class={cn("scope-gauge", `scope-gauge--${variant}`, className)} role="region" aria-label={`Scope: ${label}`}>
+<div class={cn("scope-gauge", `scope-gauge--${variant}`, className)} role="group" aria-label={`Illustration: ${label}`}>
   <header class="scope-gauge__header">
     <div class="scope-gauge__channel">
-      <span class="scope-gauge__status-led" aria-hidden="true"></span>
       <span class="scope-gauge__channel-name">{channel}</span>
     </div>
     <span class="scope-gauge__label">{label}</span>
@@ -124,12 +120,7 @@ const {
     )}
   </div>
 
-  {(value !== undefined || unit) && (
-    <footer class="scope-gauge__footer">
-      <span class="scope-gauge__value">{value}</span>
-      {unit && <span class="scope-gauge__unit">{unit}</span>}
-    </footer>
-  )}
+  <footer class="scope-gauge__footer">ILLUSTRATION</footer>
 </div>
 
 
@@ -164,13 +155,6 @@ const {
     font-weight: 700;
   }
 
-  .scope-gauge__status-led {
-    width: 0.35rem;
-    height: 0.35rem;
-    border-radius: var(--radius-full);
-    background: var(--success);
-    box-shadow: 0 0 4px color-mix(in srgb, var(--success) 60%, transparent);
-  }
 
   .scope-gauge__label {
     color: var(--foreground);
@@ -270,19 +254,13 @@ const {
     padding: 0.35rem 0.65rem;
     border-top: 1px solid var(--border);
     background: var(--card);
-    font-family: var(--font-mono);
-  }
-
-  .scope-gauge__value {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--foreground);
-  }
-
-  .scope-gauge__unit {
-    font-size: 0.6875rem;
     color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
   }
+
+
 
   @media (prefers-reduced-motion: reduce) {
     .scope-gauge__path--animated,

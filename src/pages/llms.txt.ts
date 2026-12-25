@@ -1,86 +1,31 @@
 import type { APIRoute } from "astro";
 import { siteConfig } from "../config/site.config";
+import { loadPosts } from "../lib/cms";
+import { getAllExplorations } from "../lib/explorations";
+import { absoluteUrl, sitePages } from "../lib/site-pages";
 
-export const prerender = true;
+const line = (title: string, path: string, description: string) =>
+  `- [${title}](${absoluteUrl(path)}): ${description}`;
 
-interface LlmLink {
-  label: string;
-  path: string;
-  description: string;
-}
-
-const corePages: LlmLink[] = [
-  {
-    label: "Home",
-    path: "/",
-    description: "Production-ready marketing homepage.",
-  },
-  {
-    label: "About",
-    path: "/about",
-    description: "Project background and overview.",
-  },
-  { label: "Services", path: "/services", description: "Service offerings." },
-  {
-    label: "Pricing",
-    path: "/pricing",
-    description: "Plans and pricing tiers.",
-  },
-  { label: "Contact", path: "/contact", description: "Contact details." },
-  { label: "Blog", path: "/blog", description: "Articles and updates." },
-  {
-    label: "Documentation",
-    path: "/docs",
-    description: "Setup and usage guides.",
-  },
-];
-
-const stack: LlmLink[] = [
-  {
-    label: "Astro",
-    path: "https://astro.build",
-    description: "Static site generator for fast content sites.",
-  },
-  {
-    label: "Starlight",
-    path: "https://starlight.astro.build",
-    description: "Documentation framework for Astro.",
-  },
-  {
-    label: "EmDash",
-    path: "https://github.com/emdash-cms/emdash",
-    description: "Git-friendly CMS for the blog and pages.",
-  },
-  {
-    label: "Docker",
-    path: "https://www.docker.com",
-    description: "Containerized self-hosting, with Cloudflare R2 for media.",
-  },
-];
-
-export const GET: APIRoute = () => {
-  const base = siteConfig.url.replace(/\/$/, "");
-  const toUrl = (path: string) =>
-    path.startsWith("http") ? path : `${base}${path}`;
-  const section = (links: LlmLink[]) =>
-    links
-      .map((l) => `- [${l.label}](${toUrl(l.path)}): ${l.description}`)
-      .join("\n");
-
-  const body = `# ${siteConfig.name}
-
-> ${siteConfig.description}. Ships with light/dark theming, a multilanguage-ready i18n engine (English by default), blog, documentation, and SEO defaults.
-
-## Core Pages
-
-${section(corePages)}
-
-## Stack
-
-${section(stack)}
-`;
-
-  return new Response(body, {
+export const GET: APIRoute = async () => {
+  const { posts } = await loadPosts();
+  const sections = [
+    `# ${siteConfig.name}\n\n> ${siteConfig.description}`,
+    `## Pages\n\n${sitePages.map((p) => line(p.title, p.path, p.description)).join("\n")}`,
+    `## Studios\n\n${getAllExplorations()
+      .map((s) => line(s.title, `/explorations/${s.slug}`, s.description))
+      .join("\n")}`,
+  ];
+  if (posts.length > 0) {
+    sections.push(
+      `## Articles\n\n${posts
+        .map((p) =>
+          line(p.data.title, `/thinking/${p.id}`, p.data.description),
+        )
+        .join("\n")}`,
+    );
+  }
+  return new Response(`${sections.join("\n\n")}\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

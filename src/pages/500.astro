@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Button } from "../components/ui/form";
+
+---
+
+<BaseLayout title="Something went wrong" path="/500">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="error-page container">
+    <p class="error-page__code">500</p>
+    <h1 class="error-page__title">Something went wrong</h1>
+    <p class="error-page__text">This page can't be loaded right now. Please try again shortly.</p>
+    <Button variant="secondary" href="/">Back to Home</Button>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-page {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-3xl);
+    text-align: center;
+  }
+
+  .error-page__code {
+    margin: 0;
+    font-family: var(--font-mono);
+    color: var(--muted-foreground);
+  }
+
+  .error-page__title,
+  .error-page__text {
+    margin: 0;
+  }
+
+  .error-page__text {
+    color: var(--muted-foreground);
+  }
+</style>

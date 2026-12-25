@@ -1,5 +1,5 @@
 {
-  "name": "astro-emdash-sqlite-r2-starter",
+  "name": "sredsol-website",
   "description": "Machine-readable catalog of the three-tier architecture: Components -> Sections -> Pages.",
   "tiers": ["component", "section", "page"],
   "importAliases": {
@@ -165,14 +165,14 @@
       "name": "SignalBadge",
       "tier": "component",
       "path": "src/components/ui/data-display/SignalBadge/SignalBadge.astro",
-      "props": ["protocol", "status", "latency", "variant", "class"],
+      "props": ["label", "protocol", "variant", "class"],
       "i18nAware": false
     },
     {
       "name": "ScopeGauge",
       "tier": "component",
       "path": "src/components/ui/data-display/ScopeGauge/ScopeGauge.astro",
-      "props": ["variant", "label", "value", "unit", "channel", "animated", "class"],
+      "props": ["variant", "label", "channel", "animated", "class"],
       "i18nAware": false
     },
     {
@@ -186,7 +186,7 @@
       "name": "ExplorationCard",
       "tier": "component",
       "path": "src/components/ui/data-display/ExplorationCard/ExplorationCard.astro",
-      "props": ["title", "slug", "domain", "domainLabel", "status", "description", "sceneId", "technologies", "href", "class"],
+      "props": ["title", "slug", "domain", "domainLabel", "description", "sceneId", "technologies", "href", "class"],
       "i18nAware": false
     },
     {
@@ -210,8 +210,6 @@
       "props": ["sceneId", "class"],
       "i18nAware": false
     },
-
-
     {
       "name": "BlogCard",
       "tier": "component",
@@ -251,7 +249,7 @@
       "name": "TagList",
       "tier": "component",
       "path": "src/components/blog/TagList.astro",
-      "props": ["tags", "basePath", "locale"],
+      "props": ["tags"],
       "i18nAware": true
     },
     {
@@ -260,121 +258,9 @@
       "path": "src/components/blog/TableOfContents.astro",
       "props": ["headings", "layout", "maxDepth", "minHeadings", "title", "locale"],
       "i18nAware": true
-    },
-    {
-      "name": "ServiceCard",
-      "tier": "component",
-      "path": "src/components/services/ServiceCard.astro",
-      "props": ["service", "locale", "headingLevel"],
-      "i18nAware": true
     }
   ],
   "sections": [
-    {
-      "name": "Hero",
-      "tier": "section",
-      "path": "src/components/hero/Hero.astro",
-      "props": ["variant", "size", "eyebrow", "headline", "subheadline", "primaryCta", "secondaryCta", "locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "FeatureTabs",
-      "tier": "section",
-      "path": "src/components/landing/FeatureTabs.astro",
-      "props": ["tabs"],
-      "i18nAware": true
-    },
-    {
-      "name": "StackMarquee",
-      "tier": "section",
-      "path": "src/components/landing/StackMarquee.astro",
-      "props": ["items", "pauseOnHover"],
-      "i18nAware": false
-    },
-    {
-      "name": "TechStack",
-      "tier": "section",
-      "path": "src/components/landing/TechStack.astro",
-      "props": ["items"],
-      "i18nAware": false
-    },
-    {
-      "name": "Credibility",
-      "tier": "section",
-      "path": "src/components/landing/Credibility.astro",
-      "props": ["stats", "logos"],
-      "i18nAware": true
-    },
-    {
-      "name": "LighthouseScores",
-      "tier": "section",
-      "path": "src/components/landing/LighthouseScores.astro",
-      "props": ["scores"],
-      "i18nAware": false
-    },
-    {
-      "name": "CTA",
-      "tier": "section",
-      "path": "src/components/ui/marketing/CTA/CTA.astro",
-      "props": ["eyebrow", "title", "content", "primaryText", "primaryHref", "secondaryText", "secondaryHref", "centered"],
-      "i18nAware": true
-    },
-    {
-      "name": "SocialProof",
-      "tier": "section",
-      "path": "src/components/ui/marketing/SocialProof/SocialProof.astro",
-      "props": ["title", "items"],
-      "i18nAware": true
-    },
-    {
-      "name": "FeatureGrid",
-      "tier": "section",
-      "path": "src/components/FeatureGrid.astro",
-      "props": ["title", "features", "columns"],
-      "i18nAware": true
-    },
-    {
-      "name": "FAQ",
-      "tier": "section",
-      "path": "src/components/FAQ.astro",
-      "props": ["title", "items"],
-      "i18nAware": true
-    },
-    {
-      "name": "Newsletter",
-      "tier": "section",
-      "path": "src/components/sections/Newsletter.astro",
-      "props": ["title", "description", "placeholder", "buttonLabel", "action"],
-      "i18nAware": true
-    },
-    {
-      "name": "Pricing",
-      "tier": "section",
-      "path": "src/components/sections/Pricing.astro",
-      "props": ["title", "description", "plans"],
-      "i18nAware": true
-    },
-    {
-      "name": "Team",
-      "tier": "section",
-      "path": "src/components/sections/Team.astro",
-      "props": ["title", "description", "members"],
-      "i18nAware": true
-    },
-    {
-      "name": "Comparison",
-      "tier": "section",
-      "path": "src/components/sections/Comparison.astro",
-      "props": ["title", "description", "columns", "rows"],
-      "i18nAware": true
-    },
-    {
-      "name": "LogoCloud",
-      "tier": "section",
-      "path": "src/components/sections/LogoCloud.astro",
-      "props": ["title", "logos"],
-      "i18nAware": true
-    },
     {
       "name": "HeroNodeField",
       "tier": "section",
@@ -416,24 +302,75 @@
       "path": "src/components/sections/LabCTA.astro",
       "props": ["locale", "class"],
       "i18nAware": true
+    },
+    {
+      "name": "EditorialManifesto",
+      "tier": "section",
+      "path": "src/components/sections/EditorialManifesto.astro",
+      "props": ["locale", "class"],
+      "i18nAware": false
     }
   ],
   "pages": [
-    { "name": "Home", "path": "src/pages/index.astro", "locales": ["en"] },
-    { "name": "Explorations", "path": "src/pages/explorations.astro", "locales": ["en"] },
-    { "name": "Exploration Detail", "path": "src/pages/explorations/[slug].astro", "locales": ["en"] },
-    { "name": "Technology", "path": "src/pages/technology.astro", "locales": ["en"] },
-    { "name": "Thinking", "path": "src/pages/thinking.astro", "locales": ["en"] },
-    { "name": "Thinking Article", "path": "src/pages/thinking/[slug].astro", "locales": ["en"] },
-    { "name": "Lab", "path": "src/pages/lab.astro", "locales": ["en"] },
-
-    { "name": "Company", "path": "src/pages/company.astro", "locales": ["en"] },
-    { "name": "About", "path": "src/pages/about.astro", "locales": ["en"] },
-    { "name": "Services", "path": "src/pages/services.astro", "locales": ["en"] },
-    { "name": "Pricing", "path": "src/pages/pricing.astro", "locales": ["en"] },
-    { "name": "Contact", "path": "src/pages/contact.astro", "locales": ["en"] },
-    { "name": "Blog", "path": "src/pages/blog.astro", "locales": ["en"] }
+    {
+      "name": "Home",
+      "path": "src/pages/index.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Explorations",
+      "path": "src/pages/explorations.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Exploration Detail",
+      "path": "src/pages/explorations/[slug].astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Technology",
+      "path": "src/pages/technology.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Thinking",
+      "path": "src/pages/thinking.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Thinking Article",
+      "path": "src/pages/thinking/[slug].astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Lab",
+      "path": "src/pages/lab.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Company",
+      "path": "src/pages/company.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Contact",
+      "path": "src/pages/contact.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Privacy",
+      "path": "src/pages/privacy.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Terms",
+      "path": "src/pages/terms.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Not Found",
+      "path": "src/pages/404.astro",
+      "locales": ["en"]
+    }
   ]
 }
-
-

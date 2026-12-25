@@ -15,91 +15,35 @@ import { siteConfig } from "../../config/site.config";
 import {
   getExplorationBySlug,
   getAllExplorations,
-  getRelatedArticleTitle,
 } from "../../lib/explorations";
-import { getRelatedArticles } from "../../emdash/sredsol-relationships";
-import { getPostEntry } from "../../lib/cms";
+import { loadPosts } from "../../lib/cms";
+import { calcReadingTime } from "../../lib/utils";
 
 const { slug } = Astro.params as { slug: string };
-const studio = await getExplorationBySlug(slug);
+const studio = getExplorationBySlug(slug);
 
-if (!studio) {
-  return new Response(null, { status: 404 });
-}
+if (!studio) return Astro.rewrite("/404");
 
 const locale = (Astro.currentLocale || "en") as "en";
-const allStudios = await getAllExplorations();
-const otherStudios = allStudios.filter(
-  (s) => s.slug !== studio.slug && s.id !== studio.id
-);
+const otherStudios = getAllExplorations().filter((s) => s.slug !== slug);
 
-const relatedSlugs = studio.relatedArticles?.length
-  ? studio.relatedArticles
-  : getRelatedArticles(studio.slug);
+const relatedSlugs = studio.relatedArticles ?? [];
+const { posts } = await loadPosts();
+const relatedPosts = posts
+  .filter((post) => relatedSlugs.includes(post.id))
+  .map((post) => ({
+    slug: post.id,
+    title: post.data.title,
+    description: post.data.description,
+    readingTime: calcReadingTime(post.body).minutes,
+  }));
 
-const relatedPosts = (
-  await Promise.all(
-    relatedSlugs.map(async (artSlug) => {
-      try {
-        const detail = await getPostEntry(artSlug);
-        if (detail && detail.post) {
-          return {
-            slug: artSlug,
-            title: detail.post.data.title,
-            description: detail.post.data.description || "",
-            readingTime: 4,
-          };
-        }
-      } catch {
-        // fallback
-      }
-      return {
-        slug: artSlug,
-        title: getRelatedArticleTitle(artSlug),
-        description:
-          "Foundational research and architectural theory exploring this computational system.",
-        readingTime: 5,
-      };
-    })
-  )
-).filter(Boolean);
-
-const domainTelemetry: Record<string, { label: string; bus: string; clock: string; gaugeType: "waveform" | "dial" | "frequency"; unit: string; value: string }> = {
-  physical: {
-    label: "PHYSICAL SYSTEMS // 02",
-    bus: "400kHz I2C / SPI / WebSerial",
-    clock: "400 kHz",
-    gaugeType: "frequency",
-    unit: "kHz",
-    value: "400",
-  },
-  learning: {
-    label: "LEARNING // 04",
-    bus: "Local SQLite VFS / Reactive State",
-    clock: "0.8 ms",
-    gaugeType: "dial",
-    unit: "ms",
-    value: "0.8",
-  },
-  observation: {
-    label: "OBSERVATION // 03",
-    bus: "16-CH FFT WebSockets Buffer",
-    clock: "60 FPS",
-    gaugeType: "waveform",
-    unit: "FPS",
-    value: "60",
-  },
-  computation: {
-    label: "COMPUTATION // 01",
-    bus: "WASM Vector Matrix / Shader Pipeline",
-    clock: "120 GFLOP/s",
-    gaugeType: "waveform",
-    unit: "GFLOP/s",
-    value: "120",
-  },
-};
-
-const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computation;
+const gaugeByDomain = {
+  physical: "frequency",
+  learning: "dial",
+  observation: "waveform",
+  computation: "waveform",
+} as const;
 ---
 
 <MarketingLayout
@@ -130,15 +74,10 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
 
       <div class="studio-hero__meta">
         <NodeIndicator
-          label={studio.domainLabel || telemetryInfo.label}
-          code={`SYS-0${studio.order}`}
-          status={studio.status === "active" ? "active" : "lab"}
+          label={studio.domainLabel}
+          status="idle"
           size="sm"
         />
-        <span class="studio-hero__telemetry-chip">
-          <span class="studio-hero__telemetry-dot" aria-hidden="true"></span>
-          <span>{telemetryInfo.bus}</span>
-        </span>
       </div>
 
       <h1 class="studio-hero__title">{studio.title}</h1>
@@ -154,8 +93,8 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
       }
 
       <div class="studio-hero__actions">
-        <Button variant="primary" size="lg" href={`/lab?scene=${studio.sceneId}`}>
-          <span>Launch Interactive Lab Session</span>
+        <Button variant="primary" size="lg" href="/lab">
+          <span>Open the Lab</span>
           <span aria-hidden="true">&rarr;</span>
         </Button>
         <Button variant="secondary" size="lg" href="/explorations">
@@ -165,7 +104,7 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
     </div>
   </section>
 
-  <!-- Live Interactive Viewport Section -->
+  <!-- Simulated preview -->
   <section class="studio-viewport-section py-12" id="simulation">
     <div class="container">
       <div class="studio-viewport-card">
@@ -175,33 +114,13 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
             <span class="studio-viewport-card__hud-id">SCENE: {studio.sceneId}</span>
           </div>
           <div class="studio-viewport-card__hud-right">
-            <SignalBadge
-              status={studio.status === "active" ? "streaming" : "operational"}
-              protocol={studio.domain.toUpperCase()}
-            />
+            <SignalBadge label="SIMULATED PREVIEW" />
           </div>
         </header>
 
         <div class="studio-viewport-canvas-wrapper">
           <StudioPreview sceneId={studio.sceneId} class="studio-viewport-preview" />
         </div>
-
-        <footer class="studio-viewport-card__telemetry-footer">
-          <div class="studio-telemetry-metrics">
-            <div class="studio-telemetry-metric">
-              <span class="studio-telemetry-metric__label">CLOCK / RATE</span>
-              <span class="studio-telemetry-metric__val">{telemetryInfo.clock}</span>
-            </div>
-            <div class="studio-telemetry-metric">
-              <span class="studio-telemetry-metric__label">BUS PROTOCOL</span>
-              <span class="studio-telemetry-metric__val">{telemetryInfo.bus}</span>
-            </div>
-            <div class="studio-telemetry-metric">
-              <span class="studio-telemetry-metric__label">EXECUTION STATE</span>
-              <span class="studio-telemetry-metric__val">{studio.status.toUpperCase()} // SYNCHRONIZED</span>
-            </div>
-          </div>
-        </footer>
       </div>
     </div>
   </section>
@@ -213,37 +132,35 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
         <p class="section-head__eyebrow">SYSTEM SPECIFICATION</p>
         <h2 class="section-head__title">Architecture & Execution Stack</h2>
         <p class="section-head__lead">
-          Detailed technical parameters, hardware-software bridges, and kernel primitives powering {studio.title}.
+          The main technologies and ideas behind {studio.title}.
         </p>
       </header>
 
       <div class="studio-specs-grid">
         <article class="spec-card">
           <header class="spec-card__header">
-            <SignalBadge protocol="CORE" status="operational" />
+            <Badge variant="outline" size="sm">CORE</Badge>
             <h3 class="spec-card__title">Execution Kernel</h3>
           </header>
           <p class="spec-card__description">
-            High-performance mathematical models and execution pipelines compiled to portable binaries for sub-millisecond calculation.
+            Mathematical models and execution pipelines compiled to portable binaries.
           </p>
           <div class="spec-card__scope">
             <ScopeGauge
-              variant={telemetryInfo.gaugeType}
-              label="Throughput / Telemetry"
-              value={telemetryInfo.value}
-              unit={telemetryInfo.unit}
-              channel={`SYS-0${studio.order}`}
+              variant={gaugeByDomain[studio.domain]}
+              label="Model output"
+              channel="CORE"
             />
           </div>
         </article>
 
         <article class="spec-card">
           <header class="spec-card__header">
-            <SignalBadge protocol="BRIDGE" status="streaming" />
+            <Badge variant="outline" size="sm">BRIDGE</Badge>
             <h3 class="spec-card__title">Data & Bus Protocols</h3>
           </header>
           <p class="spec-card__description">
-            Deterministic protocol bridges connecting client memory space, streaming telemetry queues, and physical interfaces.
+            Protocol bridges connecting software, sensor data and physical interfaces.
           </p>
           <ul class="studio-tech-list" aria-label="Technologies used">
             {
@@ -258,7 +175,7 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
           studio.relationships && (
             <article class="spec-card">
               <header class="spec-card__header">
-                <SignalBadge protocol="GRAPH" status="operational" />
+                <Badge variant="outline" size="sm">GRAPH</Badge>
                 <h3 class="spec-card__title">Knowledge & System Graph</h3>
               </header>
               <div class="studio-rel-stack">
@@ -343,7 +260,6 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
                   slug={item.slug}
                   domain={item.domain}
                   domainLabel={item.domainLabel}
-                  status={item.status}
                   description={item.description}
                   actionPipeline={item.actionPipeline}
                   sceneId={item.sceneId}
@@ -415,25 +331,7 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
     flex-wrap: wrap;
   }
 
-  .studio-hero__telemetry-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--muted-foreground);
-    padding: var(--space-2xs) var(--space-sm);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--card) 40%, transparent);
-  }
 
-  .studio-hero__telemetry-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: var(--color-brand-primary);
-  }
 
   .studio-hero__title {
     margin: 0;
@@ -539,44 +437,11 @@ const telemetryInfo = domainTelemetry[studio.domain] || domainTelemetry.computat
     border-radius: 0 !important;
   }
 
-  .studio-viewport-card__telemetry-footer {
-    padding: var(--space-md) var(--space-lg);
-    background: color-mix(in srgb, var(--background) 90%, transparent);
-    border-top: 1px solid var(--border);
-  }
 
-  .studio-telemetry-metrics {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
 
-  @media (min-width: 48rem) {
-    .studio-telemetry-metrics {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
 
-  .studio-telemetry-metric {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-  }
 
-  .studio-telemetry-metric__label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--muted-foreground);
-    letter-spacing: 0.05em;
-  }
 
-  .studio-telemetry-metric__val {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--foreground);
-  }
 
   /* Specs Grid */
   .studio-specs-section {

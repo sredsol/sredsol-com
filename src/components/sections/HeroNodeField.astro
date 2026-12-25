@@ -2,7 +2,7 @@
 import { cn } from "../../lib/cn";
 import { Button } from "../ui/form";
 import { GridBackground } from "../ui/layout";
-import { NodeIndicator, SignalBadge } from "../ui/data-display";
+import { NodeIndicator } from "../ui/data-display";
 import { NodeCanvas } from "../interactive";
 
 export interface Props {
@@ -27,9 +27,8 @@ const { class: className } = Astro.props as Props;
     <div class="hero-node-field__header">
       <div class="hero-node-field__eyebrow">
         <NodeIndicator
-          label="00 // KERNEL COMPUTATIONAL CORE"
-          code="SYS-2026"
-          status="streaming"
+          label="TECHNOLOGY FOR EXPLORATION"
+          status="idle"
           size="sm"
         />
       </div>
@@ -50,18 +49,6 @@ const { class: className } = Astro.props as Props;
         <Button variant="secondary" size="lg" href="/lab">
           <span>[ ↗ Enter Lab ]</span>
         </Button>
-      </div>
-    </div>
-
-    <!-- Integrated Real-time Telemetry Bar -->
-    <div class="hero-node-field__telemetry">
-      <div class="hero-node-field__signals">
-        <SignalBadge protocol="I2C" status="operational" />
-        <SignalBadge protocol="WEBSOCKET" status="streaming" latency="12ms" />
-        <SignalBadge protocol="WASM" status="operational" />
-      </div>
-      <div class="hero-node-field__state">
-        <span class="hero-node-field__state-text">// 4 EXPLORATION CLUSTERS MOUNTED</span>
       </div>
     </div>
   </div>
@@ -172,43 +159,9 @@ const { class: className } = Astro.props as Props;
   }
 
   /* Telemetry Footer Bar */
-  .hero-node-field__telemetry {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    width: 100%;
-    max-width: 46rem;
-    padding: 0.45rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-full);
-    background: color-mix(in srgb, var(--card) 85%, transparent);
-    backdrop-filter: blur(12px);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    pointer-events: auto;
-    box-shadow: var(--shadow-sm);
-  }
 
-  .hero-node-field__signals {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
 
-  .hero-node-field__state-text {
-    color: var(--muted-foreground);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-  }
 
-  @media (max-width: 48rem) {
-    .hero-node-field__telemetry {
-      justify-content: center;
-      border-radius: var(--radius-lg);
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-node-field__arrow {

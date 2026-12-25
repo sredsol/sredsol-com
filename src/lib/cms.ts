@@ -1,15 +1,9 @@
 /**
- * EmDash content access layer.
- *
- * The marketing/blog UI components were written against Astro content
- * collections (`CollectionEntry<"blog">` / `CollectionEntry<"pages">`). EmDash
- * is now the source of truth, so these helpers query EmDash live collections at
- * request time and adapt each entry into the shape those components already
- * expect. This keeps the presentation layer untouched while swapping the data
- * source from Markdown-in-Git to the CMS database.
+ * EmDash content access layer: queries the CMS at request time and adapts each
+ * entry into the shape the components expect.
  */
 import { getEmDashCollection, getEmDashEntry, extractPlainText } from "emdash";
-import type { CollectionEntry } from "astro:content";
+import type { Locale } from "./site-config";
 import { slugify } from "./utils";
 
 export type PortableBlock = Record<string, unknown>;
@@ -18,6 +12,24 @@ export interface PostHeading {
   depth: number;
   slug: string;
   text: string;
+}
+
+export interface Post {
+  id: string;
+  /** Plain text of the article, for search and reading time. */
+  body: string;
+  data: {
+    title: string;
+    description: string;
+    locale: Locale;
+    publishDate: Date;
+    updatedAt?: Date;
+    featured: boolean;
+    tags: string[];
+    author: string;
+    svgSlug?: string;
+    faqs?: { question: string; answer: string }[];
+  };
 }
 
 interface RawEntry {
@@ -69,7 +81,7 @@ export function headingId(block: PortableBlock): string {
   return slugify(blockText(block).trim());
 }
 
-function adaptPost(entry: RawEntry): CollectionEntry<"blog"> {
+function adaptPost(entry: RawEntry): Post {
   const d = entry.data ?? {};
   const content = d.content;
   const body =
@@ -79,7 +91,6 @@ function adaptPost(entry: RawEntry): CollectionEntry<"blog"> {
 
   return {
     id: entry.id,
-    collection: "blog",
     body,
     data: {
       title: asString(d.title),
@@ -87,248 +98,73 @@ function adaptPost(entry: RawEntry): CollectionEntry<"blog"> {
       locale: "en",
       publishDate: toDate(d.publish_date),
       updatedAt: d.updatedAt ? toDate(d.updatedAt) : undefined,
-      draft: false,
       featured: Boolean(d.featured),
       tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
-      author: asString(d.author, "Admin"),
+      author: asString(d.author, "SREDSOL"),
       svgSlug: typeof d.svg_slug === "string" ? d.svg_slug : undefined,
       faqs: Array.isArray(d.faqs)
         ? (d.faqs as { question: string; answer: string }[])
         : undefined,
     },
-  } as unknown as CollectionEntry<"blog">;
+  };
 }
 
-const defaultThinkingPosts: RawEntry[] = [
-  {
-    id: "why-observation-matters-before-explanation",
-    data: {
-      title: "Why Observation Matters Before Explanation",
-      description:
-        "How direct physical and visual interaction with dynamic systems accelerates genuine comprehension far beyond text-first pedagogy.",
-      publish_date: "2026-03-15T00:00:00.000Z",
-      author: "SREDSOL Research",
-      featured: true,
-      tags: ["LEARNING", "PEDAGOGY", "EXPERIMENTATION"],
-      content: [
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "Traditional pedagogy often introduces formal mathematical definitions and abstract theorems before students have ever touched or observed the underlying phenomenon. At SREDSOL, our research suggests that genuine comprehension is accelerated when explorers first manipulate the system directly.",
-            },
-          ],
-        },
-        {
-          _type: "block",
-          style: "h2",
-          children: [{ text: "The Gap Between Definition and Intuition" }],
-        },
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "When learners are given an interactive canvas where variables can be scrubbed in real-time, mathematical relationships transform from arbitrary rules into dynamic physical behaviors.",
-            },
-          ],
-        },
-        {
-          _type: "block",
-          style: "h2",
-          children: [{ text: "Designing Exploratory Systems" }],
-        },
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "By pairing live oscilloscope gauges, sensory feedback loops, and visual simulation canvases, we build tools that invite continuous experimentation and cognitive self-correction.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "designing-interactive-computational-environments",
-    data: {
-      title: "Designing Interactive Computational Environments",
-      description:
-        "Constructivist principles for building sovereign, local-first exploratory workspaces and cognitive tools.",
-      publish_date: "2026-02-28T00:00:00.000Z",
-      author: "SREDSOL Research",
-      featured: true,
-      tags: ["COMPUTATION", "LOCAL-FIRST", "WORKBENCH"],
-      content: [
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "Computers are not merely delivery devices for documents; they are dynamic computational media for constructing mental models.",
-            },
-          ],
-        },
-        {
-          _type: "block",
-          style: "h2",
-          children: [{ text: "Local-First Computational Sovereignty" }],
-        },
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "A research environment must operate offline-first with zero latency. When computation lives on the client in WebAssembly and embedded SQLite, exploration is unbounded by network availability.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "from-simulation-to-physical-experiment",
-    data: {
-      title: "From Simulation to Physical Experiment",
-      description:
-        "Bridging the gap between mathematical model spaces, sensor telemetry, and tangible microelectronic hardware.",
-      publish_date: "2026-02-10T00:00:00.000Z",
-      author: "SREDSOL Research",
-      featured: false,
-      tags: ["PHYSICAL-SYSTEMS", "TELEMETRY", "EMBEDDED"],
-      content: [
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "Simulations provide mathematical clarity, but physical experiments reveal the friction of reality. Our Physical Computing Studio creates bidirectional bridges between circuit models and real microcontrollers.",
-            },
-          ],
-        },
-        {
-          _type: "block",
-          style: "h2",
-          children: [{ text: "Real-Time Telemetry Streaming" }],
-        },
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "By streaming I2C and WebSerial sensor feeds directly into the browser canvas, engineers can inspect physical circuit behavior alongside theoretical calculations.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "building-learningos-offline-first",
-    data: {
-      title: "Building LearningOS: Offline-First Exploratory Computation",
-      description:
-        "Architecting a zero-latency canvas and embedded SQLite kernel for exploratory thinking.",
-      publish_date: "2026-01-22T00:00:00.000Z",
-      author: "SREDSOL Research",
-      featured: false,
-      tags: ["LEARNING-OS", "SQLITE", "CANVAS"],
-      content: [
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "LearningOS is engineered as a unified cognitive workbench. This article explores how we structured the local data schema, spatial canvas renderer, and node execution graph.",
-            },
-          ],
-        },
-        {
-          _type: "block",
-          style: "h2",
-          children: [{ text: "Embedded State Engine" }],
-        },
-        {
-          _type: "block",
-          style: "normal",
-          children: [
-            {
-              text: "Using client-side SQLite and lightweight reactive signals, LearningOS enables explorers to fork, snapshot, and reconstruct complex simulation states instantly.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-];
+/** The CMS could not be read. Pages answer 503 instead of pretending it is empty. */
+export class CmsUnavailableError extends Error {
+  constructor(what: string, cause: unknown) {
+    super(`CMS unavailable while loading ${what}`, { cause });
+    this.name = "CmsUnavailableError";
+  }
+}
 
-/** Published blog posts, newest first. */
-export async function getAllPosts(): Promise<CollectionEntry<"blog">[]> {
+/** EmDash reports a missing entry as an error, so tell it apart from an outage. */
+function checkEntryError(what: string, cause: Error | undefined) {
+  if (!cause || cause.name === "LiveEntryNotFoundError") return;
+  console.error(`[cms] could not load ${what}:`, cause);
+  throw new CmsUnavailableError(what, cause);
+}
+
+export interface PostList {
+  posts: Post[];
+  /** True when the CMS failed, so callers can tell an outage from "none yet". */
+  failed: boolean;
+}
+
+/** Published articles, newest first. Never throws; failures are logged and flagged. */
+export async function loadPosts(): Promise<PostList> {
   try {
     const { entries, error } = await getEmDashCollection("posts", {
       status: "published",
       limit: 500,
     });
-    if (!error && entries && entries.length > 0) {
-      return entries
-        .map((entry) => adaptPost(entry as RawEntry))
-        .sort(
-          (a, b) =>
-            new Date(b.data.publishDate).getTime() -
-            new Date(a.data.publishDate).getTime(),
-        );
-    }
-  } catch {
-    // Fallback to default posts
+    if (error) throw error;
+    const posts = entries
+      .map((entry) => adaptPost(entry as RawEntry))
+      .sort(
+        (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+      );
+    return { posts, failed: false };
+  } catch (error) {
+    console.error("[cms] could not load articles:", error);
+    return { posts: [], failed: true };
   }
-
-  return defaultThinkingPosts
-    .map((entry) => adaptPost(entry))
-    .sort(
-      (a, b) =>
-        new Date(b.data.publishDate).getTime() -
-        new Date(a.data.publishDate).getTime(),
-    );
 }
 
 export interface PostDetail {
-  post: CollectionEntry<"blog">;
+  post: Post;
   content: PortableBlock[];
   headings: PostHeading[];
 }
 
-/** A single published post plus its Portable Text body and headings. */
+/** A single published article, or null when there is none with this slug. */
 export async function getPostEntry(slug: string): Promise<PostDetail | null> {
-  try {
-    const { entry } = await getEmDashEntry("posts", slug);
-    if (entry) {
-      const raw = entry as RawEntry;
-      const content = asPortableBlocks(raw.data?.content);
-      return {
-        post: adaptPost(raw),
-        content,
-        headings: extractHeadings(content),
-      };
-    }
-  } catch {
-    // Fallback
-  }
-
-  const fallback = defaultThinkingPosts.find((p) => p.id === slug);
-  if (fallback) {
-    const content = asPortableBlocks(fallback.data.content);
-    return {
-      post: adaptPost(fallback),
-      content,
-      headings: extractHeadings(content),
-    };
-  }
-
-  return null;
+  const { entry, error } = await getEmDashEntry("posts", slug);
+  checkEntryError(`article "${slug}"`, error);
+  if (!entry) return null;
+  const raw = entry as RawEntry;
+  const content = asPortableBlocks(raw.data?.content);
+  return { post: adaptPost(raw), content, headings: extractHeadings(content) };
 }
-
 
 export interface CmsFeature {
   title: string;
@@ -407,17 +243,8 @@ function adaptPage(entry: RawEntry): CmsPage {
 
 /** A single published page by slug. */
 export async function getPage(slug: string): Promise<CmsPage | null> {
-  const { entry } = await getEmDashEntry("pages", slug);
+  const { entry, error } = await getEmDashEntry("pages", slug);
+  checkEntryError(`page "${slug}"`, error);
   if (!entry) return null;
   return adaptPage(entry as RawEntry);
-}
-
-/** All published pages. */
-export async function getAllPages(): Promise<CmsPage[]> {
-  const { entries, error } = await getEmDashCollection("pages", {
-    status: "published",
-    limit: 500,
-  });
-  if (error) console.warn(`[cms] getAllPages: ${error.message}`);
-  return entries.map((entry) => adaptPage(entry as RawEntry));
 }

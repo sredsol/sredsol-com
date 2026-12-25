@@ -4,7 +4,7 @@ import { siteConfig } from "../config/site.config";
 export interface BuildOGOptions {
   title: string;
   description?: string;
-  siteName: string;
+  siteName?: string;
   bgColor?: string;
   textColor?: string;
 }
@@ -18,10 +18,25 @@ function escapeXml(value: string) {
     .replace(/'/g, "&apos;");
 }
 
-function truncate(value: string, limit = 120) {
-  return value.length > limit
-    ? `${value.slice(0, limit - 1).trimEnd()}…`
-    : value;
+// The container image ships DejaVu; see the Dockerfile.
+const SANS = "DejaVu Sans, Arial, sans-serif";
+const MONO = "DejaVu Sans Mono, Menlo, monospace";
+
+/** SVG text does not wrap, so split it into lines by character count. */
+export function wrap(value: string, width: number, maxLines: number): string[] {
+  const lines: string[] = [];
+  for (const word of value.split(/\s+/).filter(Boolean)) {
+    const last = lines.at(-1);
+    if (last !== undefined && `${last} ${word}`.length <= width) {
+      lines[lines.length - 1] = `${last} ${word}`;
+    } else {
+      lines.push(word);
+    }
+  }
+  if (lines.length <= maxLines) return lines;
+  const kept = lines.slice(0, maxLines);
+  kept[maxLines - 1] = `${kept[maxLines - 1].slice(0, width - 1)}…`;
+  return kept;
 }
 
 export function buildOGSVG({
@@ -31,6 +46,8 @@ export function buildOGSVG({
   bgColor = "#0d0d0d",
   textColor = "#f5f5f5",
 }: BuildOGOptions) {
+  const titleLines = wrap(title, 32, 2);
+  const descriptionLines = wrap(description, 78, 3);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
@@ -50,19 +67,28 @@ export function buildOGSVG({
   <!-- SREDSOL Badge Header -->
   <g transform="translate(80, 80)">
     <rect width="36" height="36" rx="6" fill="#262626" stroke="#404040" stroke-width="1"/>
-    <text x="18" y="24" fill="#ffffff" font-size="16" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">S</text>
-    <text x="50" y="24" fill="rgba(255,255,255,0.92)" font-size="22" font-family="Outfit, Arial, sans-serif" font-weight="700" letter-spacing="1">${escapeXml(siteName)}</text>
-    <text x="160" y="24" fill="rgba(255,255,255,0.4)" font-size="14" font-family="JetBrains Mono, monospace">// TECHNOLOGY FOR EXPLORATION</text>
+    <text x="18" y="24" fill="#ffffff" font-size="16" font-family="${MONO}" font-weight="700" text-anchor="middle">S</text>
+    <text x="50" y="24" fill="rgba(255,255,255,0.92)" font-size="22" font-family="${SANS}" font-weight="700" letter-spacing="1">${escapeXml(siteName)}</text>
+    <text x="200" y="24" fill="rgba(255,255,255,0.4)" font-size="14" font-family="${MONO}">// TECHNOLOGY FOR EXPLORATION</text>
   </g>
   
   <!-- Title & Description -->
-  <text x="80" y="260" fill="${textColor}" font-size="56" font-family="Outfit, Arial, sans-serif" font-weight="800">${escapeXml(truncate(title, 70))}</text>
-  <text x="80" y="340" fill="rgba(255,255,255,0.72)" font-size="24" font-family="Manrope, Arial, sans-serif" font-weight="400" line-height="1.5">${escapeXml(truncate(description, 130))}</text>
+  ${titleLines
+    .map(
+      (line, i) =>
+        `<text x="80" y="${230 + i * 66}" fill="${textColor}" font-size="56" font-family="${SANS}" font-weight="700">${escapeXml(line)}</text>`,
+    )
+    .join("\n  ")}
+  ${descriptionLines
+    .map(
+      (line, i) =>
+        `<text x="80" y="${230 + titleLines.length * 66 + i * 36}" fill="rgba(255,255,255,0.72)" font-size="24" font-family="${SANS}">${escapeXml(line)}</text>`,
+    )
+    .join("\n  ")}
   
   <!-- Bottom bar -->
   <line x1="80" y1="500" x2="1120" y2="500" stroke="#333333" stroke-width="1" />
-  <text x="80" y="545" fill="rgba(255,255,255,0.5)" font-size="16" font-family="JetBrains Mono, monospace">${escapeXml(siteConfig.url.replace(/^https?:\/\//, ""))}</text>
-  <text x="1120" y="545" fill="rgba(255,255,255,0.4)" font-size="14" font-family="JetBrains Mono, monospace" text-anchor="end">SYSTEM STATUS: OPERATIONAL</text>
+  <text x="80" y="545" fill="rgba(255,255,255,0.5)" font-size="16" font-family="${MONO}">${escapeXml(siteConfig.url.replace(/^https?:\/\//, ""))}</text>
 </svg>`;
 }
 
@@ -76,7 +102,7 @@ export async function buildOGResponse(svg: string) {
   return new Response(new Uint8Array(png), {
     headers: {
       "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "public, max-age=86400",
     },
   });
 }

@@ -26,12 +26,12 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 
 1. **EmDash CMS**: *What does SREDSOL know?*
    - Manages content intelligence: structured blog/research articles (Thinking), exploration metadata, media on Cloudflare R2, and SQLite database storage.
-   - Utilizes Sandboxed Plugins (`sredsol-explorations`, `sredsol-seo`, `sredsol-relationships`) running isolated in `@emdash-cms/sandbox-workerd`.
+   - The studio catalogue still lives in `src/emdash/sredsol-explorations.ts` until Phase 2 of `devdocs/production-plan.md` moves it into the CMS.
 2. **Astro**: *How does SREDSOL present it?*
    - Server-rendered output (`@astrojs/node` in Docker/Dokploy) with zero-JS baseline for public content.
-   - Enforces design tokens, semantic HTML, WCAG AA accessibility, i18n routing, and Pagefind search.
-3. **Svelte / Threlte**: *How do visitors experience it?*
-   - Powers lightweight, purposeful interactive 3D and canvas scenes in 2–4 designated spots (Hero node field, Exploration card previews, Lab portal).
+   - Enforces design tokens, semantic HTML, WCAG AA accessibility, i18n routing, and site search (`/search.json`, over CMS articles, studios and pages).
+3. **Canvas islands**: *How do visitors experience it?*
+   - Powers lightweight, purposeful interactive canvas scenes in 2–4 designated spots (Hero node field, Exploration card previews, Lab portal).
 
 ---
 
@@ -53,9 +53,10 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
    - Multi-language routing (`src/pages/[locale]/` and `src/i18n/`).
    - Server-side rendering (`@astrojs/node`, self-hosted via Docker / Dokploy).
    - Dynamic OpenGraph image generation (`src/pages/og/`).
-   - SEO / RSS / Sitemap generation and Pagefind search.
+   - SEO / RSS / Sitemap generation and site search.
 4. **Dynamic CMS Integration**: Blog posts, research notes ("Thinking"), and dynamic pages belong in EmDash collections — do not hardcode copy that belongs in the CMS.
-5. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
+5. **No Invented Readings**: Simulated instruments carry the "SIMULATION" label (`SignalBadge`). Never show a status, latency, throughput or measurement that nothing measures. `src/test/content.spec.ts` enforces this.
+6. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
 
 ---
 

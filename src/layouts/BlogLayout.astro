@@ -1,10 +1,9 @@
 ---
-import { type CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
-import { getAllPosts } from "../lib/cms";
+import { loadPosts, type Post } from "../lib/cms";
 import SEO from "../components/seo/SEO.astro";
 import { type Locale } from "../lib/site-config";
-import { canonicalUrl, jsonLdFAQ } from "../lib/seo";
+import { canonicalUrl, jsonLdFAQ, ogImagePath } from "../lib/seo";
 import { resolveRoute } from "../i18n/routes";
 import { t } from "../i18n/ui";
 import { siteConfig } from "../config/site.config";
@@ -22,7 +21,7 @@ interface Heading {
 }
 
 export interface Props {
-  post: CollectionEntry<"blog">;
+  post: Post;
   locale: Locale;
   headings?: Heading[];
 }
@@ -43,10 +42,13 @@ const jsonLd = [
     datePublished: publishDate.toISOString(),
     dateModified: updatedDate.toISOString(),
     author: {
-      "@type": "Person",
+      // Articles without a named person are published by the organisation.
+      "@type": post.data.author.startsWith(siteConfig.name)
+        ? "Organization"
+        : "Person",
       name: post.data.author,
     },
-    mainEntityOfPage: canonicalUrl(locale, `/blog/${post.id}`),
+    mainEntityOfPage: canonicalUrl(locale, `/thinking/${post.id}`),
     inLanguage: locale,
   },
   ...(post.data.faqs?.length
@@ -61,14 +63,14 @@ const jsonLd = [
     : []),
 ];
 
-const allPosts = await getAllPosts();
+const { posts: allPosts } = await loadPosts();
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
   locale={locale}
-  path={`/blog/${post.id}`}
+  path={`/thinking/${post.id}`}
   showThemeToggle={true}
 >
   <SEO
@@ -76,8 +78,8 @@ const allPosts = await getAllPosts();
     title={post.data.title}
     description={post.data.description}
     locale={locale}
-    path={`/blog/${post.id}`}
-    ogImage={`/og/blog/${locale}/${post.id}`}
+    path={`/thinking/${post.id}`}
+    ogImage={ogImagePath(`/thinking/${post.id}`)}
     article={{
       publishedTime: publishDate.toISOString(),
       modifiedTime: updatedDate.toISOString(),
@@ -131,7 +133,7 @@ const allPosts = await getAllPosts();
     </div>
 
     <ShareButtons
-      url={canonicalUrl(locale, `/blog/${post.id}`)}
+      url={canonicalUrl(locale, `/thinking/${post.id}`)}
       title={post.data.title}
       locale={locale}
     />
@@ -139,7 +141,7 @@ const allPosts = await getAllPosts();
     <RelatedPosts currentPost={post} allPosts={allPosts} locale={locale} />
 
     <nav class="blog-layout__back">
-      <a href={resolveRoute(locale, "/blog")}>
+      <a href={resolveRoute(locale, "/thinking")}>
         <span aria-hidden="true">&larr;</span>
         {t(locale, "blog.backToBlog")}
       </a>

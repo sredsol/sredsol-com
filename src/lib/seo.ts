@@ -53,6 +53,11 @@ export function jsonLdWebSite(meta: SeoMeta) {
   };
 }
 
+/** Path of the generated social image for a page. */
+export function ogImagePath(path: string): string {
+  return `/og${path === "/" ? "/home" : path.replace(/\/$/, "")}.png`;
+}
+
 /**
  * Generate Open Graph and Twitter meta tags.
  * Now includes og:image and og:image:secure_url, og:image:width, og:image:height
@@ -60,11 +65,8 @@ export function jsonLdWebSite(meta: SeoMeta) {
  */
 export function ogMeta(meta: SeoMeta) {
   const url = canonicalUrl(meta.locale, meta.path);
-  const imageUrl =
-    meta.image ||
-    (meta.path
-      ? canonicalUrl(meta.locale, meta.path.replace(/^\//, "/"))
-      : undefined);
+  // Social networks need an absolute URL.
+  const imageUrl = meta.image && new URL(meta.image, siteConfig.url).href;
 
   const base: Record<string, string> = {
     "og:title": meta.title,
@@ -79,13 +81,12 @@ export function ogMeta(meta: SeoMeta) {
   };
 
   if (imageUrl) {
-    // og:image is the absolute URL of the generated/served image.
-    // og:image:secure_url = same as og:url (canonical) when accessible over HTTPS.
-    // og:image:width/height come from the preset.
     base["og:image"] = imageUrl;
     base["og:image:secure_url"] = imageUrl;
-    base["og:image:width"] = "1200"; // Default to hero preset size
+    base["og:image:width"] = "1200";
     base["og:image:height"] = "630";
+    base["og:image:type"] = "image/png";
+    base["twitter:image"] = imageUrl;
   }
 
   return base;
@@ -101,29 +102,6 @@ export function jsonLdOrganization() {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-  };
-}
-
-/**
- * JSON-LD Service schema (service detail pages).
- */
-export function jsonLdService(service: {
-  name: string;
-  description: string;
-  locale: string;
-  url: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.name,
-    description: service.description,
-    url: service.url,
-    inLanguage: service.locale,
-    provider: {
-      "@type": "Organization",
-      name: siteConfig.name,
-    },
   };
 }
 

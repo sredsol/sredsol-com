@@ -33,11 +33,6 @@ const socialIcon = (url: string) => {
         <Logo />
         <p class="footer__tagline">{t(currentLocale, "footer.tagline")}</p>
         <SystemMark size="sm" align="left" class="my-2" />
-        
-        <div class="footer__status" aria-label="System status">
-          <span class="footer__status-dot" aria-hidden="true"></span>
-          <span class="footer__status-text">{t(currentLocale, "footer.statusOperational")}</span>
-        </div>
       </div>
 
       <div class="footer__column">
@@ -137,27 +132,7 @@ const socialIcon = (url: string) => {
     max-width: 22rem;
   }
 
-  .footer__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: var(--space-lg);
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-primary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--color-text-secondary);
-  }
 
-  .footer__status-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: var(--radius-full);
-    background: var(--success);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--success) 60%, transparent);
-  }
 
   .footer__column h2 {
     margin: 0 0 var(--space-sm);

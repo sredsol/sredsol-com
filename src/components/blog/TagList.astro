@@ -1,34 +1,22 @@
 ---
-import type { Locale } from "../../lib/site-config";
 import { Badge } from "../ui/index";
 
 export interface Props {
   tags: string[];
-  basePath?: string;
-  locale?: Locale;
 }
 
-const { tags, basePath = "/blog", locale = "en" } = Astro.props as Props;
-
-function slugify(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/['"]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+const { tags } = Astro.props as Props;
 ---
 
 {
   tags.length > 0 && (
-    <div class="blog-tags" aria-label="Post tags">
+    <ul class="blog-tags" aria-label="Tags">
       {tags.map((tag) => (
-        <a href={`${basePath}?tag=${slugify(tag)}`}>
+        <li>
           <Badge variant="outline">{tag}</Badge>
-        </a>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 

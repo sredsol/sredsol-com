@@ -1,11 +1,8 @@
 ---
-import { getEntry } from "astro:content";
-
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
-const settings = await getEntry("settings", "settings");
-const umamiUrl = settings?.data.umamiUrl;
-const umamiId = settings?.data.umamiId;
+const umamiUrl = import.meta.env.PUBLIC_UMAMI_URL as string | undefined;
+const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 ---
 
 {

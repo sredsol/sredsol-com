@@ -22,6 +22,7 @@
     "types:cms": "emdash types",
     "export-seed": "emdash export-seed",
     "set-site-url": "node scripts/set-site-url.mjs",
+    "remove-template-content": "node scripts/remove-template-content.mjs",
     "set-url-patterns": "node scripts/set-url-patterns.mjs",
     "lint": "pnpm run lint:js && pnpm run lint:css && pnpm run type-check && pnpm run check:kpis && pnpm run validate:i18n && pnpm run validate:registry && pnpm run validate:secrets",
     "lint:js": "eslint . --ignore-pattern dist --ignore-pattern .astro --ignore-pattern node_modules",
@@ -39,11 +40,9 @@
     "validate:secrets": "node scripts/validate-secrets.cjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7.0.8",
     "@astrojs/node": "^11.2.2",
     "@astrojs/react": "^6.0.6",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8",
     "@aws-sdk/client-s3": "^3.1197.0",
     "@aws-sdk/s3-request-presigner": "^3.1197.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -61,7 +60,6 @@
     "nodemailer": "^11.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "schema-dts": "^2.1.0",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
@@ -69,7 +67,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/starlight": "^0.41.11",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
@@ -83,7 +80,6 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.1",
-    "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",

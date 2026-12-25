@@ -45,7 +45,7 @@ export const footerNav = {
     { href: "/company", labelKey: "footer.about" },
     { href: "/technology", labelKey: "footer.technology" },
     { href: "/thinking", labelKey: "footer.thinking" },
-    { href: "/company#contact", labelKey: "footer.contact" },
+    { href: "/contact", labelKey: "footer.contact" },
   ] as const,
   /** Legal pages and terms */
   legal: [

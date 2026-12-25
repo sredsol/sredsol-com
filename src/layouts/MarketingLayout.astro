@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import SEO from "../components/seo/SEO.astro";
+import { ogImagePath } from "../lib/seo";
 import { type Locale } from "../lib/site-config";
 
 export interface Props {
@@ -26,7 +27,7 @@ const { title, description, locale, path } = Astro.props as Props;
     description={description}
     locale={locale}
     path={path}
-    ogImage={path === "/" ? `/og/home/${locale}` : `/og/page/${locale}${path}`}
+    ogImage={ogImagePath(path)}
   />
   <slot />
 </BaseLayout>

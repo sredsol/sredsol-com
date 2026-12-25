@@ -1,6 +1,7 @@
 ---
 import type { Post } from "../../lib/cms";
 import TagList from "./TagList.astro";
+import { Image } from "emdash/ui";
 import BlogImageSVG from "./BlogImageSVG.astro";
 import { type Locale } from "../../lib/site-config";
 import { t } from "../../i18n/ui";
@@ -29,6 +30,14 @@ const dateLabel = publishDate.toLocaleDateString("en-US", {
     <p class="article-hero__description">{post.data.description}</p>
 
     <div class="article-hero__meta">
+      {
+        post.data.type && (
+          <>
+            <span>{post.data.type}</span>
+            <span class="article-hero__dot" aria-hidden="true">&middot;</span>
+          </>
+        )
+      }
       <span class="article-hero__author">{post.data.author}</span>
       <span class="article-hero__dot" aria-hidden="true">&middot;</span>
       <time datetime={publishDate.toISOString()}>{dateLabel}</time>
@@ -42,7 +51,13 @@ const dateLabel = publishDate.toLocaleDateString("en-US", {
   </div>
 
   <figure class="article-hero__media">
-    <BlogImageSVG slug={post.data.svgSlug ?? post.id} title={post.data.title} />
+    {
+      post.data.coverImage ? (
+        <Image image={post.data.coverImage} />
+      ) : (
+        <BlogImageSVG slug={post.data.svgSlug ?? post.id} title={post.data.title} />
+      )
+    }
   </figure>
 </header>
 

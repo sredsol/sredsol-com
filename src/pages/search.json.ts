@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
+import { extractPlainText } from "emdash";
 import { loadPosts } from "../lib/cms";
-import { getAllExplorations } from "../lib/explorations";
+import { loadExplorations } from "../lib/explorations";
+import { loadProgrammes } from "../lib/programmes";
 import { searchDocuments, type SearchDocument } from "../lib/search";
 import { sitePages } from "../lib/site-pages";
 
@@ -10,17 +12,37 @@ let cached: { documents: SearchDocument[]; expires: number } | undefined;
 async function getDocuments(): Promise<SearchDocument[]> {
   if (cached && cached.expires > Date.now()) return cached.documents;
 
-  const { posts, failed } = await loadPosts();
+  const [articles, exploration, programme] = await Promise.all([
+    loadPosts(),
+    loadExplorations(),
+    loadProgrammes(),
+  ]);
+  const failed = articles.failed || exploration.failed || programme.failed;
   const documents: SearchDocument[] = [
     ...sitePages.map((page) => ({ ...page, kind: "Page" as const })),
-    ...getAllExplorations().map((studio) => ({
+    ...exploration.studios.map((studio) => ({
       path: `/explorations/${studio.slug}`,
       title: studio.title,
       description: studio.description,
       kind: "Studio" as const,
-      text: [studio.domain, ...studio.technologies].join(" "),
+      text: [
+        studio.domain,
+        ...studio.technologies,
+        extractPlainText(studio.content as never),
+      ].join(" "),
     })),
-    ...posts.map((post) => ({
+    ...programme.programmes.map((item) => ({
+      path: `/programmes/${item.slug}`,
+      title: item.title,
+      description: item.description,
+      kind: "Programme" as const,
+      text: [
+        item.audience,
+        ...item.included,
+        extractPlainText(item.content as never),
+      ].join(" "),
+    })),
+    ...articles.posts.map((post) => ({
       path: `/thinking/${post.id}`,
       title: post.data.title,
       description: post.data.description,

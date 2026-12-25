@@ -1,0 +1,241 @@
+[
+  {
+    "id": "physical-computing",
+    "slug": "physical-computing",
+    "status": "published",
+    "data": {
+      "title": "Physical Computing Studio",
+      "description": "Interactive computational environment for constructing, simulating, and testing physical hardware-software systems, sensor bridges, and embedded microcontrollers.",
+      "domain": "Physical systems",
+      "scene": "Circuit",
+      "method": "Build → Connect → Program → Observe",
+      "explores": "Physical Systems & Embedded Telemetry",
+      "connects": [
+        {
+          "name": "Simulation"
+        },
+        {
+          "name": "MicroPython"
+        },
+        {
+          "name": "Sensor Buses"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "Rust"
+        },
+        {
+          "name": "WASM"
+        },
+        {
+          "name": "WebSerial"
+        },
+        {
+          "name": "I2C"
+        },
+        {
+          "name": "Embedded C++"
+        },
+        {
+          "name": "MicroPython"
+        }
+      ],
+      "companion": "learning-os",
+      "related_articles": [
+        "from-simulation-to-physical-experiment"
+      ],
+      "featured": true,
+      "order": 1
+    }
+  },
+  {
+    "id": "learning-os",
+    "slug": "learning-os",
+    "status": "published",
+    "data": {
+      "title": "LearningOS",
+      "description": "Constructivist cognitive workbench for modeling complex concepts through dynamic computational simulations, offline-first SQLite state, and interactive knowledge graphs.",
+      "domain": "Learning",
+      "scene": "Knowledge graph",
+      "method": "Model → Explore → Construct → Reflect",
+      "explores": "Cognitive Synthesis & Interactive Mental Models",
+      "connects": [
+        {
+          "name": "Local SQLite"
+        },
+        {
+          "name": "Reactive State"
+        },
+        {
+          "name": "Canvas Physics"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "Canvas API"
+        },
+        {
+          "name": "Local SQLite"
+        },
+        {
+          "name": "Reactive Signals"
+        },
+        {
+          "name": "State Machines"
+        }
+      ],
+      "companion": "observation-studio",
+      "related_articles": [
+        "why-observation-matters-before-explanation",
+        "building-learningos-offline-first"
+      ],
+      "featured": true,
+      "order": 2
+    }
+  },
+  {
+    "id": "observation-studio",
+    "slug": "observation-studio",
+    "status": "published",
+    "data": {
+      "title": "Observation Studio",
+      "description": "Scientific instrumentation platform for streaming live time-series telemetry, spectral analysis, and multi-channel hardware observation.",
+      "domain": "Observation",
+      "scene": "Signal",
+      "method": "Ingest → Stream → Analyze → Calibrate",
+      "explores": "Multi-Spectral Telemetry & Empirical Streams",
+      "connects": [
+        {
+          "name": "WebSockets"
+        },
+        {
+          "name": "FFT Analysis"
+        },
+        {
+          "name": "Time-Series"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "WebSockets"
+        },
+        {
+          "name": "Data Shaders"
+        },
+        {
+          "name": "Spectral FFT"
+        },
+        {
+          "name": "Time-Series"
+        },
+        {
+          "name": "GIS Telemetry"
+        }
+      ],
+      "companion": "physical-computing",
+      "related_articles": [
+        "from-simulation-to-physical-experiment"
+      ],
+      "featured": true,
+      "order": 3
+    }
+  },
+  {
+    "id": "oxigeo",
+    "slug": "oxigeo",
+    "status": "published",
+    "data": {
+      "title": "OxiGeo",
+      "description": "Geographic and spatial computing engine for processing multi-dimensional vector topologies, GIS coordinate geometries, and spatial data transformations.",
+      "domain": "Computation",
+      "scene": "Topology",
+      "method": "Map → Project → Compute → Transform",
+      "explores": "Continuous Spatial Geometries & Vector Topology",
+      "connects": [
+        {
+          "name": "GIS Data"
+        },
+        {
+          "name": "WASM Kernels"
+        },
+        {
+          "name": "Matrix Operations"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "Rust"
+        },
+        {
+          "name": "WASM Matrix"
+        },
+        {
+          "name": "GIS Spatial Engine"
+        },
+        {
+          "name": "Topology"
+        },
+        {
+          "name": "GeoJSON"
+        }
+      ],
+      "companion": "math-art",
+      "related_articles": [
+        "designing-interactive-computational-environments"
+      ],
+      "featured": true,
+      "order": 4
+    }
+  },
+  {
+    "id": "math-art",
+    "slug": "math-art",
+    "status": "published",
+    "data": {
+      "title": "MathArt",
+      "description": "Generative mathematical workbench transforming topological equations, attractor dynamics, and differential forms into interactive computational models.",
+      "domain": "Computation",
+      "scene": "Topology",
+      "method": "Define → Compute → Visualize → Synthesize",
+      "explores": "Continuous Mathematics & Generative Topology",
+      "connects": [
+        {
+          "name": "WebGL Shaders"
+        },
+        {
+          "name": "Matrix Kernels"
+        },
+        {
+          "name": "Dynamical Systems"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "WebGL"
+        },
+        {
+          "name": "GLSL Shaders"
+        },
+        {
+          "name": "Dynamical Systems"
+        },
+        {
+          "name": "Topology"
+        },
+        {
+          "name": "WASM Matrix"
+        }
+      ],
+      "companion": "physical-computing",
+      "related_articles": [
+        "designing-interactive-computational-environments"
+      ],
+      "featured": false,
+      "order": 5
+    }
+  }
+]

@@ -51,6 +51,7 @@ test("no page has template wording, invented readings or dead links", async ({
     "/",
     "/explorations/learning-os",
     "/thinking/test-article",
+    "/programmes/test-programme",
     "/contact",
     "/privacy",
     "/terms",
@@ -141,4 +142,45 @@ test("contact page offers the company address", async ({ page }) => {
   await expect(
     page.locator('a[href="mailto:contact@sredsol.com"]'),
   ).toBeVisible();
+});
+
+test("a studio added in the CMS appears everywhere it should", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/explorations");
+  await page.getByRole("link", { name: "Tide Test Studio" }).first().click();
+  await expect(page).toHaveURL(/\/explorations\/test-studio$/);
+  await expect(page.locator("h1")).toHaveText("Tide Test Studio");
+  await expect(page.getByText("brackwater")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Open Tide Test Studio" }),
+  ).toHaveAttribute("href", "https://tide.sredsol.com");
+
+  // The link between a studio and an article works from both sides, and only
+  // published articles show.
+  await expect(page.getByText("Pendulum observation notes")).toBeVisible();
+  await expect(page.getByText("Unfinished test draft")).toHaveCount(0);
+  await page.goto("/thinking/test-article");
+  await expect(
+    page.getByRole("link", { name: "Tide Test Studio" }).first(),
+  ).toBeVisible();
+
+  for (const path of ["/sitemap.xml", "/llms.txt"]) {
+    const text = await (await request.get(path)).text();
+    expect(text, path).toContain("/explorations/test-studio");
+    expect(text, path).toContain("/programmes/test-programme");
+    expect(text, path).not.toContain("test-draft");
+  }
+  const { results } = await (
+    await request.get("/search.json?q=brackwater")
+  ).json();
+  expect(results[0].path).toBe("/explorations/test-studio");
+  expect((await request.get("/thinking/test-draft")).status()).toBe(404);
+});
+
+test("the first studios keep their companion links", async ({ request }) => {
+  const html = await (await request.get("/explorations/learning-os")).text();
+  expect(html).toContain("COMPANION STUDIO:");
+  expect(html).toContain("COGNITIVE-GRAPH-02");
 });

@@ -15,6 +15,8 @@ with SQLite on a persistent volume and media on Cloudflare R2.
 ```bash
 pnpm install
 cp .env.example .env   # optional locally; set SITE_URL for correct prod URLs
+pnpm exec emdash seed --database data/emdash.db --uploads-dir data/uploads
+pnpm update-content-model --apply   # also after pulling changes
 pnpm dev
 ```
 
@@ -22,7 +24,9 @@ pnpm dev
 
 1. Starts the Astro dev server on http://localhost:4321
 2. Runs database migrations against `./data/emdash.db` (SQLite)
-3. Seeds `seed/seed.json` on first run (collections + first content)
+
+The two commands before it load the collections and first content (`seed/seed.json`), and the
+studios (`seed/studios.json`). Both are safe to run again.
 
 Then:
 
@@ -34,8 +38,9 @@ directory is gitignored and safe to delete to reset to a clean seeded state.
 
 ## Editing content
 
-- Author the **posts** and **pages** collections in the admin panel.
-- Routes read EmDash at request time via `src/lib/cms.ts`; no rebuild is needed.
+- Studios, programmes, posts and pages are edited in the admin panel. See
+  [the editor guide](devdocs/editor-guide.md).
+- Routes read EmDash at request time; no rebuild is needed.
 - Run `pnpm types:cms` after changing collection schemas to refresh generated types.
 - Run `pnpm export-seed` to snapshot current content back into a seed file.
 
@@ -125,26 +130,30 @@ volume and is intentionally gitignored. It gets there as follows:
   so the database file and tables are created on the volume with no manual step.
 - **First content** is loaded by the container's `docker-entrypoint.sh`, which runs
   `emdash seed` from `seed/seed.json` **only when the database doesn't exist yet** (a
-  fresh volume). Existing data is never touched, so redeploys are safe.
+  fresh volume).
+- **New collections and fields** are then added by `scripts/update-content-model.mjs`, at
+  every start. It does nothing when the database is current. Otherwise it first saves a
+  backup next to the database (`emdash-before-content-model-*.db`), and it never changes
+  content that is already there. If it fails, the container stops and the log says why.
 
 So a first Dokploy deploy on an empty volume comes up already populated. To seed or
 re-seed manually (e.g. running outside Docker), run the CLI against the data directory:
 
 ```bash
 pnpm exec emdash seed --database data/emdash.db --uploads-dir data/uploads
+pnpm update-content-model --apply
 ```
 
 Content edits then happen through the admin panel and require no redeploy. The first
 visit to `/_emdash/admin` prompts you to create the owner account.
 
-**Changing the schema** (editing collections/fields in `seed/seed.json`) only affects a
-fresh database — the entrypoint never re-seeds an existing one. To apply schema changes to
-a live deployment, either:
+**Changing the schema.** Add new collections and fields to `seed/seed.json`; the next deploy
+adds them to the live database. Renaming or removing a field is not automatic: write a
+migration and rehearse it on staging.
 
-- delete `emdash.db*` on the `/app/data` volume and redeploy (re-seeds from scratch; R2
-  media is unaffected), or
-- run a targeted migration. For example, after adding `urlPattern` to collections in an
-  older database, run `pnpm set-url-patterns` and restart.
+**Upgrading EmDash.** The version is pinned in `package.json`. An upgrade can change the
+database in ways an older version can't read, so rolling back means restoring the backup as
+well as the old image. Try each upgrade on a copy of the database first.
 
 **Removing the old template content.** Databases created before December 2026 hold the
 starter template's posts and pages. In the container, from `/app`, preview the change, apply it
@@ -176,6 +185,6 @@ The dependency audit fails the build on high or critical advisories in productio
 packages.
 
 To run the browser tests locally after a Playwright update, first run
-`pnpm exec playwright install chromium`. They also need the test article:
-`pnpm exec emdash seed src/test/fixtures/article.json --database data/emdash.db`.
-It is published, so delete it afterwards if you keep that database.
+`pnpm exec playwright install chromium`. They also need the test content:
+`pnpm exec emdash seed src/test/fixtures/content.json --database data/emdash.db`.
+It is published, so use a database you can throw away.

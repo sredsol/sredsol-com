@@ -328,6 +328,16 @@
       "locales": ["en"]
     },
     {
+      "name": "Programmes",
+      "path": "src/pages/programmes.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Programme Detail",
+      "path": "src/pages/programmes/[slug].astro",
+      "locales": ["en"]
+    },
+    {
       "name": "Technology",
       "path": "src/pages/technology.astro",
       "locales": ["en"]

@@ -19,15 +19,16 @@ esac
 
 mkdir -p "$DATA_DIR" "$UPLOADS_DIR"
 
-# The server runs schema migrations automatically on first request. We only need
-# to load the first content from seed/seed.json, and only on a fresh volume
-# (no database yet). Existing data is never modified.
+# A fresh volume gets the first content from seed/seed.json. Every database then
+# gets any collections, fields and first studios it lacks, after a backup;
+# content that is already there is not touched. If that fails, stop rather than
+# serve a site without its studios.
 if [ ! -f "$DB_FILE" ]; then
   echo "[entrypoint] No database at $DB_FILE - seeding from seed/seed.json"
   node "$EMDASH_CLI" seed --database "$DB_FILE" --uploads-dir "$UPLOADS_DIR" \
-    || echo "[entrypoint] Seed skipped/failed (continuing with empty database)"
-else
-  echo "[entrypoint] Existing database found at $DB_FILE - skipping seed"
+    || echo "[entrypoint] Seed failed (continuing with what is there)"
 fi
+# Does nothing when the database is current.
+node scripts/update-content-model.mjs --apply
 
 exec node ./dist/server/entry.mjs

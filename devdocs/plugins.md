@@ -1,5 +1,7 @@
 # EmDash Plugins & Content Intelligence Guide — SREDSOL
 
+> **Out of date.** The three `sredsol-*` plugins were removed on 25 December 2026. Studios are now a CMS collection; see [the editor guide](editor-guide.md).
+
 ## 1. Overview of EmDash Plugin Architecture
 
 EmDash is a headless, embedded Content Intelligence engine powered by SQLite and Cloudflare R2. In SREDSOL's architecture, EmDash operates as the **Content Intelligence Layer** (*"What does SREDSOL know?"*), running isolated plugins in a secure, sandboxed runtime environment (`@emdash-cms/sandbox-workerd`).

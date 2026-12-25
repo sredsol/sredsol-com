@@ -1,0 +1,143 @@
+{
+  "version": "1",
+  "meta": {
+    "name": "Browser test content"
+  },
+  "content": {
+    "posts": [
+      {
+        "id": "test-article",
+        "slug": "test-article",
+        "status": "published",
+        "data": {
+          "title": "Pendulum observation notes",
+          "description": "An article that exists only in the browser tests.",
+          "publish_date": "2026-01-01T00:00:00.000Z",
+          "author": "Test Author",
+          "tags": [
+            "OBSERVATION"
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Period and length"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The period grows with the zephyrlength of the string."
+                }
+              ]
+            }
+          ],
+          "article_type": "Report"
+        }
+      },
+      {
+        "id": "test-draft",
+        "slug": "test-draft",
+        "status": "draft",
+        "data": {
+          "title": "Unfinished test draft",
+          "description": "Must never be public.",
+          "publish_date": "2026-01-02T00:00:00.000Z",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Draft text."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "explorations": [
+      {
+        "id": "test-studio",
+        "slug": "test-studio",
+        "status": "published",
+        "data": {
+          "title": "Tide Test Studio",
+          "description": "A studio that exists only in the browser tests.",
+          "domain": "Observation",
+          "scene": "Signal",
+          "stage": "Beta",
+          "public_url": "https://tide.sredsol.com",
+          "technologies": [
+            {
+              "name": "Sensors"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Measuring the brackwater level."
+                }
+              ]
+            }
+          ],
+          "related_articles": [
+            "$ref:test-article",
+            "$ref:test-draft"
+          ],
+          "featured": false,
+          "order": 90
+        }
+      }
+    ],
+    "programmes": [
+      {
+        "id": "test-programme",
+        "slug": "test-programme",
+        "status": "published",
+        "data": {
+          "title": "Test Workshop",
+          "description": "A programme that exists only in the browser tests.",
+          "audience": "test teachers",
+          "included": [
+            {
+              "name": "Two sessions"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Plan",
+              "description": "Agree the goals."
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Workshop details."
+                }
+              ]
+            }
+          ],
+          "order": 1
+        }
+      }
+    ]
+  }
+}

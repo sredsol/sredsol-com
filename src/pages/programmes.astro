@@ -1,0 +1,96 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import { GridBackground } from "../components/ui/layout";
+import { Card } from "../components/ui/data-display";
+import { siteConfig } from "../config/site.config";
+import { CmsUnavailableError } from "../lib/cms";
+import { loadProgrammes } from "../lib/programmes";
+import { programmesPage } from "../lib/site-pages";
+
+const { programmes, failed } = await loadProgrammes();
+if (failed) throw new CmsUnavailableError("programmes", undefined);
+// Nothing links here until the first programme is published.
+if (programmes.length === 0) return Astro.rewrite("/404");
+---
+
+<MarketingLayout
+  title={`${programmesPage.title} — ${siteConfig.name}`}
+  description={programmesPage.description}
+  locale="en"
+  path="/programmes"
+>
+  <section class="page-header py-20">
+    <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
+    <div class="container">
+      <h1 class="page-header__title">{programmesPage.title}</h1>
+      <p class="page-header__lead">{programmesPage.description}</p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <ul class="programmes container">
+      {
+        programmes.map((programme) => (
+          <li>
+            <Card hover>
+              <h2 class="programmes__title">
+                <a href={`/programmes/${programme.slug}`}>{programme.title}</a>
+              </h2>
+              {programme.audience && (
+                <p class="programmes__audience">For {programme.audience}</p>
+              )}
+              <p>{programme.description}</p>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</MarketingLayout>
+
+<style>
+  .page-header {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .page-header__meta {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-header__title {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .page-header__lead {
+    margin: var(--space-md) auto 0;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    max-width: 38rem;
+  }
+
+  .programmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-xl);
+    list-style: none;
+  }
+
+  .programmes__title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+
+  .programmes__audience {
+    color: var(--muted-foreground);
+  }
+</style>

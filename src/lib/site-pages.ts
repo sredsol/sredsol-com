@@ -51,5 +51,12 @@ export const sitePages: SitePage[] = [
   },
 ];
 
+/** Public only once a programme is published, so it is not in the list above. */
+export const programmesPage: SitePage = {
+  path: "/programmes",
+  title: "Programmes",
+  description: "Services and programmes SREDSOL offers.",
+};
+
 export const absoluteUrl = (path: string) =>
   `${siteConfig.url}${path === "/" ? "/" : path}`;

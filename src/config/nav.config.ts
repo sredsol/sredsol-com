@@ -27,14 +27,6 @@ export const mainNav: NavItem[] = [
 
 /** Footer navigation grouped by section */
 export const footerNav = {
-  /** SREDSOL exploration systems */
-  explorations: [
-    { href: "/explorations/learning-os", labelKey: "footer.learningOs" },
-    { href: "/explorations/physical-computing", labelKey: "footer.physicalComputing" },
-    { href: "/explorations/observation-studio", labelKey: "footer.observationStudio" },
-    { href: "/explorations/oxigeo", labelKey: "footer.oxigeo" },
-    { href: "/explorations/math-art", labelKey: "footer.mathArt" },
-  ] as const,
   /** Product alias for backwards compatibility */
   product: [
     { href: "/explorations", labelKey: "nav.explorations" },

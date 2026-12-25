@@ -3,8 +3,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import { PortableText } from "emdash/ui";
 import PortableBlock from "../../components/blog/PortableBlock.astro";
 import { getPostEntry } from "../../lib/cms";
-import { getRelatedExplorations } from "../../emdash/sredsol-relationships";
-import { getExplorationBySlug } from "../../lib/explorations";
+import { getArticleStudios } from "../../lib/explorations";
 import { ExplorationCard } from "../../components/ui/data-display";
 
 const { slug } = Astro.params as { slug: string };
@@ -19,15 +18,21 @@ const portableComponents = {
   block: PortableBlock,
 };
 
-const relatedSlugs = getRelatedExplorations(slug);
-const relatedExplorations = relatedSlugs
-  .map((s) => getExplorationBySlug(s))
-  .filter((studio) => studio !== null);
+const relatedExplorations = await getArticleStudios(slug);
 ---
 
 <BlogLayout post={post} locale={locale} headings={headings}>
   <article class="thinking-content">
     <PortableText value={content} components={portableComponents} />
+    {
+      post.data.attachmentUrl && (
+        <p>
+          <a href={post.data.attachmentUrl} type="application/pdf">
+            Download as PDF
+          </a>
+        </p>
+      )
+    }
   </article>
 
   {

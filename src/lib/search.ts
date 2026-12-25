@@ -2,7 +2,7 @@ export interface SearchDocument {
   path: string;
   title: string;
   description: string;
-  kind: "Page" | "Studio" | "Article";
+  kind: "Page" | "Studio" | "Programme" | "Article";
   /** Extra text that can match but is not shown. */
   text?: string;
 }

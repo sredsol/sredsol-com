@@ -5,9 +5,9 @@ interface Props {
   node?: {
     style?: string;
     textAlign?: string;
-    children?: Array<{ text?: string }>;
+    children?: unknown[];
   };
-  [key: string]: unknown;
+  class?: string;
 }
 
 const { node, ...attrs } = Astro.props as Props;
@@ -24,7 +24,7 @@ const isHeading =
 let id: string | undefined;
 if (isHeading) {
   const text = (node?.children ?? [])
-    .map((child) => child?.text ?? "")
+    .map((child) => (child as { text?: string })?.text ?? "")
     .join("")
     .trim();
   id = slugify(text);

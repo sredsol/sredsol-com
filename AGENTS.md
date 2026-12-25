@@ -25,8 +25,9 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 ```
 
 1. **EmDash CMS**: *What does SREDSOL know?*
-   - Manages content intelligence: structured blog/research articles (Thinking), exploration metadata, media on Cloudflare R2, and SQLite database storage.
-   - The studio catalogue still lives in `src/emdash/sredsol-explorations.ts` until Phase 2 of `devdocs/production-plan.md` moves it into the CMS.
+   - Manages content intelligence: studios, programmes, research articles (Thinking), contact and legal pages, media on Cloudflare R2, and SQLite database storage.
+   - Collections and fields are defined in `seed/seed.json`. `scripts/update-content-model.mjs` adds new ones to existing databases at container start, so new fields need nothing else; renames and removals need their own migration.
+   - Never hardcode studio or programme lists. Read them through `src/lib/explorations.ts` and `src/lib/programmes.ts`.
 2. **Astro**: *How does SREDSOL present it?*
    - Server-rendered output (`@astrojs/node` in Docker/Dokploy) with zero-JS baseline for public content.
    - Enforces design tokens, semantic HTML, WCAG AA accessibility, i18n routing, and site search (`/search.json`, over CMS articles, studios and pages).

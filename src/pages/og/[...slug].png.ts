@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
 import { getPostEntry } from "../../lib/cms";
-import { getExplorationBySlug } from "../../lib/explorations";
+import { getExploration } from "../../lib/explorations";
+import { getProgramme } from "../../lib/programmes";
 import { buildOGResponse, buildOGSVG } from "../../lib/og";
-import { sitePages } from "../../lib/site-pages";
+import { programmesPage, sitePages } from "../../lib/site-pages";
 
 /** Social images: /og/home.png, /og/thinking.png, /og/explorations/<slug>.png … */
 async function resolveMeta(slug: string) {
@@ -10,7 +11,10 @@ async function resolveMeta(slug: string) {
   if (section === "thinking" && id) {
     return (await getPostEntry(id))?.post.data ?? null;
   }
-  if (section === "explorations" && id) return getExplorationBySlug(id);
+  if (section === "explorations" && id) return getExploration(id);
+  if (section === "programmes") {
+    return id ? getProgramme(id) : programmesPage;
+  }
   const path = slug === "home" ? "/" : `/${slug}`;
   return sitePages.find((page) => page.path === path) ?? null;
 }

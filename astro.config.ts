@@ -85,18 +85,6 @@ const resendPluginEntry = fileURLToPath(
   new URL("./src/emdash/resend-email.ts", import.meta.url),
 ).replace(/\\/g, "/");
 
-const sredsolExplorationsEntry = fileURLToPath(
-  new URL("./src/emdash/sredsol-explorations.ts", import.meta.url),
-).replace(/\\/g, "/");
-
-const sredsolSeoEntry = fileURLToPath(
-  new URL("./src/emdash/sredsol-seo.ts", import.meta.url),
-).replace(/\\/g, "/");
-
-const sredsolRelationshipsEntry = fileURLToPath(
-  new URL("./src/emdash/sredsol-relationships.ts", import.meta.url),
-).replace(/\\/g, "/");
-
 const emdashPlugins = [
   {
     id: "smtp-email",
@@ -111,28 +99,7 @@ const emdashPlugins = [
     capabilities: ["hooks.email-transport:register"],
     entrypoint: resendPluginEntry,
   },
-  {
-    id: "sredsol-explorations",
-    version: "1.0.0",
-    capabilities: ["content:read", "content:write"],
-    entrypoint: sredsolExplorationsEntry,
-  },
-
-  {
-    id: "sredsol-seo",
-    version: "1.0.0",
-    capabilities: ["content:read"],
-    entrypoint: sredsolSeoEntry,
-  },
-  {
-    id: "sredsol-relationships",
-    version: "1.0.0",
-    capabilities: ["content:read", "content:write"],
-    entrypoint: sredsolRelationshipsEntry,
-  },
-
 ];
-
 
 // EmDash sets a strict `connect-src 'self'` CSP on /_emdash routes (prod only)
 // with no allowlist option. That blocks the browser from PUTting media to the

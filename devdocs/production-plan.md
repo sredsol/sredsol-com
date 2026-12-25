@@ -1,6 +1,6 @@
 # SREDSOL Website: Restructuring and Production Plan
 
-**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 is open. Phase 0 in progress.
+**Status:** Decisions 1 to 5 agreed on 25 December 2026. Decision 6 is open. Phases 1 and 2 built; Phase 0 still needs R2 and SMTP on staging.
 **Date:** 25 December 2026
 **Inputs:** all of `devdocs/`, the "EmDash — SREDSOL corporate website" strategy note, and an audit of the code at commit `d98e6c4`
 
@@ -220,7 +220,7 @@ Today `/contact` offers only an email link. Replace it with a server-side form:
 - Add `.dockerignore`, run the container as a non-root user, and remove build-only packages from the image.
 - Start HSTS with a short duration and no `preload`. Extend it once every subdomain is confirmed on HTTPS.
 - Protect `/_emdash` with strong sign-in and rate limiting, and check that its keys survive a redeploy.
-- Pin the EmDash version and test each upgrade on staging with a copy of the database. Version 1.8 is out; the site runs 0.33.
+- Pin the EmDash version and test each upgrade on staging with a copy of the database. The site runs 1.8.0.
 
 ### 6.5 Database changes
 
@@ -245,7 +245,7 @@ Each phase ends in a working, reviewable site. Content work runs alongside from 
 - Add CI (lint, types, unit, build, E2E, registry), `.nvmrc` and `.dockerignore`
 - Fix the failing E2E and registry checks; tune the secret scanner, which reports 321 medium findings, including an ordinary article slug flagged as a token
 - ~~Update dependencies to clear critical and high advisories, then make the audit a required CI check~~ Done: none critical or high remain, 3 moderate. Two temporary overrides are in `pnpm-workspace.yaml`
-- Move EmDash from 0.33 to 1.8 before Phase 2 builds the content model on it. It fixes no open advisory, but changes types and the database, so test it separately
+- ~~Move EmDash from 0.33 to 1.8 before Phase 2 builds the content model on it~~ Done: tested on a copy of a 0.33 database, with all content kept
 - Build the Docker image and deploy it to a private staging site with R2 and SMTP
 
 **Done when:** a pull request runs every check, and staging survives a redeploy with its data intact.
@@ -265,6 +265,13 @@ Each phase ends in a working, reviewable site. Content work runs alongside from 
 **Done when:** no template wording is left on any public page, and an automated test enforces that.
 
 ### Phase 2: Content model
+**Built 25 December 2026.** Notes on how it was done:
+- EmDash 1.8 reference fields support several linked items from both sides, so studios and articles are linked with one shared relation (the "test first" question in section 5)
+- Each studio's stage and public link are empty, because only SREDSOL can confirm them. The site shows them once an editor fills them in
+- Programmes have a list and detail page now, hidden until one is published. The menu entry, enquiry type and home page section come with Phase 3
+- Existing databases are updated automatically at container start, after a backup. The unused template fields on Pages stay in those databases; new ones don't have them
+- The editor guide is `devdocs/editor-guide.md`. Inviting people and assigning roles needs an admin
+
 - Create the collections and migrations; import the five studios and any approved essays
 - Move relationships into CMS fields; remove hardcoded fallbacks and the three empty plugins
 - Set up roles and write a short editor guide

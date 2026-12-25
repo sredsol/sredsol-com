@@ -12,31 +12,35 @@ import StudioPreview from "../../components/interactive/StudioPreview.astro";
 import { Button } from "../../components/ui/form";
 import { LabCTA } from "../../components/sections";
 import { siteConfig } from "../../config/site.config";
+import { PortableText } from "emdash/ui";
 import {
-  getExplorationBySlug,
-  getAllExplorations,
+  getExploration,
+  loadExplorations,
+  withLinks,
 } from "../../lib/explorations";
-import { loadPosts } from "../../lib/cms";
 import { calcReadingTime } from "../../lib/utils";
 
 const { slug } = Astro.params as { slug: string };
-const studio = getExplorationBySlug(slug);
+const entry = await getExploration(slug);
 
-if (!studio) return Astro.rewrite("/404");
+if (!entry) return Astro.rewrite("/404");
+const studio = await withLinks(entry);
 
 const locale = (Astro.currentLocale || "en") as "en";
-const otherStudios = getAllExplorations().filter((s) => s.slug !== slug);
+const { studios } = await loadExplorations();
+const otherStudios = await Promise.all(
+  studios
+    .filter((s) => s.slug !== slug)
+    .slice(0, 3)
+    .map(withLinks),
+);
 
-const relatedSlugs = studio.relatedArticles ?? [];
-const { posts } = await loadPosts();
-const relatedPosts = posts
-  .filter((post) => relatedSlugs.includes(post.id))
-  .map((post) => ({
-    slug: post.id,
-    title: post.data.title,
-    description: post.data.description,
-    readingTime: calcReadingTime(post.body).minutes,
-  }));
+const relatedPosts = studio.articles.map((post) => ({
+  slug: post.id,
+  title: post.data.title,
+  description: post.data.description,
+  readingTime: calcReadingTime(post.body).minutes,
+}));
 
 const gaugeByDomain = {
   physical: "frequency",
@@ -78,6 +82,7 @@ const gaugeByDomain = {
           status="idle"
           size="sm"
         />
+        {studio.stage && <Badge variant="outline" size="sm">{studio.stage}</Badge>}
       </div>
 
       <h1 class="studio-hero__title">{studio.title}</h1>
@@ -93,7 +98,15 @@ const gaugeByDomain = {
       }
 
       <div class="studio-hero__actions">
-        <Button variant="primary" size="lg" href="/lab">
+        {
+          studio.publicUrl && (
+            <Button variant="primary" size="lg" href={studio.publicUrl}>
+              <span>Open {studio.title}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Button>
+          )
+        }
+        <Button variant={studio.publicUrl ? "secondary" : "primary"} size="lg" href="/lab">
           <span>Open the Lab</span>
           <span aria-hidden="true">&rarr;</span>
         </Button>
@@ -124,6 +137,16 @@ const gaugeByDomain = {
       </div>
     </div>
   </section>
+
+  {
+    studio.content.length > 0 && (
+      <section class="studio-body py-20">
+        <div class="container prose dark:prose-invert">
+          <PortableText value={studio.content} />
+        </div>
+      </section>
+    )
+  }
 
   <!-- Technical Architecture & Specifications -->
   <section class="studio-specs-section py-20">
@@ -172,26 +195,34 @@ const gaugeByDomain = {
         </article>
 
         {
-          studio.relationships && (
+          (studio.explores || studio.connects.length > 0 || studio.companion) && (
             <article class="spec-card">
               <header class="spec-card__header">
                 <Badge variant="outline" size="sm">GRAPH</Badge>
                 <h3 class="spec-card__title">Knowledge & System Graph</h3>
               </header>
               <div class="studio-rel-stack">
-                <div class="studio-rel-item">
-                  <span class="studio-rel-label">EXPLORES:</span>
-                  <span class="studio-rel-val">{studio.relationships.explores}</span>
-                </div>
-                <div class="studio-rel-item">
-                  <span class="studio-rel-label">CONNECTS:</span>
-                  <span class="studio-rel-val">{studio.relationships.connects.join(" · ")}</span>
-                </div>
                 {
-                  studio.relationships.relatedStudio && (
+                  studio.explores && (
+                    <div class="studio-rel-item">
+                      <span class="studio-rel-label">EXPLORES:</span>
+                      <span class="studio-rel-val">{studio.explores}</span>
+                    </div>
+                  )
+                }
+                {
+                  studio.connects.length > 0 && (
+                    <div class="studio-rel-item">
+                      <span class="studio-rel-label">CONNECTS:</span>
+                      <span class="studio-rel-val">{studio.connects.join(" · ")}</span>
+                    </div>
+                  )
+                }
+                {
+                  studio.companion && (
                     <div class="studio-rel-item">
                       <span class="studio-rel-label">COMPANION STUDIO:</span>
-                      <span class="studio-rel-val">{studio.relationships.relatedStudio}</span>
+                      <span class="studio-rel-val">{studio.companion}</span>
                     </div>
                   )
                 }
@@ -254,7 +285,7 @@ const gaugeByDomain = {
 
           <div class="other-studios-grid">
             {
-              otherStudios.slice(0, 3).map((item) => (
+              otherStudios.map((item) => (
                 <ExplorationCard
                   title={item.title}
                   slug={item.slug}
@@ -264,7 +295,11 @@ const gaugeByDomain = {
                   actionPipeline={item.actionPipeline}
                   sceneId={item.sceneId}
                   technologies={item.technologies}
-                  relationships={item.relationships}
+                  relationships={{
+                    explores: item.explores,
+                    connects: item.connects,
+                    relatedStudio: item.companion,
+                  }}
                   href={`/explorations/${item.slug}`}
                 />
               ))

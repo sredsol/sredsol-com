@@ -2,11 +2,19 @@
  * EmDash content access layer: queries the CMS at request time and adapts each
  * entry into the shape the components expect.
  */
-import { getEmDashCollection, getEmDashEntry, extractPlainText } from "emdash";
+import {
+  getEmDashCollection,
+  getEmDashEntry,
+  extractPlainText,
+  type ImageValue,
+} from "emdash";
 import type { Locale } from "./site-config";
 import { slugify } from "./utils";
 
-export type PortableBlock = Record<string, unknown>;
+export interface PortableBlock {
+  _type: string;
+  [key: string]: unknown;
+}
 
 export interface PostHeading {
   depth: number;
@@ -28,11 +36,15 @@ export interface Post {
     tags: string[];
     author: string;
     svgSlug?: string;
+    /** Essay, Report, Curriculum or News. */
+    type?: string;
+    coverImage?: ImageValue;
+    attachmentUrl?: string;
     faqs?: { question: string; answer: string }[];
   };
 }
 
-interface RawEntry {
+export interface RawEntry {
   id: string;
   data: Record<string, unknown>;
 }
@@ -46,7 +58,7 @@ function toDate(value: unknown): Date {
   return new Date(0);
 }
 
-function asString(value: unknown, fallback = ""): string {
+export function asString(value: unknown, fallback = ""): string {
   return typeof value === "string" ? value : fallback;
 }
 
@@ -58,7 +70,15 @@ function blockText(block: PortableBlock): string {
     .join("");
 }
 
-function asPortableBlocks(value: unknown): PortableBlock[] {
+/** Values of a repeater whose items have a single "name" field. */
+export function asNames(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return (value as { name?: unknown }[])
+    .map((item) => asString(item?.name))
+    .filter(Boolean);
+}
+
+export function asPortableBlocks(value: unknown): PortableBlock[] {
   return Array.isArray(value) ? (value as PortableBlock[]) : [];
 }
 
@@ -81,7 +101,17 @@ export function headingId(block: PortableBlock): string {
   return slugify(blockText(block).trim());
 }
 
-function adaptPost(entry: RawEntry): Post {
+/** Address of an uploaded file, or undefined when nothing was uploaded. */
+function fileUrl(value: unknown): string | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const file = value as { url?: string; meta?: { storageKey?: unknown } };
+  const key = file.meta?.storageKey;
+  return typeof key === "string" && key
+    ? `/_emdash/api/media/file/${key}`
+    : file.url;
+}
+
+export function adaptPost(entry: RawEntry): Post {
   const d = entry.data ?? {};
   const content = d.content;
   const body =
@@ -101,6 +131,12 @@ function adaptPost(entry: RawEntry): Post {
       featured: Boolean(d.featured),
       tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
       author: asString(d.author, "SREDSOL"),
+      type: asString(d.article_type) || undefined,
+      coverImage:
+        d.cover_image && typeof d.cover_image === "object"
+          ? (d.cover_image as ImageValue)
+          : undefined,
+      attachmentUrl: fileUrl(d.attachment),
       svgSlug: typeof d.svg_slug === "string" ? d.svg_slug : undefined,
       faqs: Array.isArray(d.faqs)
         ? (d.faqs as { question: string; answer: string }[])
@@ -118,7 +154,7 @@ export class CmsUnavailableError extends Error {
 }
 
 /** EmDash reports a missing entry as an error, so tell it apart from an outage. */
-function checkEntryError(what: string, cause: Error | undefined) {
+export function checkEntryError(what: string, cause: Error | undefined) {
   if (!cause || cause.name === "LiveEntryNotFoundError") return;
   console.error(`[cms] could not load ${what}:`, cause);
   throw new CmsUnavailableError(what, cause);
@@ -166,12 +202,6 @@ export async function getPostEntry(slug: string): Promise<PostDetail | null> {
   return { post: adaptPost(raw), content, headings: extractHeadings(content) };
 }
 
-export interface CmsFeature {
-  title: string;
-  description: string;
-  icon?: string;
-}
-
 export interface CmsPage {
   id: string;
   data: {
@@ -179,14 +209,6 @@ export interface CmsPage {
     title: string;
     description?: string;
     hero: { title?: string; subtitle?: string } | null;
-    featuresTitle?: string;
-    features: CmsFeature[];
-    cta: {
-      title?: string;
-      text?: string;
-      button?: string;
-      href?: string;
-    } | null;
     isLegal: boolean;
   };
   content: PortableBlock[];
@@ -202,28 +224,6 @@ function adaptPage(entry: RawEntry): CmsPage {
       ? { title: heroTitle || undefined, subtitle: heroSubtitle || undefined }
       : null;
 
-  const features: CmsFeature[] = Array.isArray(d.features)
-    ? (d.features as Record<string, unknown>[]).map((f) => ({
-        title: asString(f.title),
-        description: asString(f.description),
-        icon: typeof f.icon === "string" && f.icon ? f.icon : undefined,
-      }))
-    : [];
-
-  const ctaTitle = asString(d.cta_title);
-  const ctaText = asString(d.cta_text);
-  const ctaButton = asString(d.cta_button);
-  const ctaHref = asString(d.cta_href);
-  const cta =
-    ctaTitle || ctaText || ctaButton || ctaHref
-      ? {
-          title: ctaTitle || undefined,
-          text: ctaText || undefined,
-          button: ctaButton || undefined,
-          href: ctaHref || undefined,
-        }
-      : null;
-
   return {
     id: entry.id,
     data: {
@@ -232,9 +232,6 @@ function adaptPage(entry: RawEntry): CmsPage {
       description:
         typeof d.description === "string" ? d.description : undefined,
       hero,
-      featuresTitle: asString(d.features_title) || undefined,
-      features,
-      cta,
       isLegal: Boolean(d.is_legal),
     },
     content: asPortableBlocks(d.content),

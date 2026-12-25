@@ -1,0 +1,126 @@
+---
+import { PortableText } from "emdash/ui";
+import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import { GridBackground } from "../../components/ui/layout";
+import { Button } from "../../components/ui/form";
+import { siteConfig } from "../../config/site.config";
+import { getProgramme } from "../../lib/programmes";
+
+const { slug } = Astro.params as { slug: string };
+const programme = await getProgramme(slug);
+if (!programme) return Astro.rewrite("/404");
+---
+
+<MarketingLayout
+  title={`${programme.title} — Programmes — ${siteConfig.name}`}
+  description={programme.description}
+  locale="en"
+  path={`/programmes/${programme.slug}`}
+>
+  <section class="page-header py-20">
+    <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
+    <div class="container">
+      <h1 class="page-header__title">{programme.title}</h1>
+      <p class="page-header__lead">{programme.description}</p>
+      {
+        programme.audience && (
+          <p class="page-header__lead">For {programme.audience}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="programme container">
+      {
+        programme.content.length > 0 && (
+          <div class="prose dark:prose-invert">
+            <PortableText value={programme.content} />
+          </div>
+        )
+      }
+      {
+        programme.included.length > 0 && (
+          <div>
+            <h2>What is included</h2>
+            <ul class="programme__list">
+              {programme.included.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        programme.steps.length > 0 && (
+          <div>
+            <h2>How it works</h2>
+            <ol class="programme__list">
+              {programme.steps.map((step) => (
+                <li>
+                  <strong>{step.title}</strong>
+                  {step.description && <p>{step.description}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
+      <div>
+        <Button variant="primary" size="lg" href="/contact">Contact us</Button>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .page-header {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .page-header__meta {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-header__title {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .page-header__lead {
+    margin: var(--space-md) auto 0;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    max-width: 38rem;
+  }
+
+  .programme {
+    display: grid;
+    gap: var(--space-2xl);
+    max-width: 48rem;
+  }
+
+  .programme__list {
+    display: grid;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-left: var(--space-lg);
+  }
+
+  ul.programme__list {
+    list-style: disc;
+  }
+
+  ol.programme__list {
+    list-style: decimal;
+  }
+</style>

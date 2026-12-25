@@ -50,7 +50,11 @@ pnpm install
 # 2. Configure environment (optional locally)
 cp .env.example .env
 
-# 3. Start dev server (auto-runs migrations and seeds database)
+# 3. Create the local database, or bring an existing one up to date
+pnpm exec emdash seed
+pnpm update-content-model --apply
+
+# 4. Start dev server
 pnpm dev
 ```
 
@@ -103,6 +107,7 @@ Then open:
 | `pnpm run type-check` | Validate TypeScript and Astro component types (`astro check`) |
 | `pnpm run validate:i18n` | Validate translation key completeness across locales |
 | `pnpm run validate:secrets` | Scan codebase for accidental credential leakage |
+| `pnpm update-content-model` | Add missing collections, fields and studios to a database (`--apply` to write) |
 | `pnpm types:cms` | Regenerate TypeScript definitions for EmDash collections |
 | `pnpm export-seed` | Export current SQLite CMS content to `seed/seed.json` |
 

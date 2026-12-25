@@ -2,14 +2,15 @@
 import { cn } from "../../lib/cn";
 import { ExplorationCard } from "../ui/data-display";
 import { Button } from "../ui/form";
-import { loadPosts } from "../../lib/cms";
-import { getAllExplorations } from "../../lib/explorations";
+import { loadExplorations, withLinks } from "../../lib/explorations";
 
 export interface Props {
   title?: string;
   eyebrow?: string;
   lead?: string;
   limit?: number;
+  /** Only studios marked "Show on the home page" in the CMS. */
+  featuredOnly?: boolean;
   showHeader?: boolean;
   showViewAll?: boolean;
   locale?: string;
@@ -21,30 +22,15 @@ const {
   eyebrow = "COMPUTATIONAL ENVIRONMENTS",
   lead = "Interactive computational instruments and experimental studios built to make complex phenomena intuitive.",
   limit,
+  featuredOnly = false,
   showHeader = true,
   showViewAll = false,
   class: className,
 } = Astro.props as Props;
 
-const { posts } = await loadPosts();
-const publishedArticle = (slugs: string[] = []) =>
-  posts.find((post) => slugs.includes(post.id));
-const allExplorations = getAllExplorations().map((exp) => ({
-  title: exp.title,
-  slug: exp.slug,
-  domain: exp.domain,
-  domainLabel: exp.domainLabel,
-  description: exp.description,
-  actionPipeline: exp.actionPipeline,
-  sceneId: exp.sceneId,
-  technologies: exp.technologies,
-  relatedArticleSlug: publishedArticle(exp.relatedArticles)?.id,
-  relatedArticleTitle: publishedArticle(exp.relatedArticles)?.data.title,
-  relationships: exp.relationships,
-  href: `/explorations/${exp.slug}`,
-}));
-
-const displayedExplorations = limit ? allExplorations.slice(0, limit) : allExplorations;
+const { studios, failed } = await loadExplorations();
+const shown = featuredOnly ? studios.filter((studio) => studio.featured) : studios;
+const displayedExplorations = await Promise.all(shown.slice(0, limit).map(withLinks));
 ---
 
 <section class={cn("explorations-grid-section py-20", className)} id="explorations">
@@ -61,6 +47,16 @@ const displayedExplorations = limit ? allExplorations.slice(0, limit) : allExplo
       )
     }
 
+    {
+      displayedExplorations.length === 0 && (
+        <p class="explorations-grid-section__empty">
+          {failed
+            ? "The studios can't be loaded right now. Please try again shortly."
+            : "No studios are published yet."}
+        </p>
+      )
+    }
+
     <div class={cn("explorations-studios-grid", !showHeader && "mt-0")}>
       {
         displayedExplorations.map((item) => (
@@ -74,10 +70,14 @@ const displayedExplorations = limit ? allExplorations.slice(0, limit) : allExplo
               actionPipeline={item.actionPipeline}
               sceneId={item.sceneId}
               technologies={item.technologies}
-              relationships={item.relationships}
-              relatedArticleSlug={item.relatedArticleSlug}
-              relatedArticleTitle={item.relatedArticleTitle}
-              href={item.href}
+              relationships={{
+                explores: item.explores,
+                connects: item.connects,
+                relatedStudio: item.companion,
+              }}
+              relatedArticleSlug={item.articles[0]?.id}
+              relatedArticleTitle={item.articles[0]?.data.title}
+              href={`/explorations/${item.slug}`}
             />
           </div>
         ))
@@ -117,6 +117,11 @@ const displayedExplorations = limit ? allExplorations.slice(0, limit) : allExplo
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-xl);
     }
+  }
+
+  .explorations-grid-section__empty {
+    text-align: center;
+    color: var(--muted-foreground);
   }
 
   .explorations-studio-item {

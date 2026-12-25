@@ -69,6 +69,44 @@
           "slug": "faqs",
           "label": "FAQs",
           "type": "json"
+        },
+        {
+          "slug": "article_type",
+          "label": "Type",
+          "type": "select",
+          "validation": {
+            "options": [
+              "Essay",
+              "Report",
+              "Curriculum",
+              "News"
+            ]
+          }
+        },
+        {
+          "slug": "cover_image",
+          "label": "Cover image",
+          "type": "image"
+        },
+        {
+          "slug": "attachment",
+          "label": "PDF download",
+          "type": "file",
+          "validation": {
+            "allowedMimeTypes": [
+              "application/pdf"
+            ]
+          }
+        },
+        {
+          "slug": "related_studios",
+          "label": "Related studios",
+          "type": "reference",
+          "validation": {
+            "relation": "studio_articles",
+            "relationSide": "child",
+            "multiple": true
+          }
         }
       ]
     },
@@ -107,56 +145,6 @@
           "type": "text"
         },
         {
-          "slug": "features_title",
-          "label": "Features section title",
-          "type": "string"
-        },
-        {
-          "slug": "features",
-          "label": "Features",
-          "type": "repeater",
-          "validation": {
-            "subFields": [
-              {
-                "slug": "title",
-                "label": "Title",
-                "type": "string",
-                "required": true
-              },
-              {
-                "slug": "description",
-                "label": "Description",
-                "type": "text"
-              },
-              {
-                "slug": "icon",
-                "label": "Icon (lucide name, e.g. rocket)",
-                "type": "string"
-              }
-            ]
-          }
-        },
-        {
-          "slug": "cta_title",
-          "label": "CTA title",
-          "type": "string"
-        },
-        {
-          "slug": "cta_text",
-          "label": "CTA text",
-          "type": "text"
-        },
-        {
-          "slug": "cta_button",
-          "label": "CTA button label",
-          "type": "string"
-        },
-        {
-          "slug": "cta_href",
-          "label": "CTA link",
-          "type": "url"
-        },
-        {
           "slug": "content",
           "label": "Content",
           "type": "portableText"
@@ -165,6 +153,233 @@
           "slug": "is_legal",
           "label": "Legal page",
           "type": "boolean"
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "explorations",
+      "label": "Studios",
+      "labelSingular": "Studio",
+      "description": "Studios shown under Explorations",
+      "icon": "flask",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "urlPattern": "/explorations/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "domain",
+          "label": "Domain",
+          "type": "select",
+          "required": true,
+          "validation": {
+            "options": [
+              "Computation",
+              "Physical systems",
+              "Observation",
+              "Learning"
+            ]
+          }
+        },
+        {
+          "slug": "stage",
+          "label": "Stage (leave empty to show none)",
+          "type": "select",
+          "validation": {
+            "options": [
+              "Live",
+              "Beta",
+              "Research"
+            ]
+          }
+        },
+        {
+          "slug": "public_url",
+          "label": "Public link",
+          "type": "url"
+        },
+        {
+          "slug": "scene",
+          "label": "Animated preview",
+          "type": "select",
+          "required": true,
+          "validation": {
+            "options": [
+              "Circuit",
+              "Knowledge graph",
+              "Signal",
+              "Topology"
+            ]
+          }
+        },
+        {
+          "slug": "method",
+          "label": "Method (e.g. Build → Connect → Observe)",
+          "type": "string"
+        },
+        {
+          "slug": "explores",
+          "label": "Explores",
+          "type": "string"
+        },
+        {
+          "slug": "connects",
+          "label": "Connects",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Name",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "technologies",
+          "label": "Technologies",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Name",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "content",
+          "label": "Full description",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "companion",
+          "label": "Companion studio",
+          "type": "reference",
+          "validation": {
+            "relation": "studio_companion",
+            "relationSide": "parent"
+          }
+        },
+        {
+          "slug": "related_articles",
+          "label": "Related articles",
+          "type": "reference",
+          "validation": {
+            "relation": "studio_articles",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "featured",
+          "label": "Show on the home page",
+          "type": "boolean"
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "programmes",
+      "label": "Programmes",
+      "labelSingular": "Programme",
+      "description": "Services and programmes SREDSOL offers",
+      "icon": "handshake",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "urlPattern": "/programmes/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Summary",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "audience",
+          "label": "Who it is for",
+          "type": "string"
+        },
+        {
+          "slug": "included",
+          "label": "What is included",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Name",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "steps",
+          "label": "How it works",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Step",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "description",
+                "label": "Description",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "content",
+          "label": "Full description",
+          "type": "portableText",
+          "searchable": true
         },
         {
           "slug": "order",
@@ -614,5 +829,24 @@
         }
       }
     ]
-  }
+  },
+  "relations": [
+    {
+      "slug": "studio_articles",
+      "parentCollection": "explorations",
+      "childCollection": "posts",
+      "parentLabel": "Related studios",
+      "parentLabelSingular": "Related studio",
+      "childLabel": "Related articles",
+      "childLabelSingular": "Related article"
+    },
+    {
+      "slug": "studio_companion",
+      "parentCollection": "explorations",
+      "childCollection": "explorations",
+      "parentLabel": "Companion of",
+      "childLabel": "Companion studio",
+      "maxChildrenPerParent": 1
+    }
+  ]
 }

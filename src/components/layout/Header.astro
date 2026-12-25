@@ -3,9 +3,7 @@ import { Icon } from "astro-icon/components";
 import type { Locale } from "../../lib/site-config";
 import { t } from "../../i18n/ui";
 import { resolveRoute, detectLocale, stripLocale } from "../../i18n/routes";
-import { mainNav } from "../../config/nav.config";
-import { siteConfig } from "../../config/site.config";
-import { loadProgrammes } from "../../lib/programmes";
+import { mainNav, proposalLink } from "../../config/nav.config";
 import Logo from "./Logo.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -25,11 +23,10 @@ const detectedLocale = detectLocale(currentPath);
 const effectiveLocale = detectedLocale || currentLocale;
 const contentPath = stripLocale(currentPath);
 
-const { programmes } = await loadProgrammes();
 /** Articles keep their /thinking addresses but belong to Research. */
-const sectionPath = contentPath.replace(/^\/thinking\//, "/research/");
+const sectionPath = contentPath.replace(/^\/thinking\//, "/research/")
+  .replace(/^\/programmes\//, "/for-schools/");
 const navLinks = mainNav
-  .filter((item) => item.href !== "/programmes" || programmes.length > 0)
   .map((item) => ({
     ...item,
     href: resolveRoute(effectiveLocale, item.href),
@@ -41,9 +38,6 @@ const navLinks = mainNav
           : undefined,
   }));
 
-const githubUrl = siteConfig.socialLinks.find(
-  (link) => link.platform === "github",
-)?.url;
 ---
 
 <header class="header" data-header>
@@ -92,30 +86,11 @@ const githubUrl = siteConfig.socialLinks.find(
 
     <div class="header__actions">
       <a
-        href={resolveRoute(effectiveLocale, "/lab")}
-        class="header__lab-button"
-        aria-label={t(effectiveLocale, "nav.openLab")}
+        href={resolveRoute(effectiveLocale, proposalLink.href)}
+        class="header__cta"
       >
-        <span class="header__lab-glyph" aria-hidden="true">&#8599;</span>
-        <span class="header__lab-text">{t(effectiveLocale, "nav.lab")}</span>
+        {t(effectiveLocale, proposalLink.labelKey)}
       </a>
-      {
-        githubUrl && (
-          <a
-            href={githubUrl}
-            class="header__icon-button header__github"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View source on GitHub"
-          >
-            <Icon
-              name="simple-icons:github"
-              class="header__icon"
-              aria-hidden="true"
-            />
-          </a>
-        )
-      }
       <button
         type="button"
         class="header__icon-button header__search"
@@ -155,15 +130,6 @@ const githubUrl = siteConfig.socialLinks.find(
   <div id="header-mobile-menu" class="header__mobile" data-menu-panel hidden>
     <nav aria-label={t(effectiveLocale, "nav.main")}>
       <ul class="header__mobile-list">
-        <li>
-          <a
-            href={resolveRoute(effectiveLocale, "/lab")}
-            class="header__mobile-lab"
-          >
-            [ ↗ {t(effectiveLocale, "nav.lab")} ]
-          </a>
-        </li>
-
         {
           navLinks.map((item) => (
             <li>
@@ -188,19 +154,11 @@ const githubUrl = siteConfig.socialLinks.find(
           ))
         }
 
-        {
-          githubUrl && (
-            <li>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub ↗
-              </a>
-            </li>
-          )
-        }
+        <li>
+          <a href={resolveRoute(effectiveLocale, proposalLink.href)}>
+            {t(effectiveLocale, proposalLink.labelKey)}
+          </a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -376,11 +334,6 @@ const githubUrl = siteConfig.socialLinks.find(
     padding-inline: 0.75rem;
   }
 
-  .header__github {
-    width: 2.5rem;
-    padding-inline: 0;
-  }
-
   .header__icon {
     width: 1.05rem;
     height: 1.05rem;
@@ -491,75 +444,36 @@ const githubUrl = siteConfig.socialLinks.find(
     gap: 0.35rem;
   }
 
-  .header__lab-button {
+  .header__cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     height: 2.5rem;
-    padding: 0 0.85rem;
-    border: 1px solid var(--color-border);
+    padding: 0 1rem;
     border-radius: var(--radius-full);
-    background: var(--color-bg-secondary);
-    color: var(--color-text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .header__lab-button:hover {
-    border-color: var(--color-brand-primary);
-    background: var(--color-brand-primary);
+    background: var(--primary);
     color: var(--primary-foreground);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
   }
 
-  .header__lab-button:focus-visible {
+  .header__cta:hover {
+    background: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+  }
+
+  .header__cta:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
-  .header__lab-glyph {
-    font-size: 0.875rem;
-    line-height: 1;
-    transition: transform 0.15s ease;
-  }
-
-  .header__lab-button:hover .header__lab-glyph {
-    transform: translate(1px, -1px);
-  }
-
-  .header__mobile-lab {
-    font-family: var(--font-mono);
-    color: var(--color-brand-primary) !important;
-    border: 1px dashed var(--color-border);
-    margin-bottom: 0.5rem;
-    text-align: center;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header__lab-button,
-    .header__lab-button:hover .header__lab-glyph {
-      transition: none;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 60rem) {
+  @media (max-width: 72rem) {
     .header__bar {
       gap: var(--space-xs);
       min-height: 3.75rem;
     }
 
     .header__desktop-nav {
-      display: none;
-    }
-
-    .header__github {
       display: none;
     }
 
@@ -577,10 +491,9 @@ const githubUrl = siteConfig.socialLinks.find(
   }
 
   @media (max-width: 32rem) {
-    .header__lab-button {
-      padding: 0 0.55rem;
-      height: 2.25rem;
-      font-size: 0.75rem;
+    /* The menu has it as well. */
+    .header__cta {
+      display: none;
     }
 
     .header__icon-button {

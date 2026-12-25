@@ -27,12 +27,13 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 1. **EmDash CMS**: *What does SREDSOL know?*
    - Manages content intelligence: studios, programmes, research articles, contact and legal pages, media on Cloudflare R2, and SQLite database storage.
    - Collections and fields are defined in `seed/seed.json`. `scripts/update-content-model.mjs` adds new ones to existing databases at container start, so new fields need nothing else; renames and removals need their own migration.
-   - Never hardcode studio or programme lists. Read them through `src/lib/explorations.ts` and `src/lib/programmes.ts`.
+   - Never hardcode studio or programme lists. Read them through `src/lib/studios.ts` and `src/lib/programmes.ts`.
 2. **Astro**: *How does SREDSOL present it?*
    - Server-rendered output (`@astrojs/node` in Docker/Dokploy) with zero-JS baseline for public content.
    - Enforces design tokens, semantic HTML, WCAG AA accessibility, i18n routing, and site search (`/search.json`, over CMS articles, studios and pages).
-3. **Canvas islands**: *How do visitors experience it?*
-   - Powers lightweight, purposeful interactive canvas scenes in 2–4 designated spots (Hero node field, Exploration card previews, Lab portal).
+3. **Interactives**: *How do visitors experience it?*
+   - `src/plugins/interactives/` is an EmDash plugin with three blocks for articles: graph with sliders, question, and interactive page. Add a new kind of interactive there, in `index.ts` (the editor's form) and `components.ts` (how it is drawn).
+   - Powers lightweight, purposeful interactive canvas scenes in designated spots (Hero node field).
 
 ---
 
@@ -41,7 +42,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 - `system/globals/` — Canonical design knowledge (colors, typography, spacing, interaction, imagery, effects, responsiveness, accessibility, components, patterns).
 - `devdocs/summary.md` & `devdocs/idea.md` — Detailed transformation blueprint and architectural strategy.
 - `src/config/site.config.ts` — Single source of truth for SREDSOL site metadata and branding tokens.
-- `src/config/nav.config.ts` — Navigation structure: `Explorations` · `Programmes` (once one is published) · `Research` · `Company` · `[ ↗ LAB ]`.
+- `src/config/nav.config.ts` — Navigation structure: `LearningOS` · `Studios` · `For Schools` · `Research` · `Company` · `[ Request a proposal ]`.
 - `src/registry.json` — Machine-readable catalog of components, sections, and pages.
 
 ---
@@ -56,9 +57,10 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
    - Dynamic OpenGraph image generation (`src/pages/og/`).
    - SEO / RSS / Sitemap generation and site search.
 4. **Dynamic CMS Integration**: Blog posts, research notes (listed at `/research`, each at `/thinking/<slug>`), and dynamic pages belong in EmDash collections — do not hardcode copy that belongs in the CMS.
-5. **No Invented Readings**: Simulated instruments carry the "SIMULATION" label (`SignalBadge`). Never show a status, latency, throughput or measurement that nothing measures. `src/test/content.spec.ts` enforces this.
-6. **Forms**: EmDash turns off Astro's cross-site form check. Any page that accepts a POST must check the origin itself; use `isOwnForm` from `src/lib/enquiry.ts`. Never log what a visitor wrote.
-7. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
+5. **No Public Studios**: The website explains the Studios on `/studios`. It never embeds a Studio or links to one to open. The security policy blocks frames, and tests check it. The one exception is our own **Interactive page** block in articles, which runs from this site in a sandbox (see `src/plugins/interactives/`). Never loosen that sandbox or allow other sites in frames.
+6. **No Invented Readings**: The site has no simulated instruments now; if one is added, label it "SIMULATION". Never show a status, latency, throughput or measurement that nothing measures. `src/test/content.spec.ts` enforces this.
+7. **Forms**: EmDash turns off Astro's cross-site form check. Any page that accepts a POST must check the origin itself; use `isOwnForm` from `src/lib/enquiry.ts`. Never log what a visitor wrote.
+8. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
 
 ---
 

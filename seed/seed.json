@@ -18,7 +18,8 @@
       "icon": "file-text",
       "supports": [
         "drafts",
-        "revisions"
+        "revisions",
+        "preview"
       ],
       "urlPattern": "/thinking/{slug}",
       "fields": [
@@ -97,16 +98,6 @@
               "application/pdf"
             ]
           }
-        },
-        {
-          "slug": "related_studios",
-          "label": "Related studios",
-          "type": "reference",
-          "validation": {
-            "relation": "studio_articles",
-            "relationSide": "child",
-            "multiple": true
-          }
         }
       ]
     },
@@ -114,11 +105,12 @@
       "slug": "pages",
       "label": "Pages",
       "labelSingular": "Page",
-      "description": "Contact and legal pages",
+      "description": "Studios, LearningOS, For Schools, Technology, contact and legal pages",
       "icon": "layout",
       "supports": [
         "drafts",
-        "revisions"
+        "revisions",
+        "preview"
       ],
       "urlPattern": "/{slug}",
       "fields": [
@@ -150,6 +142,51 @@
           "type": "portableText"
         },
         {
+          "slug": "steps",
+          "label": "Steps (LearningOS and For Schools)",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Step",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "description",
+                "label": "What happens, or what SREDSOL does",
+                "type": "text"
+              },
+              {
+                "slug": "school",
+                "label": "What the school does (For Schools only)",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "questions",
+          "label": "Common questions (For Schools)",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "question",
+                "label": "Question",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "answer",
+                "label": "Answer",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
           "slug": "is_legal",
           "label": "Legal page",
           "type": "boolean"
@@ -162,16 +199,16 @@
       ]
     },
     {
-      "slug": "explorations",
+      "slug": "studios",
       "label": "Studios",
       "labelSingular": "Studio",
-      "description": "Studios shown under Explorations",
+      "description": "Ways of exploring, shown on /studios and the home page",
       "icon": "flask",
       "supports": [
         "drafts",
         "revisions"
       ],
-      "urlPattern": "/explorations/{slug}",
+      "urlPattern": "/studios",
       "fields": [
         {
           "slug": "title",
@@ -181,126 +218,50 @@
           "searchable": true
         },
         {
-          "slug": "description",
-          "label": "Summary",
+          "slug": "verb",
+          "label": "Way of exploring, one verb (e.g. Construct)",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "question",
+          "label": "A question to start from",
           "type": "text",
-          "required": true,
           "searchable": true
         },
         {
-          "slug": "domain",
-          "label": "Domain",
-          "type": "select",
-          "required": true,
-          "validation": {
-            "options": [
-              "Computation",
-              "Physical systems",
-              "Observation",
-              "Learning"
-            ]
-          }
-        },
-        {
-          "slug": "stage",
-          "label": "Stage (leave empty to show none)",
-          "type": "select",
-          "validation": {
-            "options": [
-              "Live",
-              "Beta",
-              "Research"
-            ]
-          }
-        },
-        {
-          "slug": "public_url",
-          "label": "Public link",
-          "type": "url"
-        },
-        {
-          "slug": "scene",
-          "label": "Animated preview",
-          "type": "select",
-          "required": true,
-          "validation": {
-            "options": [
-              "Circuit",
-              "Knowledge graph",
-              "Signal",
-              "Topology"
-            ]
-          }
-        },
-        {
-          "slug": "method",
-          "label": "Method (e.g. Build → Connect → Observe)",
-          "type": "string"
-        },
-        {
-          "slug": "explores",
-          "label": "Explores",
-          "type": "string"
-        },
-        {
-          "slug": "connects",
-          "label": "Connects",
-          "type": "repeater",
-          "validation": {
-            "subFields": [
-              {
-                "slug": "name",
-                "label": "Name",
-                "type": "string",
-                "required": true
-              }
-            ]
-          }
-        },
-        {
-          "slug": "technologies",
-          "label": "Technologies",
-          "type": "repeater",
-          "validation": {
-            "subFields": [
-              {
-                "slug": "name",
-                "label": "Name",
-                "type": "string",
-                "required": true
-              }
-            ]
-          }
-        },
-        {
-          "slug": "content",
-          "label": "Full description",
-          "type": "portableText",
+          "slug": "action",
+          "label": "What the student does",
+          "type": "text",
           "searchable": true
         },
         {
-          "slug": "companion",
-          "label": "Companion studio",
-          "type": "reference",
+          "slug": "emblem",
+          "label": "Emblem",
+          "type": "select",
           "validation": {
-            "relation": "studio_companion",
-            "relationSide": "parent"
+            "options": [
+              "Math",
+              "Geometry",
+              "PhysicsPlay",
+              "ChemLab",
+              "Electromagnetism",
+              "Modeler",
+              "Sound",
+              "Design"
+            ]
           }
         },
         {
-          "slug": "related_articles",
-          "label": "Related articles",
-          "type": "reference",
-          "validation": {
-            "relation": "studio_articles",
-            "relationSide": "parent",
-            "multiple": true
-          }
+          "slug": "student_work",
+          "label": "What students have made (pilot themes only, no names)",
+          "type": "text",
+          "searchable": true
         },
         {
-          "slug": "featured",
-          "label": "Show on the home page",
-          "type": "boolean"
+          "slug": "credits",
+          "label": "Software credits (e.g. Built on ...)",
+          "type": "string"
         },
         {
           "slug": "order",
@@ -317,7 +278,8 @@
       "icon": "handshake",
       "supports": [
         "drafts",
-        "revisions"
+        "revisions",
+        "preview"
       ],
       "urlPattern": "/programmes/{slug}",
       "fields": [
@@ -610,6 +572,1440 @@
     ],
     "pages": [
       {
+        "id": "studios",
+        "slug": "studios",
+        "status": "published",
+        "data": {
+          "title": "Studios",
+          "description": "How students explore in LearningOS Studios: eight ways to build, test and explain ideas.",
+          "is_legal": false,
+          "order": 1,
+          "hero_title": "What does it mean to explore?",
+          "hero_subtitle": "Learning becomes visible when the journey is preserved. In LearningOS Studios, small tasks open many possibilities.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Build, not watch"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Students don't watch a demonstration or hunt for the one right answer. They build something, change it, see what happens and explain it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A full environment"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A Studio is a complete place to work in, not a restricted worksheet. The same task can lead students in different directions."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The language of the subject"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Each Studio is independent and thinks in its own terms: tiles and areas, forces and joints, flasks and concentrations, waves and notes."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "People decide"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The work belongs to the student. The teacher asks, interprets and responds. AI only observes, for the teacher."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "learning-os",
+        "slug": "learning-os",
+        "status": "published",
+        "data": {
+          "title": "LearningOS",
+          "description": "How a school runs exploration with LearningOS, from a teacher's question to shared knowledge.",
+          "is_legal": false,
+          "order": 2,
+          "hero_title": "From a teacher's question to shared knowledge",
+          "hero_subtitle": "LearningOS brings a school's assignments, Studios, student work and teacher review together. Students explore and create. Teachers guide, interpret and approve.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The parts of LearningOS"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Portals"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teachers assign and review, students find their work, and administrators manage classes and access."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Studios"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Independent places to explore, one for each kind of thinking. They are not worksheets."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Knowledge Studio"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Students gather their evidence and explain in their own words what they found."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Gallery Studio"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The school's exhibition of student work. Nothing appears until a teacher approves it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AI Observer"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A separate service that reads work for the teacher. The rest of LearningOS works without it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What AI may and may not do"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The Observer's notes are advice for the teacher. They are not a diagnosis."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It may"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Read the work it has been authorised to read"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Point out patterns and repeated questions to the teacher"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Suggest what the teacher could ask next"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It never"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Grades, ranks or labels students"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Changes a student's work"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Sets assignments or publishes anything"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Who owns the work"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The student"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "An exploration belongs to the person who made it. A shared original is read-only, so others explore in their own copy."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The teacher"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teachers choose the questions, give the feedback and decide what is published."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The school"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "School records and stored work stay under the school's governance, as set out in its agreement."
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "title": "Teacher invitation",
+              "description": "The teacher sets an open question for a class, a section or one student. For example: can two forces balance in more than one way?"
+            },
+            {
+              "title": "Explore and create",
+              "description": "The student opens PhysicsPlay and works in the full Studio. There is no single path to follow."
+            },
+            {
+              "title": "Save evidence",
+              "description": "The work is saved to the student's account, with the steps along the way where the Studio records them."
+            },
+            {
+              "title": "Reflect and question",
+              "description": "After submitting, the student answers the teacher's reflection questions. What did you choose? What surprised you?"
+            },
+            {
+              "title": "Teacher review",
+              "description": "The teacher opens the work itself, not a score or a screenshot, and responds. A comment can start another round."
+            },
+            {
+              "title": "Author knowledge",
+              "description": "The student writes up the findings in Knowledge Studio, using the work as evidence."
+            },
+            {
+              "title": "Approve and share",
+              "description": "The teacher checks the write-up once more, including that it doesn't identify the student. Approved work can appear in Gallery Studio."
+            }
+          ]
+        }
+      },
+      {
+        "id": "for-schools",
+        "slug": "for-schools",
+        "status": "published",
+        "data": {
+          "title": "For Schools",
+          "description": "What LearningOS includes for a school, how it is installed, who does what, and what to settle before a proposal.",
+          "is_legal": false,
+          "order": 3,
+          "hero_title": "LearningOS for your school",
+          "hero_subtitle": "Assignments, Studios, student work and teacher review, running on your own campus. We agree the scope with you before anything is installed.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What each person gets"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "School leaders"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A view of how the school uses LearningOS, without replacing teachers' judgement."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Academic coordinators"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Studios chosen for each grade, and a growing collection of approved student work."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teachers"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Open questions to assign, the actual work to look at, and a place to respond."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Students"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Full Studios, their own saved work, and a way to share what they found."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Administrators"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Users, classes, sections and access, managed by role."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Technical staff"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A clear record of what runs where, who looks after it and how it was tested."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What is included"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Your signed agreement sets the exact scope."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Usually in the core"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Portals, with the modules you choose"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The Studios you choose"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Assignments, submissions and teacher review"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Knowledge and Gallery workflows, where enabled"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Campus application, storage and AI Observer computers"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Basic training for administrators and teachers"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Agreed separately"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "More teacher development and mentoring"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Consultations with SREDSOL specialists"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Live sessions between classes or schools"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Extra tablets, new modules and custom connections"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Not assumed"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fees, attendance, transport, payroll, examinations and statutory reports are included only if your agreement lists them."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Developing teachers' practice"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Workshops help teachers design investigations and read student work. They are led by people and agreed separately from basic training."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Orientation"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Get to know Portals, the Studios, saving and submitting."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Design"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Write small, open tasks with subject teachers."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Classroom"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Run the tasks and collect real, varied student work."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Review"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Read the work, the steps and the reflections together."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Reflection"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Talk it through with a specialist and with other teachers, then plan what comes next."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Data and governance"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Running on campus means everyday work relies less on public cloud services. That alone does not make data secure, so we agree these points with you in writing."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Access"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Who can see what, by role, and what happens when a member of staff leaves."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Consent and publication"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "When student work may be shown, and how identifying details are removed."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Backup and recovery"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How often data is backed up, where it is kept, and how recovery is tested."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Keeping and deleting"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How long work is kept, and how it is deleted."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What to settle before a proposal"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Grades and the number of learners"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Student devices, and the network they use"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Subjects, and the Studios that suit them"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Modules the school needs"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Data, consent and backup rules"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How you will decide that the installation is accepted"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teacher development and specialist support"
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "title": "Discovery",
+              "description": "Confirm the modules, grades, Studios, roles, network and hardware.",
+              "school": "Name the people responsible. Approve the scope, classes and user list."
+            },
+            {
+              "title": "Installation",
+              "description": "Set up the computers, the campus application and the storage.",
+              "school": "Provide power, a secure space, the network and the agreed internet connection."
+            },
+            {
+              "title": "Pilot",
+              "description": "Test sign-in, Studios, saving, submitting and review, including with the AI computer switched off.",
+              "school": "Teachers and students complete sample work on the school's own devices."
+            },
+            {
+              "title": "Governance",
+              "description": "Set up teacher approval and the limits on what the Gallery shows.",
+              "school": "Approve the consent, anonymisation and publication policies."
+            },
+            {
+              "title": "Training and handover",
+              "description": "Train administrators, teachers and local coordinators.",
+              "school": "Choose lead teachers and sign the acceptance checklist."
+            },
+            {
+              "title": "Support",
+              "description": "Provide the agreed maintenance, and any support or development sessions.",
+              "school": "Report problems and take part in regular reviews."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Does it work without internet?",
+              "answer": "The Studios are designed for offline-first exploration on the campus network. The first sign-in and some administrative tasks may need internet. We test this with you before handover."
+            },
+            {
+              "question": "Does AI grade students?",
+              "answer": "No. AI never grades or ranks students. The Observer only gives notes to teachers. Question sets with fixed answers can be marked automatically, which is separate from the Observer."
+            },
+            {
+              "question": "Are all the Studios included?",
+              "answer": "Your agreement lists the Studios that are enabled. They differ in maturity, so we choose and test them with you."
+            },
+            {
+              "question": "Will it work on our devices?",
+              "answer": "We check that during the pilot, on the devices your students will use."
+            },
+            {
+              "question": "Can we see it working?",
+              "answer": "Yes. Ask for a guided demonstration when you write to us."
+            },
+            {
+              "question": "What does it cost?",
+              "answer": "It depends on the hardware, modules, Studios and support you need. Tell us about your school and we will prepare a written proposal."
+            }
+          ]
+        }
+      },
+      {
+        "id": "technology",
+        "slug": "technology",
+        "status": "published",
+        "data": {
+          "title": "Technology",
+          "description": "How LearningOS runs on a school campus: three computers, offline use, storage and the limits on AI.",
+          "is_legal": false,
+          "order": 4,
+          "hero_title": "Built for a school campus",
+          "hero_subtitle": "Local by default. Connected when useful. Three computers on the school's network each do one job.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What each computer does"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Application"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Runs Portals and delivers the Studios to tablets and browsers. Most of the computing for a Studio happens on the student's own device."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Storage"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Keeps student work, shared material and approved publications, apart from the application."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AI Observer"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Reads authorised work and gives notes to teachers. Lessons and school work are designed to carry on when it is off."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "With and without internet"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "On the campus network"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Exploring in the Studios is designed to work offline-first, and saving can use the school's own storage."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "When internet is needed"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The first sign-in and some administrative tasks may need it. So do live sessions with specialists outside the school."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Checked at your school"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We test sign-in, account recovery and a disconnected network as part of acceptance."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Limits on AI"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Little access"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The Observer should receive only the approved evidence it needs."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "No changes"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It reads. It does not edit work, set grades, assign tasks or publish."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A person decides"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Its notes go to the teacher, who interprets them."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What we check before handover"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The exact hardware, sizes and support are set in each school's agreement."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Signing in and recovering an account"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Opening each chosen Studio on the school's devices"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Saving, submitting and reviewing work"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Working with the AI computer switched off"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Restoring data from a backup"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
         "id": "contact",
         "slug": "contact",
         "status": "published",
@@ -678,7 +2074,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "If you email us or use the contact form, we receive your name, your email address and whatever you write, and use them to reply to you. The contact form sends your message to our mailbox; this website does not keep a copy. To prevent abuse, it remembers the sender's IP address for a few minutes."
+                  "text": "If you email us or use the contact form, we receive your name, your email address, whatever you write and any school details you add, and use them to reply to you. The contact form sends your message to our mailbox; this website does not keep a copy. To prevent abuse, it remembers the sender's IP address for a few minutes."
                 }
               ]
             },
@@ -829,24 +2225,5 @@
         }
       }
     ]
-  },
-  "relations": [
-    {
-      "slug": "studio_articles",
-      "parentCollection": "explorations",
-      "childCollection": "posts",
-      "parentLabel": "Related studios",
-      "parentLabelSingular": "Related studio",
-      "childLabel": "Related articles",
-      "childLabelSingular": "Related article"
-    },
-    {
-      "slug": "studio_companion",
-      "parentCollection": "explorations",
-      "childCollection": "explorations",
-      "parentLabel": "Companion of",
-      "childLabel": "Companion studio",
-      "maxChildrenPerParent": 1
-    }
-  ]
+  }
 }

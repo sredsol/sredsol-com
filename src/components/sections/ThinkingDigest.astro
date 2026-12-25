@@ -17,6 +17,8 @@ export interface Props {
   eyebrow?: string;
   lead?: string;
   showViewAll?: boolean;
+  /** Shows nothing at all until an article is published. */
+  hideEmpty?: boolean;
 }
 
 const {
@@ -24,9 +26,10 @@ const {
   type,
   showHeader = true,
   showViewAll = false,
+  hideEmpty = false,
   title = "Research",
   eyebrow = "RESEARCH & ESSAYS",
-  lead = "Notes on computational systems, physical hardware and tools for thinking.",
+  lead = "Notes on learning through exploration, computation and observation.",
   class: className,
 } = Astro.props as Props;
 
@@ -51,6 +54,7 @@ const thinkingArticles = matching.map((post) => {
 const displayedArticles = limit ? thinkingArticles.slice(0, limit) : thinkingArticles;
 ---
 
+{(displayedArticles.length > 0 || !hideEmpty) && (
 <section class={cn("thinking-digest-section py-20", className)} id="thinking">
   <div class="container">
     {
@@ -114,6 +118,7 @@ const displayedArticles = limit ? thinkingArticles.slice(0, limit) : thinkingArt
     }
   </div>
 </section>
+)}
 
 <style>
   .thinking-digest-section__empty {

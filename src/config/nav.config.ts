@@ -18,24 +18,35 @@ export interface NavItem {
 }
 
 /**
- * Main navigation items for header. Header and Footer leave out Programmes until
- * one is published, because the page does not exist before that.
+ * Main navigation items for header.
  */
 export const mainNav: NavItem[] = [
-  { href: "/explorations", labelKey: "nav.explorations" },
-  { href: "/programmes", labelKey: "nav.programmes" },
+  { href: "/learning-os", labelKey: "nav.learningOs" },
+  { href: "/studios", labelKey: "nav.studios" },
+  { href: "/for-schools", labelKey: "nav.forSchools" },
   { href: "/research", labelKey: "nav.research" },
   { href: "/company", labelKey: "nav.company" },
 ] as const;
 
+/** The button in the header and the mobile menu. */
+export const proposalLink: NavItem = {
+  href: "/contact?about=school#enquiry",
+  labelKey: "nav.proposal",
+};
+
 /** Footer navigation grouped by section */
 export const footerNav = {
+  /** The product */
+  learningOs: [
+    { href: "/learning-os", labelKey: "footer.overview" },
+    { href: "/studios", labelKey: "nav.studios" },
+    { href: "/for-schools", labelKey: "nav.forSchools" },
+    { href: "/technology", labelKey: "footer.technology" },
+  ] as const,
   /** Company links */
   company: [
     { href: "/company", labelKey: "footer.about" },
-    { href: "/programmes", labelKey: "nav.programmes" },
     { href: "/research", labelKey: "nav.research" },
-    { href: "/technology", labelKey: "footer.technology" },
     { href: "/contact", labelKey: "footer.contact" },
   ] as const,
   /** Legal pages and terms */
@@ -54,7 +65,6 @@ export const footerNav = {
       href: "https://linkedin.com/company/sredsol",
       labelKey: "footer.linkedin",
     },
-    { href: "/lab", labelKey: "footer.lab" },
   ] as const,
 } as const;
 

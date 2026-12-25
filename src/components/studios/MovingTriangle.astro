@@ -1,0 +1,61 @@
+---
+/** The same median drawn for three positions of A: BM and MC stay equal. */
+---
+
+<svg
+  class="triangle"
+  viewBox="0 0 260 200"
+  fill="none"
+  role="img"
+  aria-label="Triangle ABC with M halfway along BC. As A moves to other places, the line from A to M still divides BC into two equal parts."
+>
+  <g class="triangle__ghost">
+    <path d="M30 160 60 50 230 160M60 50l70 110"></path>
+    <path d="M30 160 215 62 230 160M215 62l-85 98"></path>
+  </g>
+  <path class="triangle__move" d="M60 50Q138 4 215 62"></path>
+  <path class="triangle__now" d="M30 160 140 28 230 160ZM140 28l-10 132M80 153v14M180 153v14"></path>
+  <circle class="triangle__point" cx="140" cy="28" r="6"></circle>
+  <g class="triangle__text">
+    <text x="158" y="24">A</text>
+    <text x="24" y="182">B</text>
+    <text x="130" y="186">M</text>
+    <text x="236" y="182">C</text>
+  </g>
+</svg>
+
+<style>
+  .triangle {
+    display: block;
+    width: min(100%, 20rem);
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .triangle__ghost {
+    stroke: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+    stroke-width: 1.25;
+  }
+
+  .triangle__move {
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+
+  .triangle__now {
+    stroke: var(--foreground);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .triangle__point {
+    fill: var(--primary);
+  }
+
+  .triangle__text {
+    fill: var(--foreground);
+    font-size: 15px;
+    text-anchor: middle;
+  }
+</style>

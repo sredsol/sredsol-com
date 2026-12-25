@@ -1,0 +1,94 @@
+---
+/** Student work reaches the teacher and the AI Observer; nothing goes back from the AI. */
+---
+
+<figure class="observer">
+  <svg
+    viewBox="0 0 400 230"
+    fill="none"
+    role="img"
+    aria-label="Student work goes to the teacher, who responds to the student. The AI Observer can read the work and tells only the teacher what it notices. A barrier stops it from writing to the student's work."
+  >
+    <g class="observer__box">
+      <rect x="2" y="150" width="156" height="76" rx="8"></rect>
+      <rect x="242" y="150" width="156" height="76" rx="8"></rect>
+      <rect class="observer__ai" x="242" y="4" width="156" height="66" rx="8"></rect>
+    </g>
+    <g class="observer__flow">
+      <path d="M158 174H234M225 167l10 7-10 7"></path>
+      <path d="M242 202H166M175 195l-10 7 10 7"></path>
+      <path d="M70 150C70 70 130 26 234 26M225 19l10 7-10 7"></path>
+      <path d="M320 70v71M313 132l7 10 7-10"></path>
+    </g>
+    <g class="observer__blocked">
+      <path d="M242 54C205 56 180 72 162 94" stroke-dasharray="5 5"></path>
+      <path d="M143 84l30 25"></path>
+    </g>
+    <g class="observer__text">
+      <text x="80" y="184">Student</text>
+      <text class="observer__small" x="80" y="207">owns the work</text>
+      <text x="320" y="184">Teacher</text>
+      <text class="observer__small" x="320" y="207">interprets and responds</text>
+      <text x="320" y="33">AI Observer</text>
+      <text class="observer__small" x="320" y="54">reads only</text>
+    </g>
+  </svg>
+  <figcaption>AI remains an observer for teachers, not a source of answers for students.</figcaption>
+</figure>
+
+<style>
+  .observer {
+    width: min(100%, 32rem);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .observer svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .observer__box rect {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .observer__box .observer__ai {
+    stroke: var(--muted-foreground);
+    stroke-dasharray: 5 5;
+  }
+
+  .observer__flow {
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .observer__blocked {
+    stroke: var(--destructive);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .observer__text {
+    fill: var(--foreground);
+    font-size: 17px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .observer__text .observer__small {
+    fill: var(--muted-foreground);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  figcaption {
+    text-wrap: balance;
+    margin-top: var(--space-md);
+    font-weight: 600;
+  }
+</style>

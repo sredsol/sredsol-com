@@ -49,10 +49,12 @@ test("no page has template wording, invented readings or dead links", async ({
   const pages = await crawl(request);
   for (const path of [
     "/",
-    "/explorations/learning-os",
+    "/studios",
     "/research",
     "/thinking/test-article",
-    "/programmes",
+    "/learning-os",
+    "/for-schools",
+    "/technology",
     "/programmes/test-programme",
     "/contact",
     "/privacy",
@@ -88,9 +90,20 @@ test("old addresses redirect and removed ones are gone", async ({ request }) => 
   for (const [from, to] of [
     ["/thinking", "/research"],
     ["/blog", "/research"],
-    ["/services", "/programmes"],
+    ["/services", "/for-schools"],
+    ["/programmes", "/for-schools"],
     ["/blog/test-article", "/thinking/test-article"],
     ["/about", "/company"],
+    ["/team", "/company"],
+    ["/our-clients", "/company"],
+    ["/client-success", "/company"],
+    ["/docs", "/learning-os"],
+    ["/appointment", "/contact"],
+    ["/privacy-policy", "/privacy"],
+    ["/lab", "/studios"],
+    ["/explorations", "/studios"],
+    ["/explorations/learning-os", "/learning-os"],
+    ["/explorations/math-art", "/studios"],
   ]) {
     const response = await request.get(from, { maxRedirects: 0 });
     expect(response.status(), from).toBe(301);
@@ -98,7 +111,6 @@ test("old addresses redirect and removed ones are gone", async ({ request }) => 
   }
   for (const path of [
     "/pricing",
-    "/docs",
     "/thinking/nope",
     // Drafts that come with the site stay hidden until someone publishes them.
     "/programmes/teacher-development",
@@ -113,7 +125,7 @@ test("social image is an absolute PNG address that works", async ({
   page,
   request,
 }) => {
-  for (const path of ["/", "/lab", "/thinking/test-article"]) {
+  for (const path of ["/", "/learning-os", "/thinking/test-article"]) {
     await page.goto(path);
     const url = await page
       .locator('meta[property="og:image"]')
@@ -154,58 +166,115 @@ test("contact page offers the company address", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("the studios page shows the eight ways and what students made", async ({
+  page,
+}) => {
+  await page.goto("/studios");
+  await expect(page.locator("h1")).toHaveText("What does it mean to explore?");
+  for (const verb of [
+    "Construct",
+    "Reason",
+    "Experiment",
+    "Explore",
+    "Investigate",
+    "Explain",
+    "Listen",
+    "Make",
+  ])
+    await expect(
+      page.getByRole("heading", { name: verb, exact: true }),
+    ).toBeVisible();
+  // MathArt has no verb, so it appears only with the student work.
+  await expect(page.getByText("MathArt Studio")).toHaveCount(1);
+  await page.getByRole("link", { name: "Ask about the Studios" }).click();
+  await expect(page.getByLabel("What is it about?")).toHaveValue("studios");
+});
+
 test("a studio added in the CMS appears everywhere it should", async ({
   page,
   request,
 }) => {
-  await page.goto("/explorations");
-  await page.getByRole("link", { name: "Tide Test Studio" }).first().click();
-  await expect(page).toHaveURL(/\/explorations\/test-studio$/);
-  await expect(page.locator("h1")).toHaveText("Tide Test Studio");
-  await expect(page.getByText("brackwater")).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Open Tide Test Studio" }),
-  ).toHaveAttribute("href", "https://tide.sredsol.com");
+  await page.goto("/");
+  await expect(page.getByText("How high is the brackwater?")).toBeVisible();
+  await page.goto("/studios");
+  await expect(page.getByRole("heading", { name: "Measure" })).toBeVisible();
+  await expect(page.getByText("Hidden Draft Studio")).toHaveCount(0);
 
-  // The link between a studio and an article works from both sides, and only
-  // published articles show.
-  await expect(page.getByText("Pendulum observation notes")).toBeVisible();
-  await expect(page.getByText("Unfinished test draft")).toHaveCount(0);
-  await page.goto("/thinking/test-article");
-  await expect(
-    page.getByRole("link", { name: "Tide Test Studio" }).first(),
-  ).toBeVisible();
-
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).toContain("How high is the brackwater?");
   for (const path of ["/sitemap.xml", "/llms.txt"]) {
     const text = await (await request.get(path)).text();
-    expect(text, path).toContain("/explorations/test-studio");
+    expect(text, path).toContain("/studios");
     expect(text, path).toContain("/programmes/test-programme");
     expect(text, path).not.toContain("test-draft");
   }
   const { results } = await (
     await request.get("/search.json?q=brackwater")
   ).json();
-  expect(results[0].path).toBe("/explorations/test-studio");
+  expect(results[0].path).toBe("/studios");
   expect((await request.get("/thinking/test-draft")).status()).toBe(404);
 });
 
-test("the first studios keep their companion links", async ({ request }) => {
-  const html = await (await request.get("/explorations/learning-os")).text();
-  expect(html).toContain("COMPANION STUDIO:");
-  expect(html).toContain("COGNITIVE-GRAPH-02");
+test("no page embeds a Studio or links to one", async ({ request }) => {
+  const problems: string[] = [];
+  for (const [path, { html }] of await crawl(request)) {
+    if (/<(iframe|embed|object|frame)\b/i.test(html))
+      problems.push(`${path} embeds another page`);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(https?:[^"]+)"/g)) {
+      const { hostname, pathname } = new URL(href);
+      // The company's own subdomains hold LearningOS and the Studios.
+      if (hostname.endsWith(".sredsol.com") || /studio/i.test(pathname))
+        problems.push(`${path} links to ${href}`);
+    }
+  }
+  expect(problems).toEqual([]);
+
+  const policy = (await request.get("/studios")).headers()[
+    "content-security-policy"
+  ];
+  expect(policy).toContain("frame-src 'none'");
 });
 
-test("a published programme opens the section everywhere", async ({ page }) => {
+test("a published programme is listed for schools", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Test Workshop" }),
-  ).toBeVisible();
   await page
     .locator(".header__list")
-    .getByRole("link", { name: "Programmes" })
+    .getByRole("link", { name: "For Schools" })
     .click();
-  await expect(page).toHaveURL(/\/programmes$/);
+  await expect(page).toHaveURL(/\/for-schools$/);
   await expect(page.locator(".programmes li")).toHaveCount(1);
+  await page.getByRole("link", { name: "Test Workshop" }).click();
+  await expect(page).toHaveURL(/\/programmes\/test-programme$/);
+});
+
+test("the menu leads to every main page and a proposal", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".header__list a")).toHaveText([
+    "LearningOS",
+    "Studios",
+    "For Schools",
+    "Research",
+    "Company",
+  ]);
+  await expect(page.locator('a[href^="/lab"]')).toHaveCount(0);
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: "Request a proposal" })
+    .click();
+  await expect(page.getByLabel("What is it about?")).toHaveValue("school");
+});
+
+test("LearningOS shows the seven steps in order", async ({ page }) => {
+  await page.goto("/learning-os");
+  await expect(page.locator(".flow li h3")).toHaveText([
+    "Teacher invitation",
+    "Explore and create",
+    "Save evidence",
+    "Reflect and question",
+    "Teacher review",
+    "Author knowledge",
+    "Approve and share",
+  ]);
 });
 
 test("research can be filtered by type", async ({ page }) => {

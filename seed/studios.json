@@ -1,241 +1,121 @@
 [
   {
-    "id": "physical-computing",
-    "slug": "physical-computing",
+    "id": "math",
+    "slug": "math",
     "status": "published",
     "data": {
-      "title": "Physical Computing Studio",
-      "description": "Interactive computational environment for constructing, simulating, and testing physical hardware-software systems, sensor bridges, and embedded microcontrollers.",
-      "domain": "Physical systems",
-      "scene": "Circuit",
-      "method": "Build → Connect → Program → Observe",
-      "explores": "Physical Systems & Embedded Telemetry",
-      "connects": [
-        {
-          "name": "Simulation"
-        },
-        {
-          "name": "MicroPython"
-        },
-        {
-          "name": "Sensor Buses"
-        }
-      ],
-      "technologies": [
-        {
-          "name": "Rust"
-        },
-        {
-          "name": "WASM"
-        },
-        {
-          "name": "WebSerial"
-        },
-        {
-          "name": "I2C"
-        },
-        {
-          "name": "Embedded C++"
-        },
-        {
-          "name": "MicroPython"
-        }
-      ],
-      "companion": "learning-os",
-      "related_articles": [
-        "from-simulation-to-physical-experiment"
-      ],
-      "featured": true,
+      "title": "Math Studio",
+      "verb": "Construct",
+      "question": "Why does (x + 2)(x + 1) become x² + 3x + 2?",
+      "action": "Builds the expression from tiles and sees it as an area.",
+      "emblem": "Math",
+      "student_work": "Rockets, fish and circles made from shapes.",
       "order": 1
     }
   },
   {
-    "id": "learning-os",
-    "slug": "learning-os",
+    "id": "geometry",
+    "slug": "geometry",
     "status": "published",
     "data": {
-      "title": "LearningOS",
-      "description": "Constructivist cognitive workbench for modeling complex concepts through dynamic computational simulations, offline-first SQLite state, and interactive knowledge graphs.",
-      "domain": "Learning",
-      "scene": "Knowledge graph",
-      "method": "Model → Explore → Construct → Reflect",
-      "explores": "Cognitive Synthesis & Interactive Mental Models",
-      "connects": [
-        {
-          "name": "Local SQLite"
-        },
-        {
-          "name": "Reactive State"
-        },
-        {
-          "name": "Canvas Physics"
-        }
-      ],
-      "technologies": [
-        {
-          "name": "TypeScript"
-        },
-        {
-          "name": "Canvas API"
-        },
-        {
-          "name": "Local SQLite"
-        },
-        {
-          "name": "Reactive Signals"
-        },
-        {
-          "name": "State Machines"
-        }
-      ],
-      "companion": "observation-studio",
-      "related_articles": [
-        "why-observation-matters-before-explanation",
-        "building-learningos-offline-first"
-      ],
-      "featured": true,
+      "title": "Geometry Studio",
+      "verb": "Reason",
+      "question": "What stays true when the figure moves?",
+      "action": "Drags the figure, compares, makes a conjecture and justifies it.",
+      "emblem": "Geometry",
+      "student_work": "Constructions that can be reopened to test what stays the same.",
       "order": 2
     }
   },
   {
-    "id": "observation-studio",
-    "slug": "observation-studio",
+    "id": "physicsplay",
+    "slug": "physicsplay",
     "status": "published",
     "data": {
-      "title": "Observation Studio",
-      "description": "Scientific instrumentation platform for streaming live time-series telemetry, spectral analysis, and multi-channel hardware observation.",
-      "domain": "Observation",
-      "scene": "Signal",
-      "method": "Ingest → Stream → Analyze → Calibrate",
-      "explores": "Multi-Spectral Telemetry & Empirical Streams",
-      "connects": [
-        {
-          "name": "WebSockets"
-        },
-        {
-          "name": "FFT Analysis"
-        },
-        {
-          "name": "Time-Series"
-        }
-      ],
-      "technologies": [
-        {
-          "name": "WebSockets"
-        },
-        {
-          "name": "Data Shaders"
-        },
-        {
-          "name": "Spectral FFT"
-        },
-        {
-          "name": "Time-Series"
-        },
-        {
-          "name": "GIS Telemetry"
-        }
-      ],
-      "companion": "physical-computing",
-      "related_articles": [
-        "from-simulation-to-physical-experiment"
-      ],
-      "featured": true,
+      "title": "PhysicsPlay Studio",
+      "verb": "Experiment",
+      "question": "Can two forces balance in more than one way?",
+      "action": "Predicts, runs the experiment, measures and compares.",
+      "emblem": "PhysicsPlay",
+      "student_work": "Galileo-type experiments, and investigations of density, bodies and joints.",
       "order": 3
     }
   },
   {
-    "id": "oxigeo",
-    "slug": "oxigeo",
+    "id": "chemlab",
+    "slug": "chemlab",
     "status": "published",
     "data": {
-      "title": "OxiGeo",
-      "description": "Geographic and spatial computing engine for processing multi-dimensional vector topologies, GIS coordinate geometries, and spatial data transformations.",
-      "domain": "Computation",
-      "scene": "Topology",
-      "method": "Map → Project → Compute → Transform",
-      "explores": "Continuous Spatial Geometries & Vector Topology",
-      "connects": [
-        {
-          "name": "GIS Data"
-        },
-        {
-          "name": "WASM Kernels"
-        },
-        {
-          "name": "Matrix Operations"
-        }
-      ],
-      "technologies": [
-        {
-          "name": "Rust"
-        },
-        {
-          "name": "WASM Matrix"
-        },
-        {
-          "name": "GIS Spatial Engine"
-        },
-        {
-          "name": "Topology"
-        },
-        {
-          "name": "GeoJSON"
-        }
-      ],
-      "companion": "math-art",
-      "related_articles": [
-        "designing-interactive-computational-environments"
-      ],
-      "featured": true,
+      "title": "ChemLab Studio",
+      "verb": "Explore",
+      "question": "What changes as you add one drop more?",
+      "action": "Carries out a titration and follows the concentration.",
+      "emblem": "ChemLab",
+      "student_work": "Titrations, and explorations of molarity and composition.",
       "order": 4
     }
   },
   {
-    "id": "math-art",
-    "slug": "math-art",
+    "id": "electromagnetism",
+    "slug": "electromagnetism",
     "status": "published",
     "data": {
-      "title": "MathArt",
-      "description": "Generative mathematical workbench transforming topological equations, attractor dynamics, and differential forms into interactive computational models.",
-      "domain": "Computation",
-      "scene": "Topology",
-      "method": "Define → Compute → Visualize → Synthesize",
-      "explores": "Continuous Mathematics & Generative Topology",
-      "connects": [
-        {
-          "name": "WebGL Shaders"
-        },
-        {
-          "name": "Matrix Kernels"
-        },
-        {
-          "name": "Dynamical Systems"
-        }
-      ],
-      "technologies": [
-        {
-          "name": "WebGL"
-        },
-        {
-          "name": "GLSL Shaders"
-        },
-        {
-          "name": "Dynamical Systems"
-        },
-        {
-          "name": "Topology"
-        },
-        {
-          "name": "WASM Matrix"
-        }
-      ],
-      "companion": "physical-computing",
-      "related_articles": [
-        "designing-interactive-computational-environments"
-      ],
-      "featured": false,
+      "title": "Electromagnetism Studio",
+      "verb": "Investigate",
+      "question": "What does a field look like where nothing is touching?",
+      "action": "Moves the sources and reads the field around them.",
+      "emblem": "Electromagnetism",
       "order": 5
+    }
+  },
+  {
+    "id": "modeler",
+    "slug": "modeler",
+    "status": "published",
+    "data": {
+      "title": "Modeler Studio",
+      "verb": "Explain",
+      "question": "What causes what, and what feeds back?",
+      "action": "Links causes and effects, then tests the model.",
+      "emblem": "Modeler",
+      "order": 6
+    }
+  },
+  {
+    "id": "sound",
+    "slug": "sound",
+    "status": "published",
+    "data": {
+      "title": "Sound Studio",
+      "verb": "Listen",
+      "question": "What makes two notes sound different?",
+      "action": "Shapes a wave and hears what changes.",
+      "emblem": "Sound",
+      "student_work": "Melodies of their own.",
+      "order": 7
+    }
+  },
+  {
+    "id": "design",
+    "slug": "design",
+    "status": "published",
+    "data": {
+      "title": "Design Studio",
+      "verb": "Make",
+      "question": "Will it still work when one part changes?",
+      "action": "Models a part, alters it and checks the result.",
+      "emblem": "Design",
+      "order": 8
+    }
+  },
+  {
+    "id": "mathart",
+    "slug": "mathart",
+    "status": "published",
+    "data": {
+      "title": "MathArt Studio",
+      "student_work": "Animals, birds, leaves and patterns built from points, polygons and expressions.",
+      "order": 9
     }
   }
 ]

@@ -1,0 +1,43 @@
+---
+import { cn } from "../../lib/cn";
+import { Button } from "../ui/form";
+
+export interface Props {
+  title?: string;
+  class?: string;
+}
+
+const { title = "Plan LearningOS for your school", class: className } =
+  Astro.props as Props;
+---
+
+<section class={cn("proposal py-20", className)}>
+  <div class="container proposal__inner">
+    <h2>{title}</h2>
+    <p>
+      Tell us about your grades, devices and subjects. We can show you LearningOS
+      in a guided demonstration, then prepare a proposal for your school.
+    </p>
+    <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
+      Request a proposal
+    </Button>
+  </div>
+</section>
+
+<style>
+  .proposal__inner {
+    text-align: center;
+  }
+
+  .proposal h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .proposal p {
+    max-width: 40rem;
+    margin: var(--space-md) auto var(--space-xl);
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+</style>

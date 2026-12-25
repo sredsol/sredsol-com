@@ -1,0 +1,92 @@
+---
+/** School devices and the three campus computers; the AI one can stop without stopping the rest. */
+---
+
+<figure class="campus">
+  <svg
+    viewBox="0 0 400 300"
+    fill="none"
+    role="img"
+    aria-label="Tablets and browsers in the school connect to the application computer, which saves work on the storage computer. The AI Observer computer reads authorised work from storage. All three are on the school's network."
+  >
+    <rect class="campus__area" x="2" y="80" width="396" height="218" rx="12"></rect>
+    <g class="campus__box">
+      <rect x="105" y="4" width="190" height="50" rx="8"></rect>
+      <rect x="22" y="112" width="156" height="66" rx="8"></rect>
+      <rect x="222" y="112" width="156" height="66" rx="8"></rect>
+      <rect class="campus__ai" x="222" y="214" width="156" height="66" rx="8"></rect>
+    </g>
+    <g class="campus__flow">
+      <path d="M130 54L104 103M103 94l1 10 8-6"></path>
+      <path d="M178 145H214M206 138l9 7-9 7"></path>
+      <path stroke-dasharray="5 5" d="M300 178v29"></path>
+      <path d="M293 199l7 9 7-9"></path>
+    </g>
+    <g class="campus__text">
+      <text x="200" y="35">Tablets and browsers</text>
+      <text x="100" y="142">Application</text>
+      <text class="campus__small" x="100" y="163">Portals and Studios</text>
+      <text x="300" y="142">Storage</text>
+      <text class="campus__small" x="300" y="163">student work</text>
+      <text x="300" y="244">AI Observer</text>
+      <text class="campus__small" x="300" y="265">notes for teachers</text>
+      <text class="campus__small" x="100" y="252">School network</text>
+    </g>
+  </svg>
+  <figcaption>Lessons are designed to carry on when the AI computer is off.</figcaption>
+</figure>
+
+<style>
+  .campus {
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .campus svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .campus__area {
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .campus__box rect {
+    fill: var(--card);
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+  }
+
+  .campus__box .campus__ai {
+    stroke-dasharray: 5 5;
+  }
+
+  .campus__flow {
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .campus__text {
+    fill: var(--foreground);
+    font-size: 17px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .campus__text .campus__small {
+    fill: var(--muted-foreground);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  figcaption {
+    text-wrap: balance;
+    margin-top: var(--space-md);
+    color: var(--muted-foreground);
+  }
+</style>

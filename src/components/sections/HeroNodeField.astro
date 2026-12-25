@@ -17,7 +17,7 @@ const { class: className } = Astro.props as Props;
   <!-- Spatial Background Grid & Radial Glow -->
   <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
 
-  <!-- Interactive Pointer-Reactive Background Canvas with 4 Domain Hubs -->
+  <!-- Interactive Pointer-Reactive Background Canvas with four labelled hubs -->
   <div class="hero-node-field__canvas-layer" aria-hidden="true">
     <NodeCanvas nodeCount={38} />
   </div>
@@ -27,27 +27,28 @@ const { class: className } = Astro.props as Props;
     <div class="hero-node-field__header">
       <div class="hero-node-field__eyebrow">
         <NodeIndicator
-          label="TECHNOLOGY FOR EXPLORATION"
+          label="LEARNINGOS FOR SCHOOLS"
           status="idle"
           size="sm"
         />
       </div>
 
       <h1 class="hero-node-field__title">
-        We build systems that make <span class="hero-node-field__highlight">exploration possible<svg class="hero-node-field__arc" viewBox="0 0 240 18" width="100%" height="12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C70 3 170 3 236 10" stroke="var(--color-brand-primary)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"></path></svg></span>.
+        Where student exploration becomes <span class="hero-node-field__highlight">shared knowledge<svg class="hero-node-field__arc" viewBox="0 0 240 18" width="100%" height="12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C70 3 170 3 236 10" stroke="var(--color-brand-primary)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"></path></svg></span>.
       </h1>
 
       <p class="hero-node-field__lead">
-        Computational environments, interactive instruments, and intelligent tools for learning, observation, and creation.
+        LearningOS brings interactive Studios, student work and teacher review
+        together on your school's own campus.
       </p>
 
       <div class="hero-node-field__actions">
-        <Button variant="primary" size="lg" href="/explorations">
-          <span>Explore Systems</span>
+        <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
+          <span>Request a proposal</span>
           <span class="hero-node-field__arrow" aria-hidden="true">&rarr;</span>
         </Button>
-        <Button variant="secondary" size="lg" href="/lab">
-          <span>[ ↗ Enter Lab ]</span>
+        <Button variant="secondary" size="lg" href="/studios">
+          <span>See how students explore</span>
         </Button>
       </div>
     </div>
@@ -157,11 +158,6 @@ const { class: className } = Astro.props as Props;
   .hero-node-field__actions a:hover .hero-node-field__arrow {
     transform: translateX(4px);
   }
-
-  /* Telemetry Footer Bar */
-
-
-
 
   @media (prefers-reduced-motion: reduce) {
     .hero-node-field__arrow {

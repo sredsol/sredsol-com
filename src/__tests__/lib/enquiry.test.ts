@@ -34,6 +34,17 @@ describe("parseEnquiry", () => {
     expect(enquiry.message).toBe("First line\nSecond line");
   });
 
+  it("keeps school details only for a proposal request", () => {
+    expect(parse({ topic: "school", grades: "6 to 8" }).enquiry.grades).toBe(
+      "6 to 8",
+    );
+    expect(parse({ grades: "6 to 8" }).enquiry.grades).toBe("");
+    expect(
+      parse({ topic: "school", grades: "x".repeat(LIMITS.grades + 1) }).errors
+        .grades,
+    ).toBeDefined();
+  });
+
   it("names every field that is missing or wrong", () => {
     const { errors } = parseEnquiry(new FormData(), TOPICS);
     expect(Object.keys(errors).sort()).toEqual([

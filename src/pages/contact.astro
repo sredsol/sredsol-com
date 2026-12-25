@@ -14,6 +14,7 @@ import {
   EMPTY_ENQUIRY,
   LIMITS,
   MAX_BODY_BYTES,
+  SCHOOL_FIELDS,
   TOPICS,
   allowOverall,
   allowVisitor,
@@ -130,7 +131,7 @@ if (request.method === "POST") {
           </div>
         ) : (
           <>
-            <h2>Send us a message</h2>
+            <h2>{enquiry.topic === "school" ? "Request a proposal" : "Send us a message"}</h2>
             {problem && (
               <div class="enquiry__notice enquiry__notice--error" role="alert">
                 <p>
@@ -186,6 +187,20 @@ if (request.method === "POST") {
                 value={enquiry.topic}
                 errorText={errors.topic}
               />
+              <fieldset class="enquiry__school">
+                <legend>About your school (optional)</legend>
+                <p>Please don't include details about individual students.</p>
+                {SCHOOL_FIELDS.map(({ name, label }) => (
+                  <Input
+                    id={`enquiry-${name}`}
+                    name={name}
+                    label={label}
+                    maxlength={LIMITS[name]}
+                    value={enquiry[name]}
+                    errorText={errors[name]}
+                  />
+                ))}
+              </fieldset>
               <Textarea
                 id="enquiry-message"
                 name="message"
@@ -277,6 +292,30 @@ if (request.method === "POST") {
   .enquiry__form {
     display: grid;
     gap: var(--space-lg);
+  }
+
+  .enquiry__school {
+    display: none;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Shown for one topic only, without a script. */
+  .enquiry__form:has(option[value="school"]:checked) .enquiry__school {
+    display: grid;
+  }
+
+  .enquiry__school legend {
+    padding-inline: var(--space-xs);
+    font-weight: 700;
+  }
+
+  .enquiry__school p {
+    margin: 0;
+    color: var(--muted-foreground);
   }
 
   .enquiry__notice {

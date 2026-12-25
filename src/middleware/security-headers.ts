@@ -98,6 +98,9 @@ function buildCsp(html: string): string {
     "base-uri 'self'",
     "object-src 'none'",
     "frame-ancestors 'self'",
+    // The website never embeds a Studio or any other site. Only an article with
+    // an interactive page may show a frame, and only from this site.
+    html.includes(" data-interactive-page") ? "frame-src 'self'" : "frame-src 'none'",
     "form-action 'self'",
     `script-src ${scriptSrc}`,
     // Astro scoped styles are external files, but inline `style=""` attributes
@@ -164,6 +167,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // Middleware runs again when a page rewrites to /404. That response already
   // has its headers, and compressing it twice would make it unreadable.
   if (response.headers.has("content-encoding")) return response;
+
+  // Interactive pages set a stricter policy of their own. A sandboxed page with
+  // an opener policy can't be opened directly, so that header is left out.
+  if (response.headers.has("content-security-policy")) {
+    const referrer = response.headers.get("referrer-policy");
+    setStaticHeaders(response.headers, isHttps);
+    response.headers.delete("Cross-Origin-Opener-Policy");
+    if (referrer) response.headers.set("Referrer-Policy", referrer);
+    return response;
+  }
 
   const contentType = response.headers.get("content-type") ?? "";
   const isHtml = contentType.includes("text/html");

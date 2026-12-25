@@ -6,7 +6,5 @@ export { default as Pagination } from "./Pagination/Pagination.astro";
 export { default as Table } from "./Table/Table.astro";
 export { default as Skeleton } from "./Skeleton/Skeleton.astro";
 export { default as NodeIndicator } from "./NodeIndicator/NodeIndicator.astro";
-export { default as SignalBadge } from "./SignalBadge/SignalBadge.astro";
-export { default as ScopeGauge } from "./ScopeGauge/ScopeGauge.astro";
-export { default as ExplorationCard } from "./ExplorationCard/ExplorationCard.astro";
+export { default as StudioEmblem } from "./StudioEmblem/StudioEmblem.astro";
 export { default as SystemMark } from "./SystemMark/SystemMark.astro";

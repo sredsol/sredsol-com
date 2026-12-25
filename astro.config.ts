@@ -85,7 +85,18 @@ const resendPluginEntry = fileURLToPath(
   new URL("./src/emdash/resend-email.ts", import.meta.url),
 ).replace(/\\/g, "/");
 
+// Interactive blocks for articles. See src/plugins/interactives/index.ts.
+const interactivesDir = fileURLToPath(
+  new URL("./src/plugins/interactives", import.meta.url),
+).replace(/\\/g, "/");
+
 const emdashPlugins = [
+  {
+    id: "interactives",
+    version: "1.0.0",
+    entrypoint: `${interactivesDir}/index.ts`,
+    componentsEntry: `${interactivesDir}/components.ts`,
+  },
   {
     id: "smtp-email",
     version: "1.0.0",
@@ -185,7 +196,21 @@ export default defineConfig({
     "/blog": "/research",
     "/blog/[slug]": "/thinking/[slug]",
     "/about": "/company",
-    "/services": "/programmes",
+    "/services": "/for-schools",
+    // Addresses of the site that was at sredsol.com before this one.
+    "/team": "/company",
+    "/our-clients": "/company",
+    "/client-success": "/company",
+    "/docs": "/learning-os",
+    "/appointment": "/contact",
+    "/privacy-policy": "/privacy",
+    // Programmes are listed on For Schools; each keeps its own page.
+    "/programmes": "/for-schools",
+    "/lab": "/studios",
+    // The first studios had a page each.
+    "/explorations": "/studios",
+    "/explorations/learning-os": "/learning-os",
+    "/explorations/[slug]": "/studios",
   },
   prefetch: {
     prefetchAll: true,

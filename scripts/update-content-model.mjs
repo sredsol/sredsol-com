@@ -1,14 +1,15 @@
 /**
  * Brings a database up to the collections and fields in seed/seed.json, and
- * loads the first studios from seed/studios.json and the draft programmes from
- * seed/programmes.json. The container runs this at every start; it does nothing
- * when the database is current.
+ * loads the studios from seed/studios.json, the main pages from seed/seed.json
+ * and the draft programmes from seed/programmes.json. The container runs this at
+ * every start; it does nothing when the database is current.
  *
  *   pnpm update-content-model            # shows what would change
  *   pnpm update-content-model --apply    # backs up, then changes it
  *
- * It adds collections, fields, the first studios and draft programmes. It never edits or removes
- * content or fields that are already there.
+ * It never edits or removes content or fields that are already there. It only
+ * renames the collection that held the first studios, which the site no longer
+ * shows, and turns on the Preview button where seed/seed.json has it.
  */
 import { execFileSync } from "node:child_process";
 import {
@@ -62,16 +63,55 @@ const missing = seed.collections.flatMap((collection) =>
 const isEmpty = (collection) =>
   !present.has(`${collection}.title`) ||
   db.prepare(`SELECT count(*) FROM ec_${collection}`).pluck().get() === 0;
-const needsStudios = isEmpty("explorations");
+const needsStudios = isEmpty("studios");
 const needsProgrammes = isEmpty("programmes");
+const countPage = db
+  .prepare("SELECT count(*) FROM ec_pages WHERE slug = ?")
+  .pluck();
+const newPages = seed.content.pages.filter(
+  ({ slug }) =>
+    ["studios", "learning-os", "for-schools", "technology"].includes(slug) &&
+    countPage.get(slug) === 0,
+);
+// The first studios had their own pages. Their entries stay, but the site no
+// longer shows them, so the admin must not call them "Studios" as well.
+const oldStudios = db
+  .prepare(
+    `SELECT count(*) FROM _emdash_collections
+     WHERE slug = 'explorations' AND label = 'Studios'`,
+  )
+  .pluck()
+  .get();
+const supportsOf = db
+  .prepare("SELECT supports FROM _emdash_collections WHERE slug = ?")
+  .pluck();
+const needsPreview = seed.collections
+  .filter(({ supports }) => supports.includes("preview"))
+  .map(({ slug }) => ({ slug, now: JSON.parse(supportsOf.get(slug) ?? "null") }))
+  .filter(({ now }) => now && !now.includes("preview"));
 
-if (missing.length === 0 && !needsStudios && !needsProgrammes) {
+if (
+  missing.length === 0 &&
+  !needsStudios &&
+  !needsProgrammes &&
+  newPages.length === 0 &&
+  needsPreview.length === 0 &&
+  !oldStudios
+) {
   console.log("Content model is up to date.");
   db.close();
   process.exit(0);
 }
 if (missing.length > 0) console.log(`Fields to add: ${missing.join(", ")}`);
 if (needsStudios) console.log("Studios to add: all in seed/studios.json");
+if (newPages.length > 0)
+  console.log(`Pages to add: ${newPages.map(({ slug }) => slug).join(", ")}`);
+if (needsPreview.length > 0)
+  console.log(
+    `Preview to turn on: ${needsPreview.map(({ slug }) => slug).join(", ")}`,
+  );
+if (oldStudios)
+  console.log('Collection "explorations" to rename: "Old studios (not shown)"');
 if (needsProgrammes)
   console.log("Draft programmes to add: all in seed/programmes.json");
 if (!apply) {
@@ -87,6 +127,18 @@ const backup = join(
 await db.backup(backup);
 console.log(`Backup: ${backup}`);
 
+if (oldStudios) {
+  db.prepare(
+    `UPDATE _emdash_collections SET label = 'Old studios (not shown)'
+     WHERE slug = 'explorations'`,
+  ).run();
+}
+for (const { slug, now } of needsPreview) {
+  db.prepare("UPDATE _emdash_collections SET supports = ? WHERE slug = ?").run(
+    JSON.stringify([...now, "preview"]),
+    slug,
+  );
+}
 db.close();
 
 const work = mkdtempSync(join(tmpdir(), "content-model-"));
@@ -110,15 +162,6 @@ function runSeed(name, content, onConflict) {
   );
 }
 
-function idsBySlug(table) {
-  const reader = new Database(dbPath, { readonly: true });
-  const rows = reader
-    .prepare(`SELECT slug, id FROM ${table} WHERE deleted_at IS NULL`)
-    .all();
-  reader.close();
-  return new Map(rows.map(({ slug, id }) => [slug, id]));
-}
-
 try {
   if (missing.length > 0) {
     // Only collections that lack a field, so other admin changes stay as they are.
@@ -126,39 +169,14 @@ try {
     runSeed(
       "schema",
       {
-        relations: seed.relations,
         collections: seed.collections.filter(({ slug }) => affected.has(slug)),
       },
       "update",
     );
   }
-  if (needsStudios) {
-    // Links name other entries by slug, and studios can name each other, so
-    // create the studios first and add the links once all of them have ids.
-    const strip = ({ companion, related_articles, ...data }) => data;
-    runSeed(
-      "studios",
-      {
-        content: {
-          explorations: studios.map((s) => ({ ...s, data: strip(s.data) })),
-        },
-      },
-      "skip",
-    );
-    const studioIds = idsBySlug("ec_explorations");
-    const articleIds = idsBySlug("ec_posts");
-    const linked = studios.map((studio) => ({
-      ...studio,
-      data: {
-        ...studio.data,
-        companion: studioIds.get(studio.data.companion),
-        // Skips articles that have been deleted.
-        related_articles: studio.data.related_articles
-          .map((slug) => articleIds.get(slug))
-          .filter(Boolean),
-      },
-    }));
-    runSeed("links", { content: { explorations: linked } }, "update");
+  if (needsStudios) runSeed("studios", { content: { studios } }, "skip");
+  if (newPages.length > 0) {
+    runSeed("pages", { content: { pages: newPages } }, "skip");
   }
   if (needsProgrammes) {
     runSeed("programmes", { content: { programmes } }, "skip");

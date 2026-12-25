@@ -2,7 +2,7 @@
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
 import { NodeIndicator } from "../components/ui/data-display";
-import { ThinkingDigest, LabCTA } from "../components/sections";
+import { ThinkingDigest } from "../components/sections";
 import { siteConfig } from "../config/site.config";
 import { loadPosts } from "../lib/cms";
 
@@ -40,7 +40,7 @@ const filters = [
       </div>
       <h1 class="page-header__title">Research</h1>
       <p class="page-header__lead">
-        Essays on computational learning, physical computing architectures, scientific observation, and cognitive tools.
+        Essays on learning through exploration, computation, physical systems and observation.
       </p>
     </div>
   </section>
@@ -62,8 +62,6 @@ const filters = [
   }
 
   <ThinkingDigest type={activeType} showHeader={false} locale={locale} />
-
-  <LabCTA locale={locale} />
 
 </MarketingLayout>
 

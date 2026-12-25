@@ -1,0 +1,64 @@
+---
+/** One task on the left, many different results on the right. */
+const paths = [
+  "M96 150C190 150 200 34 330 34",
+  "M96 150C190 150 210 80 350 80",
+  "M96 150C200 150 220 128 370 128",
+  "M96 150C200 150 220 174 370 174",
+  "M96 150C190 150 210 222 350 222",
+  "M96 150C190 150 200 268 330 268",
+];
+---
+
+<figure class="possibilities">
+  <svg viewBox="0 0 460 300" fill="none" aria-hidden="true">
+    <g class="possibilities__paths">
+      {paths.map((d) => <path d={d} />)}
+    </g>
+    <circle class="possibilities__seed" cx="78" cy="150" r="18" />
+    <g class="possibilities__ends">
+      <rect x="338" y="22" width="24" height="24" />
+      <path d="M372 66l14 25h-28Z" />
+      <circle cx="390" cy="128" r="13" />
+      <path d="M390 160l14 14-14 14-14-14Z" />
+      <path d="M358 222c6-16 12-16 18 0s12 16 18 0" />
+      <path d="M338 262l12-7 12 7v13l-12 7-12-7Z" />
+    </g>
+  </svg>
+  <figcaption>One small task, many possible paths.</figcaption>
+</figure>
+
+<style>
+  .possibilities {
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .possibilities svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .possibilities__paths {
+    stroke: color-mix(in srgb, var(--primary) 55%, transparent);
+    stroke-width: 1.5;
+  }
+
+  .possibilities__seed {
+    fill: var(--primary);
+  }
+
+  .possibilities__ends {
+    fill: var(--card);
+    stroke: var(--foreground);
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+  }
+
+  figcaption {
+    margin-top: var(--space-sm);
+    color: var(--muted-foreground);
+  }
+</style>

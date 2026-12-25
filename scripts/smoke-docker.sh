@@ -54,7 +54,7 @@ check_cms() {
 }
 
 start
-for path in / /explorations /research /company /contact /_emdash/admin; do
+for path in / /learning-os /studios /for-schools /research /company /contact /_emdash/admin; do
   code="$(curl -s -m 15 -o /dev/null -w '%{http_code}' "$base$path")"
   echo "$code $path"
   case "$code" in 200 | 302) ;; *) echo "Unexpected status" >&2; exit 1 ;; esac
@@ -67,8 +67,8 @@ check_cms
 # Social images need the fonts installed in the image; without them the text is
 # missing and two different pages give the same picture.
 home="$(curl -fs -m 15 "$base/og/home.png" | cksum)"
-lab="$(curl -fs -m 15 "$base/og/lab.png" | cksum)"
-[ "$home" != "$lab" ] || { echo "Social images have no text" >&2; exit 1; }
+studios="$(curl -fs -m 15 "$base/og/studios.png" | cksum)"
+[ "$home" != "$studios" ] || { echo "Social images have no text" >&2; exit 1; }
 
 if docker run --rm -e DATABASE_URL=file:/elsewhere.db "$image" >/dev/null 2>&1; then
   echo "The image accepted a database path it would ignore" >&2

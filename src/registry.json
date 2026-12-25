@@ -162,31 +162,10 @@
       "i18nAware": false
     },
     {
-      "name": "SignalBadge",
+      "name": "StudioEmblem",
       "tier": "component",
-      "path": "src/components/ui/data-display/SignalBadge/SignalBadge.astro",
-      "props": ["label", "protocol", "variant", "class"],
-      "i18nAware": false
-    },
-    {
-      "name": "ScopeGauge",
-      "tier": "component",
-      "path": "src/components/ui/data-display/ScopeGauge/ScopeGauge.astro",
-      "props": ["variant", "label", "channel", "animated", "class"],
-      "i18nAware": false
-    },
-    {
-      "name": "SystemLayer",
-      "tier": "component",
-      "path": "src/components/ui/layout/SystemLayer/SystemLayer.astro",
-      "props": ["step", "code", "title", "domain", "description", "technologies", "isLast", "class"],
-      "i18nAware": false
-    },
-    {
-      "name": "ExplorationCard",
-      "tier": "component",
-      "path": "src/components/ui/data-display/ExplorationCard/ExplorationCard.astro",
-      "props": ["title", "slug", "domain", "domainLabel", "description", "sceneId", "technologies", "href", "class"],
+      "path": "src/components/ui/data-display/StudioEmblem/StudioEmblem.astro",
+      "props": ["name"],
       "i18nAware": false
     },
     {
@@ -194,20 +173,6 @@
       "tier": "component",
       "path": "src/components/interactive/NodeCanvas.astro",
       "props": ["class", "nodeCount"],
-      "i18nAware": false
-    },
-    {
-      "name": "InstrumentScope",
-      "tier": "component",
-      "path": "src/components/interactive/InstrumentScope.astro",
-      "props": ["class", "initialFreq", "initialAmp"],
-      "i18nAware": false
-    },
-    {
-      "name": "StudioPreview",
-      "tier": "component",
-      "path": "src/components/interactive/StudioPreview.astro",
-      "props": ["sceneId", "class"],
       "i18nAware": false
     },
     {
@@ -262,6 +227,27 @@
   ],
   "sections": [
     {
+      "name": "PageHero",
+      "tier": "section",
+      "path": "src/components/sections/PageHero.astro",
+      "props": ["title", "lead", "class"],
+      "i18nAware": false
+    },
+    {
+      "name": "ContentSections",
+      "tier": "section",
+      "path": "src/components/sections/ContentSections.astro",
+      "props": ["sections"],
+      "i18nAware": false
+    },
+    {
+      "name": "ProposalCTA",
+      "tier": "section",
+      "path": "src/components/sections/ProposalCTA.astro",
+      "props": ["title", "class"],
+      "i18nAware": false
+    },
+    {
       "name": "HeroNodeField",
       "tier": "section",
       "path": "src/components/sections/HeroNodeField.astro",
@@ -269,31 +255,17 @@
       "i18nAware": true
     },
     {
-      "name": "DomainGrid",
+      "name": "WaysOfExploring",
       "tier": "section",
-      "path": "src/components/sections/DomainGrid.astro",
-      "props": ["locale", "class"],
-      "i18nAware": true
-    },
-    {
-      "name": "ExplorationsGrid",
-      "tier": "section",
-      "path": "src/components/sections/ExplorationsGrid.astro",
-      "props": ["title", "eyebrow", "limit", "showViewAll", "locale", "class"],
-      "i18nAware": true
-    },
-    {
-      "name": "SystemsLayerDiagram",
-      "tier": "section",
-      "path": "src/components/sections/SystemsLayerDiagram.astro",
-      "props": ["locale", "class"],
-      "i18nAware": true
+      "path": "src/components/sections/WaysOfExploring.astro",
+      "props": ["studios", "failed", "compact", "class"],
+      "i18nAware": false
     },
     {
       "name": "ProgrammesGrid",
       "tier": "section",
       "path": "src/components/sections/ProgrammesGrid.astro",
-      "props": ["programmes", "showHeader", "limit", "class"],
+      "props": ["programmes", "class"],
       "i18nAware": false
     },
     {
@@ -302,20 +274,6 @@
       "path": "src/components/sections/ThinkingDigest.astro",
       "props": ["limit", "type", "locale", "class"],
       "i18nAware": true
-    },
-    {
-      "name": "LabCTA",
-      "tier": "section",
-      "path": "src/components/sections/LabCTA.astro",
-      "props": ["locale", "class"],
-      "i18nAware": true
-    },
-    {
-      "name": "EditorialManifesto",
-      "tier": "section",
-      "path": "src/components/sections/EditorialManifesto.astro",
-      "props": ["locale", "class"],
-      "i18nAware": false
     }
   ],
   "pages": [
@@ -325,18 +283,18 @@
       "locales": ["en"]
     },
     {
-      "name": "Explorations",
-      "path": "src/pages/explorations.astro",
+      "name": "Studios",
+      "path": "src/pages/studios.astro",
       "locales": ["en"]
     },
     {
-      "name": "Exploration Detail",
-      "path": "src/pages/explorations/[slug].astro",
+      "name": "LearningOS",
+      "path": "src/pages/learning-os.astro",
       "locales": ["en"]
     },
     {
-      "name": "Programmes",
-      "path": "src/pages/programmes.astro",
+      "name": "For Schools",
+      "path": "src/pages/for-schools.astro",
       "locales": ["en"]
     },
     {
@@ -357,11 +315,6 @@
     {
       "name": "Thinking Article",
       "path": "src/pages/thinking/[slug].astro",
-      "locales": ["en"]
-    },
-    {
-      "name": "Lab",
-      "path": "src/pages/lab.astro",
       "locales": ["en"]
     },
     {

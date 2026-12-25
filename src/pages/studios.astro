@@ -1,0 +1,312 @@
+---
+import { PortableText } from "emdash/ui";
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import { GridBackground } from "../components/ui/layout";
+import { Button } from "../components/ui/form";
+import { WaysOfExploring } from "../components/sections";
+import AlgebraTiles from "../components/studios/AlgebraTiles.astro";
+import MovingTriangle from "../components/studios/MovingTriangle.astro";
+import ObserverDrawing from "../components/studios/ObserverDrawing.astro";
+import PossibilitiesDrawing from "../components/studios/PossibilitiesDrawing.astro";
+import { siteConfig } from "../config/site.config";
+import { getPage } from "../lib/cms";
+import { loadStudios } from "../lib/studios";
+
+const [intro, { studios, failed }] = await Promise.all([
+  getPage("studios"),
+  loadStudios(),
+]);
+const withStudentWork = studios.filter((studio) => studio.studentWork);
+
+const cycle = [
+  { step: "Manipulate", text: "Make something and change it." },
+  { step: "Observe", text: "Notice what changes and what stays the same." },
+  { step: "Conjecture", text: "Make a claim that can be tested." },
+  { step: "Justify", text: "Explain it with logic, a counterexample or a proof." },
+  { step: "Generalise", text: "Try the idea in a new situation." },
+];
+
+const evidence = [
+  { title: "Creation", text: "What the student built or investigated." },
+  {
+    title: "Process",
+    text: "The steps and changes along the way, with replay where the Studio supports it.",
+  },
+  { title: "Reflection", text: "What the student noticed, questioned and explained." },
+];
+---
+
+<MarketingLayout
+  title={`Studios — ${siteConfig.name}`}
+  description={intro?.data.description ??
+    "How students explore in LearningOS Studios."}
+  locale="en"
+  path="/studios"
+>
+  <section class="intro py-16">
+    <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
+    <div class="container intro__inner">
+      <div>
+        <h1 class="intro__title">{intro?.data.hero?.title ?? "Studios"}</h1>
+        {
+          intro?.data.hero?.subtitle && (
+            <p class="intro__lead">{intro.data.hero.subtitle}</p>
+          )
+        }
+      </div>
+      <PossibilitiesDrawing />
+    </div>
+  </section>
+
+  {
+    intro && intro.content.length > 0 && (
+      <section class="band py-20" aria-label="The philosophy of the Studios">
+        <div class="container philosophy">
+          <PortableText value={intro.content} />
+        </div>
+      </section>
+    )
+  }
+
+  <WaysOfExploring studios={studios} failed={failed} />
+
+  <section class="band py-20">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-head__title">How exploring becomes understanding</h2>
+        <p class="section-head__lead">
+          Mathematics is one example. Other subjects follow paths of their own.
+        </p>
+      </header>
+      <ol class="cycle">
+        {
+          cycle.map(({ step, text }) => (
+            <li>
+              <h3>{step}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="examples">
+        <div>
+          <AlgebraTiles />
+          <h3>Why does (x + 2)(x + 1) become x² + 3x + 2?</h3>
+          <p>The area makes the rule visible. Then students justify it in symbols.</p>
+        </div>
+        <div>
+          <MovingTriangle />
+          <h3>What stays true when the figure moves?</h3>
+          <p>Wherever A goes, M still divides BC into two equal parts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band py-20">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-head__title">What remains afterwards</h2>
+        <p class="section-head__lead">
+          The finished piece is the starting point, not proof of mastery. Together,
+          these three show how an idea developed.
+        </p>
+      </header>
+      <dl class="evidence">
+        {
+          evidence.map(({ title, text }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <ObserverDrawing />
+    </div>
+  </section>
+
+  {
+    withStudentWork.length > 0 && (
+      <section class="band py-20">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-head__title">What students have made</h2>
+            <p class="section-head__lead">
+              Themes from work students submitted in school pilots. They are
+              examples, not test results.
+            </p>
+          </header>
+          <dl class="work">
+            {withStudentWork.map((studio) => (
+              <div>
+                <dt>{studio.title}</dt>
+                <dd>{studio.studentWork}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="py-20">
+    <div class="container ask">
+      <h2>Which Studios would suit your school?</h2>
+      <p>
+        Students and teachers use the Studios inside LearningOS. The family is
+        larger than the ones shown here, and each school's agreement sets which
+        are enabled.
+      </p>
+      <Button variant="primary" size="lg" href="/contact?about=studios#enquiry">
+        Ask about the Studios
+      </Button>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .intro {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro__inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+
+  .intro__title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .intro__lead {
+    margin: var(--space-lg) 0 0;
+    max-width: 36rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .band {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .philosophy {
+    columns: 2 22rem;
+    column-gap: var(--space-3xl);
+  }
+
+  .philosophy :global(h3) {
+    margin: 0;
+    font-size: 1.375rem;
+    break-after: avoid;
+  }
+
+  .philosophy :global(p) {
+    margin: var(--space-xs) 0 var(--space-xl);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+    break-inside: avoid;
+  }
+
+  .cycle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-2xl) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .cycle li {
+    padding-top: var(--space-md);
+    border-top: 2px solid var(--primary);
+    counter-increment: step;
+  }
+
+  .cycle h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .cycle h3::before {
+    content: counter(step) ". ";
+    color: var(--primary);
+  }
+
+  .cycle p,
+  .examples p {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-2xl);
+    margin-top: var(--space-3xl);
+    text-align: center;
+  }
+
+  .examples h3 {
+    margin: var(--space-lg) 0 0;
+    font-size: 1.125rem;
+  }
+
+  .evidence,
+  .work {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-xl);
+    margin: var(--space-2xl) 0 0;
+  }
+
+  .evidence {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .evidence dt,
+  .work dt {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .evidence dd,
+  .work dd {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .ask {
+    text-align: center;
+  }
+
+  .ask h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .ask p {
+    max-width: 40rem;
+    margin: var(--space-md) auto var(--space-xl);
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  @media (min-width: 56rem) {
+    .intro__inner {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+</style>

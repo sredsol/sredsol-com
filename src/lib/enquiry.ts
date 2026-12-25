@@ -5,8 +5,12 @@ export interface Topic {
   label: string;
 }
 
+/** Proposal requests; the form asks for school details with this topic. */
+export const SCHOOL_TOPIC = "school";
+
 /** Published programmes are added to these on the page. */
 export const TOPICS: Topic[] = [
+  { value: SCHOOL_TOPIC, label: "LearningOS for schools" },
   { value: "general", label: "General question" },
   { value: "partnership", label: "Partnership" },
   { value: "research", label: "Research" },
@@ -17,13 +21,29 @@ export const LIMITS = {
   name: 100,
   email: 200,
   organisation: 150,
+  role: 100,
+  grades: 100,
+  learners: 100,
+  devices: 150,
+  subjects: 200,
   message: 5000,
 } as const;
+
+/** Optional details for a proposal. None of them ask about a student. */
+export const SCHOOL_FIELDS = [
+  { name: "role", label: "Your role" },
+  { name: "grades", label: "Grades" },
+  { name: "learners", label: "Number of learners" },
+  { name: "devices", label: "Student devices" },
+  { name: "subjects", label: "Subjects of interest" },
+] as const;
 
 /** Far above the longest valid form, so real messages are never cut off. */
 export const MAX_BODY_BYTES = 100_000;
 
-export interface Enquiry {
+type SchoolField = (typeof SCHOOL_FIELDS)[number]["name"];
+
+export interface Enquiry extends Record<SchoolField, string> {
   name: string;
   email: string;
   organisation: string;
@@ -38,6 +58,11 @@ export const EMPTY_ENQUIRY: Enquiry = {
   name: "",
   email: "",
   organisation: "",
+  role: "",
+  grades: "",
+  learners: "",
+  devices: "",
+  subjects: "",
   topic: "general",
   message: "",
   privacy: false,
@@ -55,16 +80,22 @@ export function parseEnquiry(
   topics: Topic[],
 ): { enquiry: Enquiry; errors: EnquiryErrors; isBot: boolean } {
   const message = form.get("message");
+  const topic = line(form.get("topic"));
   const enquiry: Enquiry = {
+    ...EMPTY_ENQUIRY,
     name: line(form.get("name")),
     email: line(form.get("email")),
     organisation: line(form.get("organisation")),
-    topic: line(form.get("topic")),
+    topic,
     message:
       // Forms send line breaks as two characters; the browser counts one.
       typeof message === "string" ? message.replace(/\r\n?/g, "\n").trim() : "",
     privacy: form.get("privacy") !== null,
   };
+  // Hidden for other topics, so anything left in them was not meant to be sent.
+  if (topic === SCHOOL_TOPIC) {
+    for (const { name } of SCHOOL_FIELDS) enquiry[name] = line(form.get(name));
+  }
 
   const errors: EnquiryErrors = {};
   if (!enquiry.name) errors.name = "Enter your name.";
@@ -98,6 +129,9 @@ export function formatEnquiry(enquiry: Enquiry, topicLabel: string) {
       `Email: ${enquiry.email}`,
       `Organisation: ${enquiry.organisation || "not given"}`,
       `About: ${topicLabel}`,
+      ...SCHOOL_FIELDS.filter(({ name }) => enquiry[name]).map(
+        ({ name, label }) => `${label}: ${enquiry[name]}`,
+      ),
       "",
       enquiry.message,
       "",

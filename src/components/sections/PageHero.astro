@@ -1,0 +1,73 @@
+---
+import { cn } from "../../lib/cn";
+import { GridBackground } from "../ui/layout";
+
+export interface Props {
+  title: string;
+  lead?: string;
+  class?: string;
+}
+
+const { title, lead, class: className } = Astro.props as Props;
+const hasDrawing = Astro.slots.has("drawing");
+---
+
+<section class={cn("page-hero py-16", className)}>
+  <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
+  <div class={cn("container page-hero__inner", hasDrawing && "page-hero__inner--split")}>
+    <div>
+      <h1 class="page-hero__title">{title}</h1>
+      {lead && <p class="page-hero__lead">{lead}</p>}
+      <div class="page-hero__actions"><slot /></div>
+    </div>
+    <slot name="drawing" />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero__inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+
+  .page-hero__title {
+    max-width: 48rem;
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .page-hero__lead {
+    max-width: 40rem;
+    margin: var(--space-lg) 0 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .page-hero__actions:empty {
+    display: none;
+  }
+
+  @media (min-width: 56rem) {
+    .page-hero__inner--split {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+</style>

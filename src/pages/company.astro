@@ -2,26 +2,19 @@
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
 import { NodeIndicator, SystemMark } from "../components/ui/data-display";
-import { LabCTA } from "../components/sections";
 import { PortableText } from "emdash/ui";
 import { siteConfig } from "../config/site.config";
 import { getPage } from "../lib/cms";
-import { loadProgrammes } from "../lib/programmes";
 
 const locale = (Astro.currentLocale || "en") as "en";
 
 // "About SREDSOL" is optional: it shows once the CMS has a page "company".
-const [about, { programmes }] = await Promise.all([
-  getPage("company").catch(() => null),
-  loadProgrammes(),
-]);
+const about = await getPage("company").catch(() => null);
 
 const enquiryRoutes = [
   { label: "Propose a partnership", href: "/contact?about=partnership#enquiry" },
   { label: "Talk about research", href: "/contact?about=research#enquiry" },
-  ...(programmes.length > 0
-    ? [{ label: "See our programmes", href: "/programmes" }]
-    : []),
+  { label: "Request a proposal for a school", href: "/contact?about=school#enquiry" },
   { label: "Ask something else", href: "/contact#enquiry" },
 ];
 
@@ -100,7 +93,7 @@ const principles = [
     thesis:
       "Technology should expand people's autonomous capacity to ask questions, construct representations, experiment, and reflect.",
     practice:
-      "We architect constructivist cognitive workspaces like LearningOS with local-first SQLite persistence, transparent state graphs, and open tools that invite self-directed inquiry.",
+      "We build LearningOS, where students explore in full Studios, keep their own work and explain what they found.",
     systemDomain: "Cognitive Environments & LearningOS",
   },
 ];
@@ -117,19 +110,19 @@ const corporateTiers = [
   },
   {
     layer: "02 // WHAT",
-    label: "Computational Domains",
-    description: "Mathematical formalisms, execution kernels, spatial interfaces, and hardware telemetry bridges.",
-    linkText: "Inspect Technology →",
-    href: "/technology",
-    badge: "Architecture",
+    label: "LearningOS",
+    description: "How a school runs exploration, from a teacher's question to shared knowledge.",
+    linkText: "See LearningOS →",
+    href: "/learning-os",
+    badge: "System",
     accentColor: "var(--color-brand-primary)",
   },
   {
-    layer: "03 // PROOF",
-    label: "Interactive Studios",
-    description: "The studios where these ideas become environments and instruments you can explore.",
-    linkText: "Explore Studios →",
-    href: "/explorations",
+    layer: "03 // HOW",
+    label: "LearningOS Studios",
+    description: "How students build, test and explain ideas in LearningOS.",
+    linkText: "See the Ways of Exploring →",
+    href: "/studios",
     badge: "Studios",
     accentColor: "var(--color-accent-amber)",
   },
@@ -156,7 +149,7 @@ const corporateTiers = [
       </div>
       <h1 class="page-header__title">Technology for Exploration</h1>
       <p class="page-header__lead">
-        SREDSOL builds computational systems, interactive instruments, and intelligent tools designed to expand human agency and curiosity.
+        SREDSOL builds LearningOS, a system for schools where students explore, teachers guide and work is shared.
       </p>
 
       <!-- System Pipeline Artifact -->
@@ -259,7 +252,7 @@ const corporateTiers = [
         <p class="section-head__eyebrow">SYSTEM ARCHITECTURE</p>
         <h2 class="section-head__title">From Philosophy to Systems</h2>
         <p class="section-head__lead">
-          How our foundational principles materialize into computational instruments and exploration studios.
+          How our principles take shape in LearningOS and its Studios.
         </p>
       </header>
 
@@ -293,7 +286,7 @@ const corporateTiers = [
         <SystemMark size="md" align="center" class="contact-card__mark" />
         <h2 class="contact-card__title">Connect with SREDSOL</h2>
         <p class="contact-card__lead">
-          For collaboration, research partnerships, and inquiries about our studios and tools.
+          For schools, research partnerships and questions about LearningOS and the Studios.
         </p>
         <ul class="contact-card__meta">
           {
@@ -309,8 +302,6 @@ const corporateTiers = [
       </div>
     </div>
   </section>
-
-  <LabCTA locale={locale} />
 </MarketingLayout>
 
 <style>

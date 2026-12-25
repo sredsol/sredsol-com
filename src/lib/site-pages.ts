@@ -10,24 +10,32 @@ export interface SitePage {
 export const sitePages: SitePage[] = [
   { path: "/", title: siteConfig.name, description: siteConfig.description },
   {
-    path: "/explorations",
-    title: "Explorations",
-    description: "The studios and computational environments SREDSOL builds.",
+    path: "/studios",
+    title: "Studios",
+    description: "How students explore in LearningOS Studios: eight ways to build, test and explain ideas.",
+  },
+  {
+    path: "/learning-os",
+    title: "LearningOS",
+    description:
+      "How a school runs exploration, from a teacher's question to shared knowledge.",
+  },
+  {
+    path: "/for-schools",
+    title: "For Schools",
+    description:
+      "What LearningOS includes for a school, how it is installed and who does what.",
   },
   {
     path: "/technology",
     title: "Technology",
-    description: "The methods and technologies behind SREDSOL systems.",
+    description:
+      "How LearningOS runs on a school campus: three computers, offline use and limits on AI.",
   },
   {
     path: "/research",
     title: "Research",
     description: "Essays, reports and curriculum notes from SREDSOL.",
-  },
-  {
-    path: "/lab",
-    title: "Lab",
-    description: "A simulated oscilloscope to try in the browser.",
   },
   {
     path: "/company",
@@ -50,13 +58,6 @@ export const sitePages: SitePage[] = [
     description: "Terms for using the SREDSOL website.",
   },
 ];
-
-/** Public only once a programme is published, so it is not in the list above. */
-export const programmesPage: SitePage = {
-  path: "/programmes",
-  title: "Programmes",
-  description: "Services and programmes for schools, teachers and organisations.",
-};
 
 export const absoluteUrl = (path: string) =>
   `${siteConfig.url}${path === "/" ? "/" : path}`;

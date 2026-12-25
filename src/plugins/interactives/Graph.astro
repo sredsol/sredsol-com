@@ -1,0 +1,260 @@
+---
+/**
+ * A formula drawn as a graph. The server draws the starting curve, so it also
+ * shows without scripts; the browser redraws it when a slider moves.
+ */
+import { FormulaError } from "./formula";
+import {
+  HEIGHT,
+  WIDTH,
+  compile,
+  curve,
+  readGraph,
+  startValues,
+  ticks,
+  toX,
+  toY,
+  type Graph,
+} from "./graph";
+import Interactive from "./Interactive.astro";
+
+interface Props {
+  node: Record<string, unknown>;
+}
+
+const { node } = Astro.props;
+const text = (name: string) =>
+  typeof node[name] === "string" ? (node[name] as string).trim() : "";
+
+let graph: Graph | undefined;
+let problem = "";
+try {
+  graph = readGraph(node);
+} catch (error) {
+  if (!(error instanceof FormulaError)) throw error;
+  problem = error.message;
+}
+
+const path = graph
+  ? curve(compile(graph), startValues(graph.sliders), graph.view)
+  : "";
+const xTicks = graph ? ticks(graph.view.xMin, graph.view.xMax) : [];
+const yTicks = graph ? ticks(graph.view.yMin, graph.view.yMax, 5) : [];
+const id = `graph-${node._key}`;
+const show = (value: number) => String(value).replace("-", "−");
+---
+
+<Interactive title={text("title")} prompt={text("prompt")}>
+  {problem && <p>This graph can't be drawn yet. {problem}</p>}
+  {
+    graph && (
+      <interactive-graph data-graph={JSON.stringify(graph)}>
+        <p class="graph__formula">
+          y = <code>{graph.formula}</code>
+        </p>
+        <svg
+          class="graph__plot"
+          viewBox={`-44 -10 ${WIDTH + 54} ${HEIGHT + 52}`}
+          role="img"
+          aria-label={text("summary") || `Graph of y = ${graph.formula}`}
+        >
+          <clipPath id={id}>
+            <rect width={WIDTH} height={HEIGHT} />
+          </clipPath>
+          {xTicks.map((x) => {
+            const left = toX(graph.view, x);
+            return (
+              <>
+                <path
+                  class:list={["graph__grid", { "graph__grid--zero": x === 0 }]}
+                  d={`M${left} 0V${HEIGHT}`}
+                />
+                <text x={left} y={HEIGHT + 18} text-anchor="middle">
+                  {show(x)}
+                </text>
+              </>
+            );
+          })}
+          {yTicks.map((y) => {
+            const top = toY(graph.view, y);
+            return (
+              <>
+                <path
+                  class:list={["graph__grid", { "graph__grid--zero": y === 0 }]}
+                  d={`M0 ${top}H${WIDTH}`}
+                />
+                <text x="-8" y={top + 4} text-anchor="end">
+                  {show(y)}
+                </text>
+              </>
+            );
+          })}
+          <text class="graph__axis" x={WIDTH} y={HEIGHT + 38} text-anchor="end">
+            {text("xLabel") || "x"}
+          </text>
+          <text class="graph__axis" x="8" y="14">
+            {text("yLabel") || "y"}
+          </text>
+          <g clip-path={`url(#${id})`}>
+            {graph.sliders.length > 0 && <path class="graph__start" d={path} />}
+            <path class="graph__curve" d={path} data-curve />
+          </g>
+        </svg>
+        {graph.sliders.length > 0 && (
+          <div class="graph__controls" data-controls hidden>
+            {graph.sliders.map((slider) => (
+              <div class="graph__slider">
+                <label for={`${id}-${slider.name}`}>
+                  {slider.label === slider.name ? (
+                    <code>{slider.name}</code>
+                  ) : (
+                    <Fragment>
+                      {slider.label} <code>{slider.name}</code>
+                    </Fragment>
+                  )}
+                </label>
+                <output for={`${id}-${slider.name}`} data-value={slider.name}>
+                  {show(slider.start)}
+                </output>
+                <input
+                  id={`${id}-${slider.name}`}
+                  type="range"
+                  name={slider.name}
+                  min={slider.min}
+                  max={slider.max}
+                  step={slider.step}
+                  value={slider.start}
+                  autocomplete="off"
+                />
+              </div>
+            ))}
+            <button type="button" data-reset>
+              Back to the start
+            </button>
+          </div>
+        )}
+      </interactive-graph>
+    )
+  }
+</Interactive>
+
+<script>
+  import { compile, curve, startValues, tidy, type Graph } from "./graph";
+
+  class InteractiveGraph extends HTMLElement {
+    connectedCallback() {
+      const graph = JSON.parse(this.dataset.graph ?? "") as Graph;
+      const controls = this.querySelector<HTMLElement>("[data-controls]");
+      const line = this.querySelector("[data-curve]");
+      if (!controls || !line) return;
+
+      const formula = compile(graph);
+      const inputs = [...controls.querySelectorAll("input")];
+      const draw = () => {
+        const values = Object.fromEntries(
+          inputs.map((input) => [input.name, input.valueAsNumber]),
+        );
+        line.setAttribute("d", curve(formula, values, graph.view));
+        for (const output of controls.querySelectorAll("output")) {
+          const value = tidy(values[output.dataset.value ?? ""]);
+          output.textContent = String(value).replace("-", "−");
+        }
+      };
+
+      controls.addEventListener("input", draw);
+      controls.querySelector("[data-reset]")?.addEventListener("click", () => {
+        const start = startValues(graph.sliders);
+        for (const input of inputs) input.value = String(start[input.name]);
+        draw();
+      });
+      controls.hidden = false;
+      draw();
+    }
+  }
+  customElements.define("interactive-graph", InteractiveGraph);
+</script>
+
+<style>
+  interactive-graph {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .graph__formula {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .graph__plot {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .graph__plot text {
+    fill: var(--muted-foreground);
+    font-size: 13px;
+  }
+
+  .graph__plot .graph__axis {
+    fill: var(--foreground);
+  }
+
+  .graph__grid {
+    stroke: var(--border);
+  }
+
+  .graph__grid--zero {
+    stroke: var(--muted-foreground);
+  }
+
+  .graph__start,
+  .graph__curve {
+    fill: none;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .graph__start {
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .graph__curve {
+    stroke: var(--primary);
+  }
+
+  .graph__controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-md) var(--space-lg);
+    align-items: end;
+  }
+
+  .graph__slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-xs) var(--space-sm);
+    align-items: baseline;
+  }
+
+  .graph__slider output {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .graph__slider input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 1.75rem;
+    accent-color: var(--primary);
+  }
+
+  @media (max-width: 40rem) {
+    .graph__plot text {
+      font-size: 20px;
+    }
+  }
+</style>

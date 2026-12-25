@@ -61,7 +61,6 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
         isHub?: boolean;
         hubCode?: string;
         hubLabel?: string;
-        coordLabel?: string;
         align?: "left" | "right";
         label?: string;
       }
@@ -83,33 +82,29 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
           {
             baseX: leftX,
             baseY: topY,
-            hubCode: "01 // COMP",
-            hubLabel: "MATHEMATICS & SIM",
-            coordLabel: `X:${Math.round(leftX)} Y:${Math.round(topY)}`,
+            hubCode: "EXPLORE",
+            hubLabel: "THE STUDENT",
             align: "left" as const,
           },
           {
             baseX: leftX + 8,
             baseY: bottomY,
-            hubCode: "02 // PHYS",
-            hubLabel: "CIRCUITS & ROBOTICS",
-            coordLabel: `X:${Math.round(leftX + 8)} Y:${Math.round(bottomY)}`,
+            hubCode: "REFLECT",
+            hubLabel: "THE STUDENT",
             align: "left" as const,
           },
           {
             baseX: rightX,
             baseY: topY,
-            hubCode: "03 // OBS",
-            hubLabel: "TELEMETRY & SPACE",
-            coordLabel: `X:${Math.round(rightX)} Y:${Math.round(topY)}`,
+            hubCode: "REVIEW",
+            hubLabel: "THE TEACHER",
             align: "right" as const,
           },
           {
             baseX: rightX - 8,
             baseY: bottomY,
-            hubCode: "04 // LEARN",
-            hubLabel: "LEARNINGOS",
-            coordLabel: `X:${Math.round(rightX - 8)} Y:${Math.round(bottomY)}`,
+            hubCode: "SHARE",
+            hubLabel: "THE SCHOOL",
             align: "right" as const,
           },
         ];
@@ -126,13 +121,12 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
             isHub: true,
             hubCode: hub.hubCode,
             hubLabel: hub.hubLabel,
-            coordLabel: hub.coordLabel,
             align: hub.align,
           });
         });
 
         // 2. Satellite Particles
-        const satelliteLabels = ["WASM", "I2C", "SQLITE", "FFT", "GRAPH", "SIMD", "UART", "GPU"];
+        const satelliteLabels = ["QUESTION", "PATTERN", "TEST", "IDEA", "MODEL", "CHANGE", "WHY", "COMPARE"];
         const count = parseInt(container.dataset.count || "38", 10);
 
         for (let i = 0; i < count; i++) {
@@ -295,22 +289,15 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
 
               ctx.textAlign = isRight ? "right" : "left";
 
-              // Hub Code (01 // COMP)
+              // What happens
               ctx.font = "bold 9px monospace";
               ctx.fillStyle = colors.brand;
               ctx.fillText(node.hubCode, textX, textY);
 
-              // Hub Title (MATHEMATICS & SIM)
+              // Who does it
               ctx.font = "bold 10px monospace";
               ctx.fillStyle = colors.foreground;
               ctx.fillText(node.hubLabel, textX, textY + 12);
-
-              // Coordinate
-              if (node.coordLabel) {
-                ctx.font = "8px monospace";
-                ctx.fillStyle = colors.muted;
-                ctx.fillText(node.coordLabel, textX, textY + 22);
-              }
             }
           } else {
             // Satellite Particle Physics

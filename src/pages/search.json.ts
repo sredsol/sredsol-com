@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
 import { extractPlainText } from "emdash";
 import { loadPosts } from "../lib/cms";
-import { loadExplorations } from "../lib/explorations";
 import { loadProgrammes } from "../lib/programmes";
 import { searchDocuments, type SearchDocument } from "../lib/search";
-import { programmesPage, sitePages } from "../lib/site-pages";
+import { sitePages } from "../lib/site-pages";
+import { loadStudios } from "../lib/studios";
 
 const CACHE_MS = 30_000;
 let cached: { documents: SearchDocument[]; expires: number } | undefined;
@@ -12,27 +12,20 @@ let cached: { documents: SearchDocument[]; expires: number } | undefined;
 async function getDocuments(): Promise<SearchDocument[]> {
   if (cached && cached.expires > Date.now()) return cached.documents;
 
-  const [articles, exploration, programme] = await Promise.all([
+  const [articles, studio, programme] = await Promise.all([
     loadPosts(),
-    loadExplorations(),
+    loadStudios(),
     loadProgrammes(),
   ]);
-  const failed = articles.failed || exploration.failed || programme.failed;
+  const failed = articles.failed || studio.failed || programme.failed;
   const documents: SearchDocument[] = [
-    ...(programme.programmes.length > 0
-      ? [...sitePages, programmesPage]
-      : sitePages
-    ).map((page) => ({ ...page, kind: "Page" as const })),
-    ...exploration.studios.map((studio) => ({
-      path: `/explorations/${studio.slug}`,
-      title: studio.title,
-      description: studio.description,
+    ...sitePages.map((page) => ({ ...page, kind: "Page" as const })),
+    ...studio.studios.map((item) => ({
+      path: "/studios",
+      title: item.title,
+      description: item.question || item.studentWork,
       kind: "Studio" as const,
-      text: [
-        studio.domain,
-        ...studio.technologies,
-        extractPlainText(studio.content as never),
-      ].join(" "),
+      text: [item.verb, item.action, item.studentWork].join(" "),
     })),
     ...programme.programmes.map((item) => ({
       path: `/programmes/${item.slug}`,

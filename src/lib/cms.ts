@@ -78,6 +78,20 @@ export function asNames(value: unknown): string[] {
     .filter(Boolean);
 }
 
+/** Items of a repeater, keeping only the named text fields. */
+export function asItems<Key extends string>(
+  value: unknown,
+  keys: readonly Key[],
+): Record<Key, string>[] {
+  if (!Array.isArray(value)) return [];
+  return (value as Record<string, unknown>[]).map(
+    (item) =>
+      Object.fromEntries(
+        keys.map((key) => [key, asString(item?.[key])]),
+      ) as Record<Key, string>,
+  );
+}
+
 export function asPortableBlocks(value: unknown): PortableBlock[] {
   return Array.isArray(value) ? (value as PortableBlock[]) : [];
 }
@@ -126,7 +140,8 @@ export function adaptPost(entry: RawEntry): Post {
       title: asString(d.title),
       description: asString(d.description),
       locale: "en",
-      publishDate: toDate(d.publish_date),
+      // Editors may leave the date empty; then it is the day they published.
+      publishDate: toDate(d.publish_date || d.publishedAt || d.createdAt),
       updatedAt: d.updatedAt ? toDate(d.updatedAt) : undefined,
       featured: Boolean(d.featured),
       tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
@@ -202,6 +217,13 @@ export async function getPostEntry(slug: string): Promise<PostDetail | null> {
   return { post: adaptPost(raw), content, headings: extractHeadings(content) };
 }
 
+export interface PageStep {
+  title: string;
+  description: string;
+  /** What the school does in this step; empty on most pages. */
+  school: string;
+}
+
 export interface CmsPage {
   id: string;
   data: {
@@ -210,6 +232,8 @@ export interface CmsPage {
     description?: string;
     hero: { title?: string; subtitle?: string } | null;
     isLegal: boolean;
+    steps: PageStep[];
+    questions: { question: string; answer: string }[];
   };
   content: PortableBlock[];
 }
@@ -233,6 +257,8 @@ function adaptPage(entry: RawEntry): CmsPage {
         typeof d.description === "string" ? d.description : undefined,
       hero,
       isLegal: Boolean(d.is_legal),
+      steps: asItems(d.steps, ["title", "description", "school"]),
+      questions: asItems(d.questions, ["question", "answer"]),
     },
     content: asPortableBlocks(d.content),
   };
@@ -244,4 +270,30 @@ export async function getPage(slug: string): Promise<CmsPage | null> {
   checkEntryError(`page "${slug}"`, error);
   if (!entry) return null;
   return adaptPage(entry as RawEntry);
+}
+
+export interface PageSection {
+  heading: string;
+  /** Blocks before the first smaller heading. */
+  intro: PortableBlock[];
+  groups: { heading: string; blocks: PortableBlock[] }[];
+}
+
+/** Splits a page's content at its main headings (h2), then at the smaller ones (h3). */
+export function toSections(blocks: PortableBlock[]): PageSection[] {
+  const sections: PageSection[] = [];
+  for (const block of blocks) {
+    const style = (block as { style?: string }).style;
+    const last = sections.at(-1);
+    if (style === "h2") {
+      sections.push({ heading: blockText(block).trim(), intro: [], groups: [] });
+    } else if (!last) {
+      sections.push({ heading: "", intro: [block], groups: [] });
+    } else if (style === "h3") {
+      last.groups.push({ heading: blockText(block).trim(), blocks: [] });
+    } else {
+      (last.groups.at(-1)?.blocks ?? last.intro).push(block);
+    }
+  }
+  return sections;
 }

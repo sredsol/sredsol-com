@@ -1,0 +1,92 @@
+---
+/** Sections written in the CMS: each main heading is a band, smaller headings sit side by side. */
+import { PortableText } from "emdash/ui";
+import type { PageSection } from "../../lib/cms";
+
+export interface Props {
+  sections: PageSection[];
+}
+
+const { sections } = Astro.props as Props;
+---
+
+{
+  sections.map((section) => (
+    <section class="content-section py-20">
+      <div class="container">
+        <header class="content-section__head">
+          {section.heading && <h2>{section.heading}</h2>}
+          {section.intro.length > 0 && <PortableText value={section.intro} />}
+        </header>
+        {section.groups.length > 0 && (
+          <div class="content-section__groups">
+            {section.groups.map((group) => (
+              <div>
+                <h3>{group.heading}</h3>
+                <PortableText value={group.blocks} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  ))
+}
+
+<style>
+  .content-section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .content-section__head {
+    max-width: 44rem;
+  }
+
+  .content-section h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    letter-spacing: -0.01em;
+  }
+
+  .content-section h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .content-section__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-xl) var(--space-2xl);
+    margin-top: var(--space-2xl);
+  }
+
+  .content-section :global(p) {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .content-section__head :global(p) {
+    margin-top: var(--space-sm);
+    font-size: 1.0625rem;
+  }
+
+  .content-section :global(ul) {
+    display: grid;
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+    list-style: disc;
+  }
+
+  .content-section__head :global(ul) {
+    margin-top: var(--space-lg);
+    font-size: 1.0625rem;
+  }
+
+  .content-section :global(li::marker) {
+    color: var(--primary);
+  }
+</style>

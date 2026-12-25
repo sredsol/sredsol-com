@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
 import { siteConfig } from "../config/site.config";
 import { loadPosts } from "../lib/cms";
-import { loadExplorations } from "../lib/explorations";
 import { loadProgrammes } from "../lib/programmes";
-import { absoluteUrl, programmesPage, sitePages } from "../lib/site-pages";
+import { absoluteUrl, sitePages } from "../lib/site-pages";
+import { loadStudios } from "../lib/studios";
 
 const line = (title: string, path: string, description: string) =>
   `- [${title}](${absoluteUrl(path)}): ${description}`;
@@ -11,19 +11,18 @@ const line = (title: string, path: string, description: string) =>
 export const GET: APIRoute = async () => {
   const [{ posts }, { studios }, { programmes }] = await Promise.all([
     loadPosts(),
-    loadExplorations(),
+    loadStudios(),
     loadProgrammes(),
   ]);
-  const pages =
-    programmes.length > 0 ? [...sitePages, programmesPage] : sitePages;
   const sections = [
     `# ${siteConfig.name}\n\n> ${siteConfig.description}`,
-    `## Pages\n\n${pages.map((p) => line(p.title, p.path, p.description)).join("\n")}`,
+    `## Pages\n\n${sitePages.map((p) => line(p.title, p.path, p.description)).join("\n")}`,
   ];
-  if (studios.length > 0) {
+  const ways = studios.filter((studio) => studio.verb);
+  if (ways.length > 0) {
     sections.push(
-      `## Studios\n\n${studios
-        .map((s) => line(s.title, `/explorations/${s.slug}`, s.description))
+      `## Studios\n\n${ways
+        .map((s) => `- ${s.title}, ${s.verb.toLowerCase()}: ${s.question}`)
         .join("\n")}`,
     );
   }

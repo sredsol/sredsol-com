@@ -43,6 +43,77 @@
         }
       },
       {
+        "id": "test-interactives",
+        "slug": "test-interactives",
+        "status": "published",
+        "data": {
+          "title": "Interactives test article",
+          "description": "Interactive blocks that exist only in the browser tests.",
+          "author": "Test Author",
+          "content": [
+            {
+              "_type": "interactiveGraph",
+              "_key": "graph1",
+              "title": "Waves",
+              "formula": "a sin(b x)",
+              "prompt": "Which slider brings the waves closer together?",
+              "summary": "A wave that repeats along the x axis.",
+              "xMin": -10,
+              "xMax": 10,
+              "sliders": [
+                {
+                  "name": "a",
+                  "label": "Height",
+                  "min": 0,
+                  "max": 4,
+                  "start": 1,
+                  "step": 0.5
+                },
+                {
+                  "name": "b",
+                  "label": "How often it repeats",
+                  "min": 1,
+                  "max": 3,
+                  "start": 1
+                }
+              ]
+            },
+            {
+              "_type": "interactiveGraph",
+              "_key": "graph2",
+              "title": "Unfinished",
+              "formula": "a * x",
+              "sliders": []
+            },
+            {
+              "_type": "interactiveQuestion",
+              "_key": "question1",
+              "question": "What sets the period of a small swing?",
+              "explanation": "The mass cancels out.",
+              "options": [
+                {
+                  "text": "Its length",
+                  "correct": true
+                },
+                {
+                  "text": "Its mass",
+                  "correct": false
+                }
+              ]
+            },
+            {
+              "_type": "interactivePage",
+              "_key": "page1",
+              "title": "Counter",
+              "description": "Press the button.",
+              "html": "<h1>Tap counter</h1><button>Count</button> <output>0</output><p id=\"access\"></p><script>let n=0;document.querySelector(\"button\").onclick=()=>{document.querySelector(\"output\").textContent=++n};let s;try{document.cookie;s=\"open\"}catch{s=\"closed\"}fetch(\"/search.json\").then(()=>\"open\",()=>\"closed\").then(f=>{document.querySelector(\"#access\").textContent=`cookies ${s}, network ${f}`})</script>",
+              "height": 300,
+              "simulation": true
+            }
+          ]
+        }
+      },
+      {
         "id": "test-draft",
         "slug": "test-draft",
         "status": "draft",
@@ -60,46 +131,14 @@
                   "text": "Draft text."
                 }
               ]
+            },
+            {
+              "_type": "interactivePage",
+              "_key": "page1",
+              "title": "Draft page",
+              "html": "<p>Draft interactive.</p>"
             }
           ]
-        }
-      }
-    ],
-    "explorations": [
-      {
-        "id": "test-studio",
-        "slug": "test-studio",
-        "status": "published",
-        "data": {
-          "title": "Tide Test Studio",
-          "description": "A studio that exists only in the browser tests.",
-          "domain": "Observation",
-          "scene": "Signal",
-          "stage": "Beta",
-          "public_url": "https://tide.sredsol.com",
-          "technologies": [
-            {
-              "name": "Sensors"
-            }
-          ],
-          "content": [
-            {
-              "_type": "block",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "text": "Measuring the brackwater level."
-                }
-              ]
-            }
-          ],
-          "related_articles": [
-            "$ref:test-article",
-            "$ref:test-draft"
-          ],
-          "featured": false,
-          "order": 90
         }
       }
     ],
@@ -136,6 +175,31 @@
             }
           ],
           "order": 1
+        }
+      }
+    ],
+    "studios": [
+      {
+        "id": "test-studio",
+        "slug": "test-studio",
+        "status": "published",
+        "data": {
+          "title": "Tide Test Studio",
+          "verb": "Measure",
+          "question": "How high is the brackwater?",
+          "action": "Reads a level that exists only in the browser tests.",
+          "student_work": "Tide tables made in the browser tests.",
+          "order": 90
+        }
+      },
+      {
+        "id": "draft-studio",
+        "slug": "draft-studio",
+        "status": "draft",
+        "data": {
+          "title": "Hidden Draft Studio",
+          "verb": "Hide",
+          "order": 91
         }
       }
     ]

@@ -31,7 +31,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
    - Headless CMS backed by SQLite (`better-sqlite3`) with media hosted on Cloudflare R2 via private S3 proxy.
    - Structured collections for research essays (**Research**), dynamic pages, and taxonomies rendered via `<PortableText>`.
 3. **Interactive & Simulation Layer (Canvas)**:
-   - Cursor-reactive Hero node field, telemetry scope gauges, and exploration card micro-scenes.
+   - Cursor-reactive Hero node field.
 
 ---
 
@@ -72,17 +72,18 @@ Then open:
 .
 ├── src/
 │   ├── components/
-│   │   ├── ui/               # Design system primitives (Button, Badge, ScopeGauge, SignalBadge, NodeIndicator)
-│   │   ├── sections/         # High-level page sections (HeroNodeField, DomainGrid, ExplorationsGrid, SystemsLayerDiagram)
-│   │   ├── interactive/      # Interactive instruments and preview canvases
+│   │   ├── ui/               # Design system primitives (Button, Badge, StudioEmblem, NodeIndicator)
+│   │   ├── sections/         # High-level page sections (HeroNodeField, WaysOfExploring, ContentSections, ProposalCTA)
+│   │   ├── interactive/      # Hero node field
 │   │   └── layout/           # Header, Footer, Navigation, Container
 │   ├── config/
 │   │   ├── site.config.ts    # Single source of truth for site metadata & branding
 │   │   └── nav.config.ts     # Main navigation & footer structure
 │   ├── emdash/               # EmDash CMS plugins & email transports
-│   ├── pages/                # Astro routes (/explorations, /programmes, /research, /company, /contact, /lab)
+│   ├── plugins/interactives/ # EmDash plugin: graphs, questions and HTML interactives for articles
+│   ├── pages/                # Astro routes (/learning-os, /studios, /for-schools, /technology, /research, /company, /contact)
 │   ├── styles/               # CSS design tokens, typography, and OKLCH palette
-│   └── lib/                  # CMS adapters, exploration metadata, and schema utilities
+│   └── lib/                  # CMS adapters, studio and programme loaders, and schema utilities
 ├── data/                     # Local SQLite database & uploaded media (gitignored)
 ├── devdocs/                  # Architecture blueprints & transformation documentation
 ├── scripts/                  # KPI audits, secret validators, and i18n checks

@@ -1,0 +1,64 @@
+---
+/** (x + 2)(x + 1) as one rectangle: x², three x tiles and two unit tiles. */
+---
+
+<svg
+  class="tiles"
+  viewBox="0 0 260 200"
+  fill="none"
+  role="img"
+  aria-label="A rectangle x + 2 wide and x + 1 tall, made of one x squared tile, three x tiles and two unit tiles."
+>
+  <g class="tiles__square"><rect x="40" y="30" width="110" height="110"></rect></g>
+  <g class="tiles__bar">
+    <rect x="150" y="30" width="40" height="110"></rect>
+    <rect x="190" y="30" width="40" height="110"></rect>
+    <rect x="40" y="140" width="110" height="40"></rect>
+  </g>
+  <g class="tiles__unit">
+    <rect x="150" y="140" width="40" height="40"></rect>
+    <rect x="190" y="140" width="40" height="40"></rect>
+  </g>
+  <g class="tiles__text">
+    <text x="95" y="91">x²</text>
+    <text x="170" y="91">x</text>
+    <text x="210" y="91">x</text>
+    <text x="95" y="166">x</text>
+    <text x="170" y="166">1</text>
+    <text x="210" y="166">1</text>
+    <text x="135" y="20">x + 2</text>
+    <text x="18" y="110">x + 1</text>
+  </g>
+</svg>
+
+<style>
+  .tiles {
+    display: block;
+    width: min(100%, 20rem);
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .tiles rect {
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+  }
+
+  .tiles__square {
+    fill: color-mix(in srgb, var(--primary) 45%, var(--card));
+  }
+
+  .tiles__bar {
+    fill: color-mix(in srgb, var(--primary) 20%, var(--card));
+  }
+
+  .tiles__unit {
+    fill: var(--card);
+  }
+
+  .tiles__text {
+    fill: var(--foreground);
+    font-size: 15px;
+    text-anchor: middle;
+  }
+</style>

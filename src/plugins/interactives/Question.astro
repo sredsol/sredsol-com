@@ -1,0 +1,148 @@
+---
+/**
+ * A question to think about before reading on. Nothing is sent or saved.
+ * Without scripts, readers open the answer themselves.
+ */
+import Interactive from "./Interactive.astro";
+
+interface Props {
+  node: Record<string, unknown>;
+}
+
+const { node } = Astro.props;
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+const options = (Array.isArray(node.options) ? node.options : [])
+  .map((option) => ({
+    text: text(option?.text),
+    correct: option?.correct === true,
+  }))
+  .filter((option) => option.text);
+const correct = options.filter((option) => option.correct);
+const question = text(node.question);
+const explanation = text(node.explanation);
+const ready = question && options.length > 1 && correct.length > 0;
+const type = correct.length > 1 ? "checkbox" : "radio";
+---
+
+<Interactive title="Think first">
+  {
+    ready ? (
+      <interactive-question>
+        <form>
+          <fieldset>
+            <legend>{question}</legend>
+            {type === "checkbox" && <p>Choose every correct answer.</p>}
+            {options.map((option) => (
+              <label>
+                <input
+                  type={type}
+                  name="answer"
+                  data-correct={option.correct ? "" : undefined}
+                  autocomplete="off"
+                />
+                <span>{option.text}</span>
+              </label>
+            ))}
+          </fieldset>
+          <button type="submit" hidden>
+            Check
+          </button>
+          <p class="question__result" role="status" />
+        </form>
+        <details>
+          <summary>Show the answer</summary>
+          <p>
+            <strong>{correct.map((option) => option.text).join("; ")}</strong>
+          </p>
+          {explanation && <p class="question__why">{explanation}</p>}
+        </details>
+      </interactive-question>
+    ) : (
+      <p>
+        This question isn't ready yet. It needs a question, at least two answers
+        and a correct one.
+      </p>
+    )
+  }
+</Interactive>
+
+<script>
+  class InteractiveQuestion extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector("form");
+      const result = this.querySelector("[role=status]");
+      const answer = this.querySelector("details");
+      const button = this.querySelector("button");
+      if (!form || !result || !answer || !button) return;
+
+      button.hidden = false;
+      form.addEventListener("change", () => (result.textContent = ""));
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const inputs = [...form.querySelectorAll("input")];
+        if (!inputs.some((input) => input.checked)) {
+          result.textContent = "Choose an answer first.";
+          return;
+        }
+        const right = inputs.every(
+          (input) => input.checked === "correct" in input.dataset,
+        );
+        result.textContent = right
+          ? "Yes, that's right."
+          : "Not quite. Try again, or open the answer.";
+        if (right) answer.open = true;
+      });
+    }
+  }
+  customElements.define("interactive-question", InteractiveQuestion);
+</script>
+
+<style>
+  interactive-question,
+  form,
+  fieldset,
+  details[open] {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-md);
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-semibold);
+    white-space: pre-line;
+  }
+
+  label {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: baseline;
+    cursor: pointer;
+  }
+
+  input {
+    flex: none;
+    accent-color: var(--primary);
+  }
+
+  .question__result:empty {
+    display: none;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  .question__why {
+    white-space: pre-line;
+  }
+</style>

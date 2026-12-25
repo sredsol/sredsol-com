@@ -1,0 +1,132 @@
+---
+import { cn } from "../../lib/cn";
+import type { Studio } from "../../lib/studios";
+import { StudioEmblem } from "../ui/data-display";
+import { Button } from "../ui/form";
+
+export interface Props {
+  studios: Studio[];
+  /** The CMS could not be read. */
+  failed?: boolean;
+  /** Shows only the verb and question, with a link to /studios. */
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  studios,
+  failed = false,
+  compact = false,
+  class: className,
+} = Astro.props as Props;
+const ways = studios.filter((studio) => studio.verb);
+// Keeps sums such as (x + 2) on one line.
+const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
+---
+
+<section class={cn("ways-section py-20", className)} id="ways">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-head__eyebrow">LearningOS Studios</p>
+      <h2 class="section-head__title">Ways of exploring</h2>
+      <p class="section-head__lead">
+        Each Studio has its own way of working, and each starts from a question.
+      </p>
+    </header>
+
+    {
+      ways.length === 0 ? (
+        <p class="ways__empty">
+          {failed
+            ? "The Studios can't be loaded right now. Please try again shortly."
+            : "No Studios are published yet."}
+        </p>
+      ) : (
+        <ul class="ways">
+          {ways.map((studio) => (
+            <li class="way">
+              <StudioEmblem name={studio.emblem} />
+              <h3 class="way__verb">{studio.verb}</h3>
+              <p class="way__name">{studio.title}</p>
+              {studio.question && (
+                <p class="way__question">{keepSums(studio.question)}</p>
+              )}
+              {!compact && studio.action && <p class="way__action">{studio.action}</p>}
+              {!compact && studio.credits && <p class="way__credits">{studio.credits}</p>}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      compact && (
+        <div class="ways__more">
+          <Button variant="secondary" size="lg" href="/studios">
+            See how students explore
+          </Button>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .ways-section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-xl) var(--space-lg);
+    margin: var(--space-2xl) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .way {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+
+  .way__verb {
+    margin: var(--space-md) 0 0;
+    font-size: 1.5rem;
+  }
+
+  .way__name {
+    margin: 0;
+    color: var(--muted-foreground);
+  }
+
+  .way__question {
+    margin: var(--space-md) 0 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .way__action {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.6;
+  }
+
+  .way__credits {
+    margin: var(--space-sm) 0 0;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .ways__empty {
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+
+  .ways__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-2xl);
+  }
+</style>

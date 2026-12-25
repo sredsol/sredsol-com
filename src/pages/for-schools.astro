@@ -1,0 +1,173 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import { Button } from "../components/ui/form";
+import {
+  ContentSections,
+  PageHero,
+  ProgrammesGrid,
+  ProposalCTA,
+} from "../components/sections";
+import { siteConfig } from "../config/site.config";
+import { getPage, toSections } from "../lib/cms";
+import { loadProgrammes } from "../lib/programmes";
+
+const [page, { programmes }] = await Promise.all([
+  getPage("for-schools"),
+  loadProgrammes(),
+]);
+if (!page) return Astro.rewrite("/404");
+const { title, description, hero, steps, questions } = page.data;
+// What a school gets comes first, then how it is installed, then the details.
+const sections = toSections(page.content);
+---
+
+<MarketingLayout
+  title={`${title} — ${siteConfig.name}`}
+  description={description ?? title}
+  locale="en"
+  path="/for-schools"
+>
+  <PageHero title={hero?.title ?? title} lead={hero?.subtitle}>
+    <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
+      Request a proposal
+    </Button>
+    <Button variant="secondary" size="lg" href="/learning-os">
+      How LearningOS works
+    </Button>
+  </PageHero>
+
+  <ContentSections sections={sections.slice(0, 2)} />
+
+  {
+    steps.length > 0 && (
+      <section class="phases py-20">
+        <div class="container">
+          <h2>How we install it together</h2>
+          <ol>
+            {steps.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <div>
+                  <h4>SREDSOL</h4>
+                  <p>{step.description}</p>
+                </div>
+                {step.school && (
+                  <div>
+                    <h4>Your school</h4>
+                    <p>{step.school}</p>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p class="phases__more">
+            <a href="/technology">What runs on the campus</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <ContentSections sections={sections.slice(2)} />
+
+  <ProgrammesGrid programmes={programmes} />
+
+  {
+    questions.length > 0 && (
+      <section class="questions py-20">
+        <div class="container">
+          <h2>Common questions</h2>
+          <dl>
+            {questions.map(({ question, answer }) => (
+              <div>
+                <dt>{question}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
+
+  <ProposalCTA />
+</MarketingLayout>
+
+<style>
+  .phases,
+  .questions {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phases h2,
+  .questions h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .phases ol {
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: phase;
+  }
+
+  .phases li {
+    display: grid;
+    gap: var(--space-md) var(--space-2xl);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--border);
+    counter-increment: phase;
+  }
+
+  .phases h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .phases h3::before {
+    content: counter(phase) ". ";
+    color: var(--primary);
+  }
+
+  .phases h4 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .phases p {
+    margin: 0.25rem 0 0;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .phases a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .questions dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-xl) var(--space-2xl);
+    margin: var(--space-2xl) 0 0;
+  }
+
+  .questions dt {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .questions dd {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  @media (min-width: 52rem) {
+    .phases li {
+      grid-template-columns: 1fr 1.6fr 1.6fr;
+    }
+  }
+</style>

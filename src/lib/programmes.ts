@@ -1,6 +1,7 @@
 /** Services and programmes, from the CMS collection "programmes". */
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import {
+  asItems,
   asNames,
   asPortableBlocks,
   asString,
@@ -28,12 +29,7 @@ function adaptProgramme(entry: RawEntry): Programme {
     description: asString(d.description),
     audience: asString(d.audience) || undefined,
     included: asNames(d.included),
-    steps: Array.isArray(d.steps)
-      ? (d.steps as Record<string, unknown>[]).map((step) => ({
-          title: asString(step.title),
-          description: asString(step.description),
-        }))
-      : [],
+    steps: asItems(d.steps, ["title", "description"]),
     order: typeof d.order === "number" ? d.order : Number.MAX_SAFE_INTEGER,
     content: asPortableBlocks(d.content),
   };

@@ -1,0 +1,168 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import { Button } from "../components/ui/form";
+import {
+  ContentSections,
+  PageHero,
+  ProposalCTA,
+} from "../components/sections";
+import ObserverDrawing from "../components/studios/ObserverDrawing.astro";
+import { siteConfig } from "../config/site.config";
+import { getPage, toSections } from "../lib/cms";
+
+const page = await getPage("learning-os");
+if (!page) return Astro.rewrite("/404");
+const { title, description, hero, steps } = page.data;
+---
+
+<MarketingLayout
+  title={`${title} — ${siteConfig.name}`}
+  description={description ?? title}
+  locale="en"
+  path="/learning-os"
+>
+  <PageHero title={hero?.title ?? title} lead={hero?.subtitle}>
+    <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
+      Request a proposal
+    </Button>
+    <Button variant="secondary" size="lg" href="/studios">
+      See how students explore
+    </Button>
+  </PageHero>
+
+  {
+    steps.length > 0 && (
+      <section class="flow py-20">
+        <div class="container flow__inner">
+          <header>
+            <h2>One assignment, from start to finish</h2>
+            <p>An example, to show who does what and when.</p>
+          </header>
+          <ol>
+            {steps.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <ContentSections sections={toSections(page.content)} />
+
+  <section class="drawing py-20">
+    <div class="container"><ObserverDrawing /></div>
+  </section>
+
+  <section class="signed-in py-16">
+    <div class="container">
+      <h2>Already using LearningOS?</h2>
+      <p>
+        Each school has its own LearningOS address. Open the one your school gave
+        you, or ask your school's administrator for it.
+      </p>
+    </div>
+  </section>
+
+  <ProposalCTA />
+</MarketingLayout>
+
+<style>
+  .flow,
+  .drawing,
+  .signed-in {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flow h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .flow p,
+  .signed-in p {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .flow__inner {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .flow ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .flow li {
+    position: relative;
+    padding: 0 0 var(--space-xl) 4rem;
+    counter-increment: step;
+  }
+
+  .flow li:last-child {
+    padding-bottom: 0;
+  }
+
+  .flow li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.75rem;
+    bottom: 0.25rem;
+    left: 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .flow h3 {
+    margin: 0;
+    padding-top: 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .flow li p {
+    max-width: 40rem;
+  }
+
+  .signed-in {
+    background: var(--card);
+  }
+
+  .signed-in h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .flow__inner {
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    .flow header {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

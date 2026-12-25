@@ -1,0 +1,120 @@
+---
+/**
+ * Runs an editor's HTML page in a sandboxed frame. It loads only when the
+ * reader starts it, so an article stays fast and still until then. Without
+ * scripts, the same link opens the page on its own.
+ */
+import Interactive from "./Interactive.astro";
+import { frameAddress, frameHeight } from "./page";
+
+interface Props {
+  node: Record<string, unknown>;
+}
+
+const { node } = Astro.props;
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+// The page is served from the article, so only articles can show one.
+const article =
+  Astro.routePattern === "/thinking/[slug]" ? Astro.params.slug : undefined;
+if (!article) {
+  console.warn("[interactives] Interactive pages only work in articles.");
+}
+
+const title = text(node.title) || "Interactive";
+const preview = Astro.url.searchParams.get("_preview");
+const address =
+  article &&
+  frameAddress(article, String(node._key)) +
+    (preview ? `?_preview=${encodeURIComponent(preview)}` : "");
+---
+
+{
+  address && (
+    <Interactive
+      title={title}
+      prompt={text(node.description)}
+      simulation={node.simulation === true}
+    >
+      {text(node.html) ? (
+        <interactive-page
+          data-title={title}
+          style={`--frame-height: ${frameHeight(node.height)}px`}
+        >
+          <div class="page__cover">
+            <a class="interactive__start" href={address} data-interactive-page data-astro-prefetch="false">
+              Start
+            </a>
+          </div>
+        </interactive-page>
+      ) : (
+        <p>This interactive isn't ready yet. Its HTML is empty.</p>
+      )}
+    </Interactive>
+  )
+}
+
+<script>
+  class InteractivePage extends HTMLElement {
+    connectedCallback() {
+      const start = this.querySelector("a");
+      start?.addEventListener("click", (event) => {
+        // Leave "open in a new tab" to the browser.
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts allow-pointer-lock");
+        frame.allow = "fullscreen 'none'";
+        frame.title = this.dataset.title ?? "Interactive";
+        frame.src = start.href;
+        const open = document.createElement("a");
+        open.href = start.href;
+        open.textContent = "Open on its own page";
+        this.replaceChildren(frame, open);
+        frame.focus();
+      });
+    }
+  }
+  customElements.define("interactive-page", InteractivePage);
+</script>
+
+<style is:global>
+  interactive-page {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  interactive-page iframe,
+  .page__cover {
+    box-sizing: border-box;
+    width: 100%;
+    height: min(var(--frame-height), 85svh);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  /* Pages are written for a white window unless they set their own color. */
+  interactive-page iframe {
+    background: white;
+    color-scheme: light;
+  }
+
+  .page__cover {
+    display: grid;
+    place-items: center;
+    background: var(--muted);
+  }
+
+  .prose .interactive__start {
+    justify-self: center;
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    text-decoration: none;
+  }
+
+  .prose .interactive__start:hover {
+    background: var(--primary-hover);
+    color: var(--primary-foreground);
+  }
+</style>

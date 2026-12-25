@@ -1,0 +1,77 @@
+---
+/** Line drawing for a studio's subject. Decorative; the name is always next to it. */
+export interface Props {
+  /** An option of the "Emblem" field in the CMS. */
+  name: string;
+}
+
+const { name } = Astro.props as Props;
+---
+
+<svg
+  class="studio-emblem"
+  viewBox="0 0 28 28"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    name === "Math" ? (
+      <>
+        <rect x="6" y="6" width="9" height="9" />
+        <rect x="15" y="6" width="5" height="9" />
+        <rect x="6" y="15" width="9" height="5" />
+        <rect x="15" y="15" width="5" height="5" fill="currentColor" />
+      </>
+    ) : name === "Geometry" ? (
+      <>
+        <circle cx="14" cy="15" r="8.5" stroke-dasharray="2 2.4" opacity="0.65" />
+        <path d="M14 6.5 21.5 19.5H6.5Z" />
+      </>
+    ) : name === "PhysicsPlay" ? (
+      <>
+        <path d="M5 14h18M8 10.5 4.5 14 8 17.5M20 10.5l3.5 3.5-3.5 3.5" />
+        <circle cx="14" cy="14" r="3" fill="currentColor" />
+      </>
+    ) : name === "ChemLab" ? (
+      <>
+        <path d="M11.5 5h5M12.5 5v6.5L6.5 22h15l-6-10.5V5" />
+        <path d="M9 18h10" />
+      </>
+    ) : name === "Electromagnetism" ? (
+      <>
+        <ellipse cx="14" cy="14" rx="9.5" ry="5" />
+        <ellipse cx="14" cy="14" rx="5" ry="9.5" opacity="0.65" />
+        <circle cx="14" cy="14" r="2" fill="currentColor" />
+      </>
+    ) : name === "Modeler" ? (
+      <>
+        <rect x="4" y="5" width="7" height="6" rx="1.5" />
+        <rect x="17" y="17" width="7" height="6" rx="1.5" />
+        <path d="M11 8h9.5v9M18 14.5l2.5 2.5 2.5-2.5M17 20H7.5v-9M5 13.5 7.5 11l2.5 2.5" />
+      </>
+    ) : name === "Sound" ? (
+      <path d="M4.5 14C7 6.5 9.5 6.5 12 14s5 7.5 7.5 0c1.5-4 3-4 4 0" />
+    ) : name === "Design" ? (
+      <>
+        <path d="M14 4.5 22.5 9v10L14 23.5 5.5 19V9ZM5.5 9l8.5 4.5L22.5 9M14 13.5v10" />
+      </>
+    ) : (
+      <circle cx="14" cy="14" r="8" />
+    )
+  }
+</svg>
+
+<style>
+  .studio-emblem {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    /* Lines the drawing up with the text below it. */
+    margin-inline-start: -0.4rem;
+    color: var(--primary);
+  }
+</style>

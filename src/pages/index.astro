@@ -2,34 +2,199 @@
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import {
   HeroNodeField,
-  DomainGrid,
-  EditorialManifesto,
-  ExplorationsGrid,
-  SystemsLayerDiagram,
-  ProgrammesGrid,
+  ProposalCTA,
   ThinkingDigest,
-  LabCTA,
+  WaysOfExploring,
 } from "../components/sections";
+import CampusDrawing from "../components/studios/CampusDrawing.astro";
+import PossibilitiesDrawing from "../components/studios/PossibilitiesDrawing.astro";
 import { siteConfig } from "../config/site.config";
-import { loadProgrammes } from "../lib/programmes";
+import { loadStudios } from "../lib/studios";
 
-const locale = (Astro.currentLocale || "en") as "en";
-const { programmes } = await loadProgrammes();
+const { studios, failed } = await loadStudios();
+
+// The short version for visitors; the seven steps are on /learning-os.
+const steps = [
+  {
+    title: "Start with a task",
+    text: "A teacher asks an open question. It has more than one good answer.",
+  },
+  {
+    title: "Work inside a Studio",
+    text: "Students build, change and test their own idea.",
+  },
+  {
+    title: "Preserve the journey",
+    text: "The work is saved, with its steps where the Studio records them.",
+  },
+  {
+    title: "Reflect and observe",
+    text: "Students explain what they found. The teacher looks at the work and responds.",
+  },
+];
 ---
 
 <MarketingLayout
-  title={`${siteConfig.name} — ${siteConfig.description}`}
+  title={`${siteConfig.name} — LearningOS for schools`}
   description={siteConfig.description}
-  locale={locale}
+  locale="en"
   path="/"
 >
-  <HeroNodeField locale={locale} />
-  <DomainGrid locale={locale} />
-  <EditorialManifesto locale={locale} />
-  <ExplorationsGrid featuredOnly limit={4} showViewAll={true} locale={locale} />
-  <SystemsLayerDiagram locale={locale} />
-  <ProgrammesGrid programmes={programmes} showHeader limit={3} />
-  <ThinkingDigest limit={3} locale={locale} />
-  <LabCTA locale={locale} />
+  <HeroNodeField />
+
+  <section class="belief py-20">
+    <div class="container">
+      <h2>Learning becomes visible when the journey is preserved.</h2>
+      <p>
+        A finished answer shows where a student arrived. In LearningOS, students
+        keep what they built and explain how they got there, so a teacher can see
+        how an idea grew.
+      </p>
+    </div>
+  </section>
+
+  <WaysOfExploring studios={studios} failed={failed} compact />
+
+  <section class="band py-20">
+    <div class="container">
+      <h2>From task to evidence</h2>
+      <ol class="steps">
+        {
+          steps.map(({ title, text }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <a href="/learning-os">Follow one assignment from start to finish</a>
+    </div>
+  </section>
+
+  <section class="band py-20">
+    <div class="container split">
+      <div>
+        <h2>For teachers: small tasks with many possibilities</h2>
+        <p>
+          Give everyone the same starting point and see where each student takes
+          it. You choose the question, look at the actual work and decide what
+          happens next. AI never grades students. It can only give you notes.
+        </p>
+        <a href="/for-schools">What each person in a school gets</a>
+      </div>
+      <PossibilitiesDrawing />
+    </div>
+  </section>
+
+  <section class="band py-20">
+    <div class="container split split--flip">
+      <div>
+        <h2>Built for a school campus</h2>
+        <p>
+          Local by default. Connected when useful. LearningOS runs on computers in
+          your school, and exploring in the Studios is designed to work
+          offline-first on your own network.
+        </p>
+        <a href="/technology">What runs on the campus</a>
+      </div>
+      <CampusDrawing />
+    </div>
+  </section>
+
+  <ThinkingDigest limit={3} hideEmpty showViewAll />
+  <ProposalCTA />
 </MarketingLayout>
 
+<style>
+  .belief,
+  .band {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .belief h2 {
+    max-width: 56rem;
+    margin: 0;
+    font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .belief p {
+    max-width: 44rem;
+    margin: var(--space-lg) 0 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .band h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .band p {
+    margin: var(--space-md) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .band a {
+    display: inline-block;
+    margin-top: var(--space-lg);
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-xl) var(--space-lg);
+    margin: var(--space-2xl) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    padding-top: var(--space-md);
+    border-top: 2px solid var(--primary);
+    counter-increment: step;
+  }
+
+  .steps h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .steps h3::before {
+    content: counter(step) ". ";
+    color: var(--primary);
+  }
+
+  .steps p {
+    margin-top: var(--space-xs);
+  }
+
+  .split {
+    display: grid;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+
+  .split p {
+    max-width: 38rem;
+    font-size: 1.0625rem;
+  }
+
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split--flip > :first-child {
+      order: 1;
+    }
+  }
+</style>

@@ -71,7 +71,7 @@ export const siteConfig: SiteConfig = {
   url: "https://sredsol.com",
   name: "SREDSOL",
   description:
-    "Technology for Exploration — We build computational systems, interactive instruments, and intelligent tools for learning, observation, and creation.",
+    "SREDSOL builds LearningOS, a campus learning system for schools where students explore in Studios and teachers guide and review their work.",
   author: "SREDSOL",
   email: "contact@sredsol.com",
 

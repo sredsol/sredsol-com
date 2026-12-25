@@ -62,6 +62,22 @@ test.describe("navigation chrome", () => {
     await expect(dialog).not.toBeVisible({ timeout: 30_000 });
   });
 
+  test("the header fits at every width", async ({ page }) => {
+    await page.goto("/");
+    for (const width of [375, 600, 970, 1153, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const right = await page
+        .locator(".header__actions")
+        .evaluate((element) => element.getBoundingClientRect().right);
+      expect(right, `${width}px`).toBeLessThanOrEqual(width);
+      // Menu names stay on one line.
+      const heights = await page
+        .locator(".header__list a:visible")
+        .evaluateAll((links) => links.map((link) => link.clientHeight));
+      expect(new Set(heights).size, `${width}px`).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("mobile menu toggle opens the panel", async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 375, height: 800 });

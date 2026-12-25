@@ -81,6 +81,32 @@ test("a programme's enquiry reaches the company mailbox", async ({ page }) => {
   }
 });
 
+test("a school can ask for a proposal", async ({ page }) => {
+  const received: string[] = [];
+  const stop = await startMailServer(received);
+  try {
+    await page.goto("/contact");
+    await expect(page.getByLabel("Grades")).toBeHidden();
+    await page.goto("/for-schools");
+    await page
+      .locator("main")
+      .getByRole("link", { name: "Request a proposal" })
+      .first()
+      .click();
+    await page.getByLabel("Grades").fill("6 to 8");
+    await fillIn(page);
+    await submit(page);
+    await expect(page.getByRole("status").first()).toContainText(
+      "Your message has been sent",
+    );
+    expect(received[0]).toContain("About: LearningOS for schools");
+    expect(received[0]).toContain("Grades: 6 to 8");
+    expect(received[0]).not.toContain("Student devices:");
+  } finally {
+    await stop();
+  }
+});
+
 test("a failed delivery says so and keeps the text", async ({ page }) => {
   await page.goto("/contact");
   await fillIn(page);

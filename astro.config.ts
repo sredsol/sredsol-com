@@ -1,4 +1,4 @@
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, sessionDrivers } from "astro/config";
 import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
@@ -6,7 +6,7 @@ import icon from "astro-icon";
 import emdash, { local, s3 } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "./src/config/site.config";
 
@@ -46,6 +46,13 @@ const databaseUrl = process.env.DATABASE_URL
       ? process.env.DATABASE_URL
       : `file:${process.env.DATABASE_URL}`)
   : `file:${defaultDbPath}`;
+
+// CMS sign-ins are kept beside the database. Astro's default is node_modules,
+// which the container's user can't write to and every deploy would empty.
+const sessionsDir = join(
+  dirname(resolve(databaseUrl.replace(/^file:/, ""))),
+  "sessions",
+);
 
 // Media storage: in production (the Docker/Dokploy image build sets
 // NODE_ENV=production) use S3-compatible storage for Cloudflare R2. `s3()`
@@ -185,6 +192,10 @@ export default defineConfig({
   // server (Node standalone) rather than a fully static build.
   output: "server",
   adapter: node({ mode: "standalone" }),
+  session: {
+    driver: sessionDrivers.fsLite({ base: sessionsDir }),
+    ttl: 60 * 60 * 24 * 30,
+  },
   i18n: {
     defaultLocale: "en",
     locales: ["en"],

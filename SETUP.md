@@ -206,6 +206,8 @@ three failures.
 
 The server runs as the user `node`, not as root. At each start the container first gives
 that user the files in `/app/data`, so volumes from older versions keep working.
+It can write only there, so anything the site stores must go in that folder. CMS sign-ins
+are in `/app/data/sessions`: they survive a deploy and end after 30 days.
 
 **Removing the old template content.** Databases created before December 2026 hold the
 starter template's posts and pages. In the container, from `/app`, preview the change, apply it

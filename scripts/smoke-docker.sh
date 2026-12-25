@@ -53,6 +53,31 @@ check_cms() {
   esac
 }
 
+# Signs in with an email link, as an editor does. Loading the login page is not
+# enough: the server must also be able to store the session.
+sign_in() {
+  token="$(docker exec "$name" node -e '
+    const { createHash, randomBytes } = require("node:crypto");
+    const db = require("better-sqlite3")("/app/data/emdash.db");
+    const token = randomBytes(32);
+    db.prepare("INSERT INTO users (id, email, role, email_verified) VALUES (?, ?, 50, 1)")
+      .run("smoke-user", "smoke@example.test");
+    db.prepare("INSERT INTO auth_tokens (hash, user_id, email, type, expires_at) VALUES (?, ?, ?, ?, ?)")
+      .run(createHash("sha256").update(token).digest("base64url"), "smoke-user",
+        "smoke@example.test", "magic_link", new Date(Date.now() + 6e5).toISOString());
+    console.log(token.toString("base64url"));
+  ')"
+  # The cookie is "Secure", so curl would not send it back over http by itself.
+  cookie="$(curl -s -m 15 -D - -o /dev/null -X POST "$base/_emdash/api/auth/magic-link/verify" \
+    -H "Content-Type: application/json" -H "X-EmDash-Request: 1" -H "Origin: $base" \
+    -d "{\"token\":\"$token\"}" | sed -n 's/^[Ss]et-[Cc]ookie: \([^=]*astro-session=[^;]*\).*/\1/p' | tail -n 1)"
+}
+
+check_signed_in() {
+  code="$(curl -s -m 15 -o /dev/null -w '%{http_code}' -H "Cookie: $cookie" "$base/_emdash/api/auth/me")"
+  [ "$code" = 200 ] || { echo "Not signed in $1 ($code)" >&2; docker logs "$name" 2>&1 | tail -5 >&2; exit 1; }
+}
+
 start
 for path in / /learning-os /studios /for-schools /research /company /contact /_emdash/admin; do
   code="$(curl -s -m 15 -o /dev/null -w '%{http_code}' "$base$path")"
@@ -78,6 +103,8 @@ in_db 'CREATE TABLE smoke_marker (id INTEGER); INSERT INTO smoke_marker VALUES (
 
 [ "$(curl -s -m 15 "$base/healthz")" = ok ] || { echo "/healthz is not ok" >&2; exit 1; }
 [ "$(docker exec "$name" stat -c %U /proc/1)" = node ] || { echo "The server runs as root" >&2; exit 1; }
+sign_in
+check_signed_in "after opening an email link"
 # Volumes from older images belong to root.
 docker exec "$name" chown -R root:root /app/data
 
@@ -87,6 +114,8 @@ start
 [ "$(in_db 'SELECT id FROM smoke_marker')" = 42 ] || { echo "Data lost on redeploy" >&2; exit 1; }
 [ "$(in_db 'SELECT count(*) FROM ec_posts')" = "$posts" ] || { echo "Content changed on redeploy" >&2; exit 1; }
 check_cms
+
+check_signed_in "after a redeploy"
 
 # Without media settings the CMS can't start. Pages still load, so only the
 # health check can tell.

@@ -76,10 +76,28 @@ if docker run --rm -e DATABASE_URL=file:/elsewhere.db "$image" >/dev/null 2>&1; 
 fi
 in_db 'CREATE TABLE smoke_marker (id INTEGER); INSERT INTO smoke_marker VALUES (42);'
 
+[ "$(curl -s -m 15 "$base/healthz")" = ok ] || { echo "/healthz is not ok" >&2; exit 1; }
+[ "$(docker exec "$name" stat -c %U /proc/1)" = node ] || { echo "The server runs as root" >&2; exit 1; }
+# Volumes from older images belong to root.
+docker exec "$name" chown -R root:root /app/data
+
 docker stop "$name" >/dev/null
 docker rm "$name" >/dev/null
 start
 [ "$(in_db 'SELECT id FROM smoke_marker')" = 42 ] || { echo "Data lost on redeploy" >&2; exit 1; }
 [ "$(in_db 'SELECT count(*) FROM ec_posts')" = "$posts" ] || { echo "Content changed on redeploy" >&2; exit 1; }
 check_cms
+
+# Without media settings the CMS can't start. Pages still load, so only the
+# health check can tell.
+docker rm -f "$name" >/dev/null
+docker run -d --name "$name" -p 127.0.0.1::4321 -v "$volume:/app/data" "$image" >/dev/null
+base="http://$(docker port "$name" 4321/tcp | head -n 1)"
+code=000
+for _ in $(seq 1 60); do
+  code="$(curl -s -m 5 -o /dev/null -w '%{http_code}' "$base/healthz" || true)"
+  [ "$code" = 000 ] || break
+  sleep 0.5
+done
+[ "$code" = 503 ] || { echo "/healthz said $code while the CMS was down" >&2; exit 1; }
 echo "OK: seeded, serving, and data survived a redeploy"

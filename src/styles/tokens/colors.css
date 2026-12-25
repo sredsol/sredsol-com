@@ -2,7 +2,9 @@
  * Color tokens — Semantic design tokens for light and dark modes
  * Subtle Computational Palette:
  *   Scholarly Cobalt (#3b82f6) / Indigo (#4f46e5) with deep space slate (#0a0f1d),
- *   muted telemetry cyan (#38bdf8), and warm sensor amber (#d97706).
+ *   muted telemetry cyan (#38bdf8), and warm sensor amber (#b45309).
+ *
+ * Text colors reach 4.5:1 on every surface; src/test/accessibility.spec.ts checks it.
  */
 
 :root {
@@ -33,7 +35,7 @@
 
   /* === Muted === */
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #56657a;
 
   /* === Border & Ring === */
   --border: #e2e8f0;
@@ -45,15 +47,15 @@
   --color-brand-secondary: #4f46e5;
   --color-brand-accent: #0284c7;
   --color-accent-cyan: #0284c7;
-  --color-accent-amber: #d97706;
-  --color-accent-emerald: #059669;
+  --color-accent-amber: #b45309;
+  --color-accent-emerald: #047857;
 
   /* === Semantic Status === */
   --destructive: #dc2626;
   --destructive-foreground: #fff;
-  --success: #059669;
+  --success: #047857;
   --success-foreground: #fff;
-  --warning: #d97706;
+  --warning: #b45309;
   --warning-foreground: #fff;
   --info: #0284c7;
   --info-foreground: #fff;
@@ -74,7 +76,7 @@
   --popover-foreground: #f1f5f9;
 
   /* === Primary — Precision Cobalt on Dark === */
-  --primary: #3b82f6;
+  --primary: #4c8ef8;
   --primary-foreground: #0a0f1d;
   --primary-hover: #60a5fa;
   --primary-active: #93c5fd;
@@ -100,8 +102,8 @@
   --ring-offset: #0a0f1d;
 
   /* === Subtle Telemetry & Functional Accents === */
-  --color-brand-primary: #3b82f6;
-  --color-brand-secondary: #6366f1;
+  --color-brand-primary: #4c8ef8;
+  --color-brand-secondary: #818cf8;
   --color-brand-accent: #38bdf8;
   --color-accent-cyan: #38bdf8;
   --color-accent-amber: #f59e0b;

@@ -78,3 +78,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -t sredsol-web:ci .
       - run: ./scripts/smoke-docker.sh sredsol-web:ci
+      - run: ./scripts/smoke-backup.sh sredsol-web:ci

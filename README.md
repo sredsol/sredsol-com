@@ -109,6 +109,7 @@ Then open:
 | `pnpm run validate:i18n` | Validate translation key completeness across locales |
 | `pnpm run validate:secrets` | Scan codebase for accidental credential leakage |
 | `pnpm update-content-model` | Add missing collections, fields and studios to a database (`--apply` to write) |
+| `pnpm backup` | Back up the database, list backups or restore one (see [`SETUP.md`](SETUP.md)) |
 | `pnpm types:cms` | Regenerate TypeScript definitions for EmDash collections |
 | `pnpm export-seed` | Export current SQLite CMS content to `seed/seed.json` |
 

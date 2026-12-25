@@ -1,4 +1,9 @@
 ---
+/**
+ * The moving node field behind the home page headline. It settles after a few
+ * seconds and moves again while a pointer is over it: endless movement distracts
+ * people from reading (WCAG 2.2.2) and drains phone batteries.
+ */
 export interface Props {
   nodeCount?: number;
   class?: string;
@@ -22,7 +27,7 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
       brand: style.getPropertyValue("--color-brand-primary").trim() || (isDark ? "#5b73ff" : "#3042e6"),
       accent: style.getPropertyValue("--color-brand-accent").trim() || "#00e5ff",
       foreground: style.getPropertyValue("--foreground").trim() || (isDark ? "#f0f4fc" : "#0f172a"),
-      muted: style.getPropertyValue("--muted-foreground").trim() || (isDark ? "#8b9bb4" : "#64748b"),
+      muted: style.getPropertyValue("--muted-foreground").trim() || (isDark ? "#8b9bb4" : "#56657a"),
       isDark,
     };
   }
@@ -49,6 +54,11 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
       // Pointer tracking
       let pointerX = -1000;
       let pointerY = -1000;
+
+      const SLOWDOWN = 1000;
+      let colors = getThemeColors();
+      let stopAt = performance.now() + 5000;
+      let frame = 0;
 
       interface NodeItem {
         x: number;
@@ -148,6 +158,7 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
 
       function resize() {
         const rect = container.getBoundingClientRect();
+        if (rect.width === width && rect.height === height) return;
         width = rect.width;
         height = rect.height;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -155,33 +166,43 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
         renderCanvas.height = height * dpr;
         ctx.scale(dpr, dpr);
         setupNodes();
+        schedule();
+      }
+
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render);
       }
 
       window.addEventListener("resize", resize, { passive: true });
-      resize();
+      new MutationObserver(() => {
+        colors = getThemeColors();
+        schedule();
+      }).observe(document.documentElement, { attributeFilter: ["class"] });
 
       container.addEventListener("pointermove", (e) => {
         const rect = container.getBoundingClientRect();
         pointerX = e.clientX - rect.left;
         pointerY = e.clientY - rect.top;
+        stopAt = performance.now() + 3000;
+        schedule();
       }, { passive: true });
 
       container.addEventListener("pointerleave", () => {
         pointerX = -1000;
         pointerY = -1000;
+        schedule();
       }, { passive: true });
 
       let time = 0;
 
       function render() {
-        if (!width || !height) {
-          resize();
-        }
+        frame = 0;
+        // 1 at full speed, falling to 0 in the last second.
+        const pace = Math.min(1, Math.max(0, (stopAt - performance.now()) / SLOWDOWN));
 
         ctx.clearRect(0, 0, width, height);
-        time += 0.015;
+        time += 0.015 * pace;
 
-        const colors = getThemeColors();
         const centerExclusionX = width / 2;
         const centerExclusionY = height / 2 - 10;
         const exclusionRadiusX = Math.min(width * 0.35, 380);
@@ -302,8 +323,8 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
           } else {
             // Satellite Particle Physics
             if (!prefersReducedMotion) {
-              node.x += node.vx;
-              node.y += node.vy;
+              node.x += node.vx * pace;
+              node.y += node.vy * pace;
 
               // Bounds bounce
               if (node.x < 8 || node.x > width - 8) node.vx *= -1;
@@ -351,12 +372,10 @@ const { nodeCount = 36, class: className } = Astro.props as Props;
           }
         }
 
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(render);
-        }
+        if (!prefersReducedMotion && pace > 0) schedule();
       }
 
-      render();
+      resize();
     });
   }
 

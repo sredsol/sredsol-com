@@ -16,6 +16,12 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile
 
+# Only what the running site needs.
+FROM base AS runtime-deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
+    pnpm install --prod --frozen-lockfile
+
 # ---- Build ---------------------------------------------------------------
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
@@ -36,7 +42,7 @@ ENV PORT=4321
 # at /app/data so content survives redeploys.
 ENV DATABASE_URL=file:/app/data/emdash.db
 
-COPY --from=deps /app/node_modules ./node_modules
+COPY --from=runtime-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/seed ./seed
 COPY package.json ./
@@ -49,5 +55,8 @@ RUN mkdir -p /app/data
 VOLUME ["/app/data"]
 
 EXPOSE 4321
-# Seeds first content on a fresh volume, then starts the Astro Node server.
+# Fails when the CMS can't be read, even if pages still load.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+# Takes over the volume as root, then seeds and runs the server as "node".
 ENTRYPOINT ["./docker-entrypoint.sh"]

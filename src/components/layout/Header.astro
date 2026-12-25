@@ -95,9 +95,9 @@ const navLinks = mainNav
         type="button"
         class="header__icon-button header__search"
         data-search-trigger
-        aria-label={t(effectiveLocale, "aria.searchButton")}
       >
         <Icon name="lucide:search" class="header__icon" aria-hidden="true" />
+        <span class="sr-only">{t(effectiveLocale, "aria.searchButton")}</span>
         <kbd class="header__kbd">⌘K</kbd>
       </button>
       <LanguageSwitcher

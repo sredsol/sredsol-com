@@ -19,6 +19,28 @@ esac
 
 mkdir -p "$DATA_DIR" "$UPLOADS_DIR"
 
+# Start as root only to take over the volume, whose files may belong to root
+# from an older image or a terminal session. Then continue as "node".
+if [ "$(id -u)" = 0 ]; then
+  chown -R node:node "$DATA_DIR"
+  export HOME=/home/node
+  exec setpriv --reuid=node --regid=node --init-groups --no-new-privs "$0" "$@"
+fi
+
+# Left by `pnpm backup restore`, which has already checked it.
+if [ -f "$DATA_DIR/restore.db" ]; then
+  if [ -f "$DB_FILE" ]; then
+    kept="$DATA_DIR/emdash-before-restore-$(date -u +%Y-%m-%dT%H-%M-%SZ).db"
+    # The -wal file can hold the latest edits, so it moves with its database.
+    for suffix in -wal -shm ""; do
+      [ ! -f "$DB_FILE$suffix" ] || mv "$DB_FILE$suffix" "$kept$suffix"
+    done
+    echo "[entrypoint] The database before the restore is at $kept"
+  fi
+  mv "$DATA_DIR/restore.db" "$DB_FILE"
+  echo "[entrypoint] Restored the database from a backup"
+fi
+
 # A fresh volume gets the first content from seed/seed.json. Every database then
 # gets any collections, fields and first studios it lacks, after a backup;
 # content that is already there is not touched. If that fails, stop rather than
@@ -30,5 +52,8 @@ if [ ! -f "$DB_FILE" ]; then
 fi
 # Does nothing when the database is current.
 node scripts/update-content-model.mjs --apply
+
+# Hourly, beside the server. /healthz/backup reports when backups stop.
+node scripts/backup.mjs watch &
 
 exec node ./dist/server/entry.mjs

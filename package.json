@@ -24,6 +24,7 @@
     "set-site-url": "node scripts/set-site-url.mjs",
     "remove-template-content": "node scripts/remove-template-content.mjs",
     "update-content-model": "node scripts/update-content-model.mjs",
+    "backup": "node scripts/backup.mjs",
     "set-url-patterns": "node scripts/set-url-patterns.mjs",
     "lint": "pnpm run lint:js && pnpm run lint:css && pnpm run type-check && pnpm run check:kpis && pnpm run validate:i18n && pnpm run validate:registry && pnpm run validate:secrets",
     "lint:js": "eslint . --ignore-pattern dist --ignore-pattern .astro --ignore-pattern node_modules",
@@ -68,6 +69,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",

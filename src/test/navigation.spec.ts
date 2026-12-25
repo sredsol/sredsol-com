@@ -62,6 +62,23 @@ test.describe("navigation chrome", () => {
     await expect(dialog).not.toBeVisible({ timeout: 30_000 });
   });
 
+  test("the home page animation stops by itself", async ({ page }) => {
+    await page.goto("/");
+    const picture = () =>
+      page.locator(".node-canvas").evaluate((canvas) =>
+        (canvas as HTMLCanvasElement).toDataURL(),
+      );
+    const first = await picture();
+    await expect.poll(picture).not.toBe(first);
+    await page.waitForTimeout(5500);
+    const settled = await picture();
+    await page.waitForTimeout(300);
+    expect(await picture()).toBe(settled);
+
+    await page.mouse.move(300, 300);
+    await expect.poll(picture).not.toBe(settled);
+  });
+
   test("the header fits at every width", async ({ page }) => {
     await page.goto("/");
     for (const width of [375, 600, 970, 1153, 1280]) {

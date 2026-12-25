@@ -67,6 +67,8 @@ Set these in production (Dokploy → service → Environment). See `.env.example
 | `S3_SECRET_ACCESS_KEY` | for R2 | R2 secret key (secret) |
 | `S3_REGION` | no | `auto` for R2 |
 | `S3_PUBLIC_URL` | no | Inert — media is served via EmDash's proxy route; leave empty |
+| `BACKUP_S3_BUCKET` | for backups | A **separate, private** bucket for hourly database backups. Without it there are none |
+| `BACKUP_S3_ENDPOINT`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | no | Only if the backup bucket needs other keys than `S3_*` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | for email | Mail server for CMS invitations and the contact form |
 | `ENQUIRY_EMAIL` | no | Where the contact form sends enquiries. Defaults to `contact@sredsol.com` |
 | `RESEND_API_KEY` | no | Used instead of SMTP. Enables magic-link sign-in / invites via Resend (auto-selected when set) |
@@ -159,6 +161,52 @@ migration and rehearse it on staging.
 database in ways an older version can't read, so rolling back means restoring the backup as
 well as the old image. Try each upgrade on a copy of the database first.
 
+### Backups and restoring
+
+Set `BACKUP_S3_BUCKET` to back up the whole database, accounts included, every hour and
+after a deploy. Create a new R2 bucket for it with public access off, and a token that can
+read and write only that bucket. It can't be the media bucket: the website serves those
+files to anyone, so the backup refuses to run.
+
+Backups from the last 48 hours are kept, then one a day for 30 days. Staging and
+production can share a bucket; each has its own folder, named after `SITE_URL`.
+
+To restore, open a terminal in the container and run these from `/app`:
+
+```bash
+node scripts/backup.mjs list
+```
+
+```bash
+node scripts/backup.mjs restore <name>
+```
+
+Then restart the service. The restore checks the backup first, and the database it
+replaces stays in `/app/data` as `emdash-before-restore-*.db`. Delete that file when you
+no longer need it.
+
+A backup does not hold media files or environment variables. Keep a copy of the
+variables in your password manager.
+
+EmDash can also store a daily copy of the content, without accounts, under
+**Settings → Backups** in the admin. It is a useful second copy, not a replacement.
+
+### Monitoring
+
+Point an uptime monitor that alerts a person at both addresses. Each answers 200 when all
+is well and 503 when not:
+
+| Address | Fails when |
+|---|---|
+| `/healthz` | The CMS or database is down. Pages may still seem to load |
+| `/healthz/backup` | There has been no backup for three hours, or backups are not set up |
+
+Docker also checks `/healthz` every 30 seconds and marks the container unhealthy after
+three failures.
+
+The server runs as the user `node`, not as root. At each start the container first gives
+that user the files in `/app/data`, so volumes from older versions keep working.
+
 **Removing the old template content.** Databases created before December 2026 hold the
 starter template's posts and pages. In the container, from `/app`, preview the change, apply it
 (it makes a backup first), then restart the service:
@@ -181,9 +229,11 @@ without a setting of its own.
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`:
 
 - lint, type-check, KPI, i18n, registry and secret checks, plus unit tests
-- a production build with the Playwright suite against a freshly seeded database
+- a production build with the Playwright suite against a freshly seeded database,
+  including automated accessibility checks of every kind of page in light and dark
 - a Docker build with `scripts/smoke-docker.sh`, which checks that pages load and
-  that data survives a redeploy
+  that data survives a redeploy, and `scripts/smoke-backup.sh`, which deletes content and
+  restores it from a backup
 
 The dependency audit fails the build on high or critical advisories in production
 packages.

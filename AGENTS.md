@@ -60,7 +60,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 5. **No Public Studios**: The website explains the Studios on `/studios`. It never embeds a Studio or links to one to open. The security policy blocks frames, and tests check it. The one exception is our own **Interactive page** block in articles, which runs from this site in a sandbox (see `src/plugins/interactives/`). Never loosen that sandbox or allow other sites in frames.
 6. **No Invented Readings**: The site has no simulated instruments now; if one is added, label it "SIMULATION". Never show a status, latency, throughput or measurement that nothing measures. `src/test/content.spec.ts` enforces this.
 7. **Forms**: EmDash turns off Astro's cross-site form check. Any page that accepts a POST must check the origin itself; use `isOwnForm` from `src/lib/enquiry.ts`. Never log what a visitor wrote.
-8. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels.
+8. **Reduced Motion & Accessibility**: All transitions and interactive animations must be wrapped in `@media (prefers-reduced-motion: reduce)` guards. Interactive controls must have visible `--ring` focus indicators and descriptive ARIA labels. Movement that starts by itself must stop within five seconds. `src/test/accessibility.spec.ts` checks contrast and labels in both themes; add new pages to it.
 
 ---
 

@@ -185,6 +185,26 @@ function securityHeadersIntegration() {
   };
 }
 
+// Keeps every host except production out of search results.
+const noindexEntry = fileURLToPath(
+  new URL("./src/middleware/noindex.ts", import.meta.url),
+).replace(/\\/g, "/");
+
+function noindexIntegration() {
+  return {
+    name: "noindex-outside-production",
+    hooks: {
+      "astro:config:setup": ({
+        addMiddleware,
+      }: {
+        addMiddleware: (params: { entrypoint: string; order: "pre" | "post" }) => void;
+      }) => {
+        addMiddleware({ entrypoint: noindexEntry, order: "pre" });
+      },
+    },
+  };
+}
+
 async function collectFiles(dir: string, extensions: string[]): Promise<string[]> {
   const results: string[] = [];
   const entries = await readdir(dir, { withFileTypes: true });
@@ -294,6 +314,8 @@ export default defineConfig({
     defaultStrategy: "hover",
   },
   integrations: [
+    // Outermost, so it also covers the CMS admin and error responses.
+    noindexIntegration(),
     // Registered first so its `pre` middleware is the outermost in the chain and
     // runs its post-next() CSP patch AFTER EmDash's auth middleware sets the CSP.
     emdashCspIntegration(),

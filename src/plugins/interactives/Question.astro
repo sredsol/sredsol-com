@@ -3,6 +3,7 @@
  * A question to think about before reading on. Nothing is sent or saved.
  * Without scripts, readers open the answer themselves.
  */
+import { MathText } from "../../components/math";
 import Interactive from "./Interactive.astro";
 
 interface Props {
@@ -31,7 +32,7 @@ const type = correct.length > 1 ? "checkbox" : "radio";
       <interactive-question>
         <form>
           <fieldset>
-            <legend>{question}</legend>
+            <legend><MathText text={question} /></legend>
             {type === "checkbox" && <p>Choose every correct answer.</p>}
             {options.map((option) => (
               <label>
@@ -41,7 +42,7 @@ const type = correct.length > 1 ? "checkbox" : "radio";
                   data-correct={option.correct ? "" : undefined}
                   autocomplete="off"
                 />
-                <span>{option.text}</span>
+                <span><MathText text={option.text} /></span>
               </label>
             ))}
           </fieldset>
@@ -53,9 +54,9 @@ const type = correct.length > 1 ? "checkbox" : "radio";
         <details>
           <summary>Show the answer</summary>
           <p>
-            <strong>{correct.map((option) => option.text).join("; ")}</strong>
+            <strong><MathText text={correct.map((option) => option.text).join("; ")} /></strong>
           </p>
-          {explanation && <p class="question__why">{explanation}</p>}
+          {explanation && <p class="question__why"><MathText text={explanation} /></p>}
         </details>
       </interactive-question>
     ) : (

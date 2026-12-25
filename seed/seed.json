@@ -137,13 +137,23 @@
           "type": "text"
         },
         {
+          "slug": "hero_image",
+          "label": "Picture at the top (wide, at least 2400 pixels; fill in its alt text)",
+          "type": "image"
+        },
+        {
+          "slug": "hero_caption",
+          "label": "Caption of the picture",
+          "type": "string"
+        },
+        {
           "slug": "content",
           "label": "Content",
           "type": "portableText"
         },
         {
           "slug": "steps",
-          "label": "Steps (LearningOS and For Schools)",
+          "label": "Steps (LearningOS, For Schools and Partnerships)",
           "type": "repeater",
           "validation": {
             "subFields": [
@@ -253,6 +263,11 @@
           }
         },
         {
+          "slug": "picture",
+          "label": "Picture (4:3, at least 1200 pixels wide; fill in its alt text)",
+          "type": "image"
+        },
+        {
           "slug": "student_work",
           "label": "What students have made (pilot themes only, no names)",
           "type": "text",
@@ -342,6 +357,75 @@
           "label": "Full description",
           "type": "portableText",
           "searchable": true
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "partners",
+      "label": "Partners",
+      "labelSingular": "Partner",
+      "description": "Partners named on /partnerships. An entry shows only when it is published and its permission box is ticked",
+      "icon": "handshake",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "urlPattern": "/partnerships",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "permission",
+          "label": "We have written permission to show this partner on the website",
+          "type": "boolean"
+        },
+        {
+          "slug": "kind",
+          "label": "Kind of partner",
+          "type": "select",
+          "validation": {
+            "options": [
+              "School",
+              "Teacher education or university",
+              "Technology or content"
+            ]
+          }
+        },
+        {
+          "slug": "stage",
+          "label": "Stage",
+          "type": "select",
+          "validation": {
+            "options": [
+              "Agreement signed",
+              "Pilot running",
+              "Working together"
+            ]
+          }
+        },
+        {
+          "slug": "summary",
+          "label": "One factual sentence (e.g. Pilot planned for 2027)",
+          "type": "text"
+        },
+        {
+          "slug": "logo",
+          "label": "Logo (optional; it appears on a white background)",
+          "type": "image"
+        },
+        {
+          "slug": "website",
+          "label": "Website (https://...)",
+          "type": "string"
         },
         {
           "slug": "order",
@@ -1999,6 +2083,775 @@
                 {
                   "_type": "span",
                   "text": "Restoring data from a backup"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "company",
+        "slug": "company",
+        "status": "published",
+        "data": {
+          "title": "Company",
+          "description": "What SREDSOL believes about learning, what it builds for schools and how to work with it.",
+          "is_legal": false,
+          "order": 5,
+          "hero_title": "Technology for exploration",
+          "hero_subtitle": "SREDSOL builds LearningOS, a system for schools where students explore, teachers guide and work is shared.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What we believe"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Observe first, explain later"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Students should see an idea, move it and test it before they meet its formula."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A computer is a place to think"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It is more than a screen to read or watch. Students can use it to build an idea, change it and see what happens."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ideas belong to the real world"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A model on a screen should lead back to things students can see, touch and measure."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Leave room for the student"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A good question has more than one good answer. The student chooses the path. The teacher guides it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "From fixed activities to full exploration"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our earlier work was built around fixed activities, with one simulation for each lesson. We think students need more room than that, so LearningOS starts from an open question."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A fixed activity"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Follows steps that someone else chose"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ends at the same answer for everyone"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Leaves the teacher a score"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "An exploration"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Starts from a teacher's question"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Gives the student a full Studio and a free path"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Leaves the teacher the work itself"
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What we build"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "LearningOS"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How a school runs exploration, from a teacher's question to shared knowledge."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "a1",
+                  "_type": "link",
+                  "href": "/learning-os"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "See how LearningOS works",
+                  "marks": [
+                    "a1"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Studios"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Places inside LearningOS where students build, test and explain their own ideas."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "a2",
+                  "_type": "link",
+                  "href": "/studios"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "See the ways of exploring",
+                  "marks": [
+                    "a2"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Partnerships"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For schools, teacher educators, and technology and content partners."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "a3",
+                  "_type": "link",
+                  "href": "/partnerships"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "See how we work together",
+                  "marks": [
+                    "a3"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "partnerships",
+        "slug": "partnerships",
+        "status": "published",
+        "data": {
+          "title": "Partnerships",
+          "description": "How schools, teacher educators, and technology and content partners can work with SREDSOL.",
+          "is_legal": false,
+          "order": 6,
+          "hero_title": "Build the next way of learning with us",
+          "hero_subtitle": "We are looking for schools, teacher educators, and technology and content partners who want students to explore, not just follow steps.",
+          "steps": [
+            {
+              "title": "Tell us what you have in mind",
+              "description": "A few sentences are enough. Say who you are and what you would like to change."
+            },
+            {
+              "title": "Choose one question to work on",
+              "description": "We meet, look at LearningOS together and pick something small enough to try."
+            },
+            {
+              "title": "Agree in writing",
+              "description": "We write down the scope, who does what, how student work is protected and what may be made public."
+            },
+            {
+              "title": "Try it",
+              "description": "We start small, with real teachers and real work."
+            },
+            {
+              "title": "Look at it together",
+              "description": "We read the work, talk about what we saw and decide together what comes next."
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Three ways to work together"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Schools"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Run LearningOS on your own campus, starting with a pilot on your own devices."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "lead teachers, a few classes and honest feedback."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "LearningOS, the installation and training for your staff."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "b1",
+                  "_type": "link",
+                  "href": "/contact?about=school#enquiry"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Request a proposal for your school",
+                  "marks": [
+                    "b1"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teacher education and universities"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Prepare teachers to guide exploration, or study how students explore."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "teachers, future teachers or a research question."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "the Studios, workshops and the experience of building them."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "b2",
+                  "_type": "link",
+                  "href": "/contact?about=research#enquiry"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Talk to us about research and teacher education",
+                  "marks": [
+                    "b2"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Technology and content partners"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Bring a tool, a collection or a field of knowledge to students."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "something worth exploring, and people who know it well."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We bring ",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "text": "a way to turn it into open questions that students can work on."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "b3",
+                  "_type": "link",
+                  "href": "/contact?about=partnership#enquiry"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Propose a partnership",
+                  "marks": [
+                    "b3"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What we agree before we start"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Student work"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It is shared only with consent and without details that identify the student."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Names and logos"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Neither side uses the other's name or logo in public without written permission."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Results"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We publish what we saw, not promises. Anything about your work is checked with you first."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "student-work",
+        "slug": "student-work",
+        "status": "published",
+        "data": {
+          "title": "What a student submits",
+          "description": "The section about submitted work on the LearningOS page.",
+          "is_legal": false,
+          "order": 7,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A submission is not a score or a screenshot. It is one file that holds the student's exploration, and the Studio can open it again."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The student"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Can open the work again and carry on from where it stopped."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The teacher"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Opens the real work and sees how an idea grew, not only where it ended."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The school"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Keeps the file in its own storage on the campus."
                 }
               ]
             }

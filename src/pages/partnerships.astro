@@ -1,0 +1,48 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import {
+  ContentSections,
+  PageHero,
+  PartnerList,
+  StepList,
+} from "../components/sections";
+import { Button } from "../components/ui/form";
+import { siteConfig } from "../config/site.config";
+import { getPage, toSections } from "../lib/cms";
+import { loadPartners } from "../lib/partners";
+
+const [page, partners] = await Promise.all([
+  getPage("partnerships"),
+  loadPartners(),
+]);
+if (!page) return Astro.rewrite("/404");
+const { title, description, hero, steps, picture, caption } = page.data;
+// The kinds of partnership come first, then who we work with and how it starts.
+const sections = toSections(page.content);
+---
+
+<MarketingLayout
+  title={`${title} — ${siteConfig.name}`}
+  description={description ?? title}
+  locale="en"
+  path="/partnerships"
+>
+  <PageHero
+    title={hero?.title ?? title}
+    lead={hero?.subtitle}
+    picture={picture}
+    caption={caption}
+  >
+    <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
+      Request a proposal
+    </Button>
+    <Button variant="secondary" size="lg" href="/contact?about=partnership#enquiry">
+      Propose a partnership
+    </Button>
+  </PageHero>
+
+  <ContentSections sections={sections.slice(0, 1)} />
+  <PartnerList partners={partners} />
+  <StepList title="How a partnership begins" steps={steps} />
+  <ContentSections sections={sections.slice(1)} />
+</MarketingLayout>

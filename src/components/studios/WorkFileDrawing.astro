@@ -1,0 +1,119 @@
+---
+/** What one submitted file holds, with a ChemLab titration as the example. */
+const steps = [
+  "Added an indicator",
+  "Added the base, a little at a time",
+  "The colour changed",
+  "Started again with smaller drops",
+];
+---
+
+<figure class="file">
+  <div class="file__sheet">
+    <p class="file__name">One exploration, one file</p>
+    <dl>
+      <div>
+        <dt>The work itself</dt>
+        <dd>The flask, the liquids and the burette, as the student left them</dd>
+      </div>
+      <div>
+        <dt>The steps that mattered, where the Studio records them</dt>
+        <dd>
+          <ol>
+            {steps.map((step) => <li>{step}</li>)}
+          </ol>
+        </dd>
+      </div>
+      <div>
+        <dt>What was measured</dt>
+        <dd>The curve the student plotted along the way</dd>
+      </div>
+    </dl>
+  </div>
+  <figcaption>An example from ChemLab Studio: finding where an acid turns neutral.</figcaption>
+</figure>
+
+<style>
+  .file {
+    width: min(100%, 34rem);
+    margin: 0 auto;
+  }
+
+  .file__sheet {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    border-top-right-radius: 0;
+    background: var(--card);
+    /* The folded corner of a sheet of paper. */
+    clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+  }
+
+  .file__name {
+    margin: 0;
+    padding: var(--space-md) var(--space-2xl) var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    background: var(--muted);
+  }
+
+  .file dl {
+    margin: 0;
+  }
+
+  .file dl > div {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .file dl > div + div {
+    border-top: 1px solid var(--border);
+  }
+
+  .file dt {
+    font-weight: 600;
+  }
+
+  .file dd {
+    margin: 0.25rem 0 0;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+
+  .file ol {
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .file li {
+    position: relative;
+    padding: 0.2rem 0 0.2rem 1.5rem;
+  }
+
+  .file li::before {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    left: 0.2rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .file li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    bottom: -0.65rem;
+    left: 0.45rem;
+    border-left: 2px solid var(--border);
+  }
+
+  figcaption {
+    margin-top: var(--space-md);
+    text-align: center;
+    text-wrap: balance;
+    color: var(--muted-foreground);
+  }
+</style>

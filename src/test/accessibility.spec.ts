@@ -9,6 +9,7 @@ const PAGES = [
   "/technology",
   "/research",
   "/company",
+  "/partnerships",
   "/contact",
   "/privacy",
   "/programmes/test-programme",

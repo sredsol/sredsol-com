@@ -9,6 +9,7 @@ import {
   type ImageValue,
 } from "emdash";
 import type { Locale } from "./site-config";
+import { withoutMathSigns } from "./math";
 import { slugify } from "./utils";
 
 export interface PortableBlock {
@@ -70,6 +71,11 @@ function blockText(block: PortableBlock): string {
     .join("");
 }
 
+/** An uploaded picture, or undefined when the field is empty. */
+export function asImage(value: unknown): ImageValue | undefined {
+  return value && typeof value === "object" ? (value as ImageValue) : undefined;
+}
+
 /** Values of a repeater whose items have a single "name" field. */
 export function asNames(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -105,7 +111,7 @@ export function extractHeadings(blocks: PortableBlock[]): PostHeading[] {
     if (!style || !/^h[1-6]$/.test(style)) continue;
     const text = blockText(block).trim();
     if (!text) continue;
-    headings.push({ depth: Number(style.slice(1)), slug: slugify(text), text });
+    headings.push({ depth: Number(style.slice(1)), slug: slugify(text), text: withoutMathSigns(text) });
   }
   return headings;
 }
@@ -131,7 +137,7 @@ export function adaptPost(entry: RawEntry): Post {
   const body =
     typeof content === "string"
       ? content
-      : extractPlainText(asPortableBlocks(content) as never);
+      : withoutMathSigns(extractPlainText(asPortableBlocks(content) as never));
 
   return {
     id: entry.id,
@@ -147,10 +153,7 @@ export function adaptPost(entry: RawEntry): Post {
       tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
       author: asString(d.author, "SREDSOL"),
       type: asString(d.article_type) || undefined,
-      coverImage:
-        d.cover_image && typeof d.cover_image === "object"
-          ? (d.cover_image as ImageValue)
-          : undefined,
+      coverImage: asImage(d.cover_image),
       attachmentUrl: fileUrl(d.attachment),
       svgSlug: typeof d.svg_slug === "string" ? d.svg_slug : undefined,
       faqs: Array.isArray(d.faqs)
@@ -231,6 +234,9 @@ export interface CmsPage {
     title: string;
     description?: string;
     hero: { title?: string; subtitle?: string } | null;
+    /** The large picture at the top. */
+    picture?: ImageValue;
+    caption: string;
     isLegal: boolean;
     steps: PageStep[];
     questions: { question: string; answer: string }[];
@@ -256,6 +262,8 @@ function adaptPage(entry: RawEntry): CmsPage {
       description:
         typeof d.description === "string" ? d.description : undefined,
       hero,
+      picture: asImage(d.hero_image),
+      caption: asString(d.hero_caption),
       isLegal: Boolean(d.is_legal),
       steps: asItems(d.steps, ["title", "description", "school"]),
       questions: asItems(d.questions, ["question", "answer"]),

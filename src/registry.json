@@ -230,7 +230,7 @@
       "name": "PageHero",
       "tier": "section",
       "path": "src/components/sections/PageHero.astro",
-      "props": ["title", "lead", "class"],
+      "props": ["title", "lead", "picture", "caption", "class"],
       "i18nAware": false
     },
     {
@@ -266,6 +266,27 @@
       "tier": "section",
       "path": "src/components/sections/ProgrammesGrid.astro",
       "props": ["programmes", "class"],
+      "i18nAware": false
+    },
+    {
+      "name": "PartnerList",
+      "tier": "section",
+      "path": "src/components/sections/PartnerList.astro",
+      "props": ["partners"],
+      "i18nAware": false
+    },
+    {
+      "name": "Picture",
+      "tier": "section",
+      "path": "src/components/sections/Picture.astro",
+      "props": ["image", "caption", "width", "first", "class"],
+      "i18nAware": false
+    },
+    {
+      "name": "StepList",
+      "tier": "section",
+      "path": "src/components/sections/StepList.astro",
+      "props": ["title", "lead", "steps"],
       "i18nAware": false
     },
     {
@@ -320,6 +341,11 @@
     {
       "name": "Company",
       "path": "src/pages/company.astro",
+      "locales": ["en"]
+    },
+    {
+      "name": "Partnerships",
+      "path": "src/pages/partnerships.astro",
       "locales": ["en"]
     },
     {

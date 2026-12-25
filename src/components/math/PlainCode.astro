@@ -1,0 +1,12 @@
+---
+/** Inline code keeps its dollar signs: `$HOME` is not math. */
+interface Props {
+  node: { children?: unknown[] };
+}
+
+const text = (Astro.props.node.children ?? [])
+  .map((child) => (child as { text?: string }).text ?? "")
+  .join("");
+---
+
+<code>{text}</code>

@@ -2,6 +2,7 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { PortableText } from "emdash/ui";
 import PortableBlock from "../../components/blog/PortableBlock.astro";
+import { mathComponents } from "../../components/math";
 import { getPostEntry } from "../../lib/cms";
 
 const { slug } = Astro.params as { slug: string };
@@ -13,6 +14,7 @@ const locale = "en";
 
 // Inject matching anchor ids on headings so the table of contents links work.
 const portableComponents = {
+  ...mathComponents,
   block: PortableBlock,
 };
 ---

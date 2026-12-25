@@ -3,7 +3,8 @@
  * A formula drawn as a graph. The server draws the starting curve, so it also
  * shows without scripts; the browser redraws it when a slider moves.
  */
-import { FormulaError } from "./formula";
+import { Math as Equation } from "../../components/math";
+import { FormulaError, formulaToTex, nameToTex } from "./formula";
 import {
   HEIGHT,
   WIDTH,
@@ -50,7 +51,9 @@ const show = (value: number) => String(value).replace("-", "−");
     graph && (
       <interactive-graph data-graph={JSON.stringify(graph)}>
         <p class="graph__formula">
-          y = <code>{graph.formula}</code>
+          <Equation
+            tex={`y = ${formulaToTex(graph.formula, ["x", ...graph.sliders.map(({ name }) => name)])}`}
+          />
         </p>
         <svg
           class="graph__plot"
@@ -106,10 +109,11 @@ const show = (value: number) => String(value).replace("-", "−");
               <div class="graph__slider">
                 <label for={`${id}-${slider.name}`}>
                   {slider.label === slider.name ? (
-                    <code>{slider.name}</code>
+                    <Equation tex={nameToTex(slider.name)} />
                   ) : (
                     <Fragment>
-                      {slider.label} <code>{slider.name}</code>
+                      {slider.label}{" "}
+                      <Equation tex={nameToTex(slider.name)} />
                     </Fragment>
                   )}
                 </label>
@@ -182,7 +186,9 @@ const show = (value: number) => String(value).replace("-", "−");
 
   .graph__formula {
     margin: 0;
-    overflow-wrap: anywhere;
+    overflow: auto hidden;
+    padding-block: var(--space-xs);
+    font-size: 1.125rem;
   }
 
   .graph__plot {

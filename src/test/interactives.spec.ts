@@ -27,6 +27,37 @@ test("sliders redraw the graph and can be reset", async ({ page }) => {
   );
 });
 
+test("math is drawn in sentences and on its own line", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(ARTICLE);
+  const text = page.locator(".thinking-content > p").first();
+  await expect(text.locator("math")).toHaveCount(2);
+  await expect(text).toContainText("Tickets cost $5 or $10.");
+  await expect(text.locator("code")).toHaveText("$HOME$");
+
+  const equation = page.locator(".equation").first();
+  await expect(equation.locator("figcaption math")).toHaveCount(1);
+  // The fonts and styles arrive, and a long equation scrolls in its own box.
+  await expect
+    .poll(() => page.evaluate(() => document.fonts.check("16px KaTeX_Math")))
+    .toBe(true);
+  const { box, inside, page: over } = await equation
+    .locator(".equation__math")
+    .evaluate((element) => ({
+      box: element.clientWidth,
+      inside: element.scrollWidth,
+      page: document.documentElement.scrollWidth - innerWidth,
+    }));
+  expect(inside).toBeGreaterThan(box);
+  expect(over).toBe(0);
+  await expect(page.locator(".equation").nth(1)).toContainText("can't be drawn yet");
+  await expect(page.locator(".graph__formula math").first()).toBeAttached();
+
+  // Other pages don't download any of it.
+  await page.goto("/company");
+  expect(await page.content()).not.toContain("katex.min");
+});
+
 test("an article without a date shows when it was published", async ({ page }) => {
   await page.goto(ARTICLE);
   await expect(page.locator("main")).toContainText(

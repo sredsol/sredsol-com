@@ -52,8 +52,30 @@ function tokenize(source: string): string[] {
   return tokens;
 }
 
-/** `names` are the values the formula may use, such as x and the sliders. */
-export function parseFormula(source: string, names: string[]): Formula {
+/** How each function is written in TeX, around its input. */
+const WRITTEN: Record<string, (inside: string) => string> = {
+  sqrt: (x) => `\\sqrt{${x}}`,
+  abs: (x) => `\\left|${x}\\right|`,
+  floor: (x) => `\\left\\lfloor ${x}\\right\\rfloor`,
+  round: (x) => `\\operatorname{round}\\left(${x}\\right)`,
+  asin: (x) => `\\arcsin\\left(${x}\\right)`,
+  acos: (x) => `\\arccos\\left(${x}\\right)`,
+  atan: (x) => `\\arctan\\left(${x}\\right)`,
+};
+
+interface Part {
+  run: Formula;
+  tex: string;
+  /** The TeX inside its own brackets, for places that need none. */
+  inside?: string;
+  /** Needs brackets before it can be raised to a power. */
+  wide?: boolean;
+}
+
+const brackets = (tex: string) => `\\left(${tex}\\right)`;
+const inner = (part: Part) => part.inside ?? part.tex;
+
+function read(source: string, names: string[]): Part {
   // Deep nesting would overflow the stack.
   if (source.length > 300) throw new FormulaError("The formula is too long.");
   const tokens = tokenize(source);
@@ -63,18 +85,22 @@ export function parseFormula(source: string, names: string[]): Formula {
   const startsValue = (token: string | undefined) =>
     token !== undefined && /^[\d.a-z(]/i.test(token);
 
-  function sum(): Formula {
+  function sum(): Part {
     let left = product();
     while (peek() === "+" || peek() === "-") {
-      const sign = tokens[position++] === "+" ? 1 : -1;
+      const symbol = tokens[position++];
+      const sign = symbol === "+" ? 1 : -1;
       const a = left;
       const b = product();
-      left = (values) => a(values) + sign * b(values);
+      left = {
+        run: (values) => a.run(values) + sign * b.run(values),
+        tex: `${a.tex} ${symbol} ${b.tex.startsWith("-") ? brackets(b.tex) : b.tex}`,
+      };
     }
     return left;
   }
 
-  function product(): Formula {
+  function product(): Part {
     let left = signed();
     // "2x" and "a sin(x)" multiply without a sign.
     while (peek() === "*" || peek() === "/" || startsValue(peek())) {
@@ -82,56 +108,80 @@ export function parseFormula(source: string, names: string[]): Formula {
       if (!startsValue(peek())) position++;
       const a = left;
       const b = signed();
-      left = divide
-        ? (values) => a(values) / b(values)
-        : (values) => a(values) * b(values);
+      if (divide) {
+        left = {
+          run: (values) => a.run(values) / b.run(values),
+          tex: `\\frac{${inner(a)}}{${inner(b)}}`,
+          wide: true,
+        };
+      } else {
+        const right = b.tex.startsWith("-") ? brackets(b.tex) : b.tex;
+        left = {
+          run: (values) => a.run(values) * b.run(values),
+          tex: `${a.tex} ${/^[\d.]/.test(right) ? "\\cdot " : ""}${right}`,
+        };
+      }
     }
     return left;
   }
 
-  function signed(): Formula {
+  function signed(): Part {
     if (peek() === "-") {
       position++;
       const value = signed();
-      return (values) => -value(values);
+      return {
+        run: (values) => -value.run(values),
+        tex: `-${value.tex.startsWith("-") ? brackets(value.tex) : value.tex}`,
+      };
     }
     if (peek() === "+") position++;
     return power();
   }
 
-  function power(): Formula {
+  function power(): Part {
     const base = value();
     if (peek() !== "^") return base;
     position++;
     // Right to left, so 2^3^2 is 2^9, and the exponent may be negative.
     const exponent = signed();
-    return (values) => base(values) ** exponent(values);
+    return {
+      run: (values) => base.run(values) ** exponent.run(values),
+      tex: `{${base.wide ? brackets(base.tex) : base.tex}}^{${inner(exponent)}}`,
+    };
   }
 
-  function bracket(): Formula {
+  function bracket(): Part {
     if (tokens[position++] !== "(") throw new FormulaError("A bracket is missing.");
-    const inside = sum();
+    const { run, tex } = sum();
     if (tokens[position++] !== ")") {
       throw new FormulaError("A closing bracket is missing.");
     }
-    return inside;
+    return { run, tex: brackets(tex), inside: tex };
   }
 
-  function value(): Formula {
+  function value(): Part {
     const token = peek();
     if (token === undefined) throw new FormulaError("The formula stops too early.");
     if (token === "(") return bracket();
     position++;
     if (/^[\d.]/.test(token)) {
       const number = Number(token);
-      return () => number;
+      return { run: () => number, tex: token };
     }
-    if (names.includes(token)) return (values) => values[token];
-    if (Object.hasOwn(CONSTANTS, token)) return () => CONSTANTS[token];
+    if (names.includes(token)) {
+      return { run: (values) => values[token], tex: nameToTex(token) };
+    }
+    if (Object.hasOwn(CONSTANTS, token)) {
+      return { run: () => CONSTANTS[token], tex: token === "pi" ? "\\pi " : token };
+    }
     if (Object.hasOwn(FUNCTIONS, token)) {
-      const run = FUNCTIONS[token];
-      const inside = bracket();
-      return (values) => run(inside(values));
+      const call = FUNCTIONS[token];
+      const { run, tex, inside } = bracket();
+      return {
+        run: (values) => call(run(values)),
+        tex: WRITTEN[token]?.(inside ?? tex) ?? `\\${token}${tex}`,
+        wide: token !== "sqrt" && token !== "abs" && token !== "floor",
+      };
     }
     throw new FormulaError(
       /^[a-z]/i.test(token)
@@ -146,3 +196,15 @@ export function parseFormula(source: string, names: string[]): Formula {
   }
   return formula;
 }
+
+/** One letter is slanted, as in print. A word stays upright. */
+export const nameToTex = (name: string) =>
+  name.length === 1 ? name : `\\mathrm{${name}}`;
+
+/** `names` are the values the formula may use, such as x and the sliders. */
+export const parseFormula = (source: string, names: string[]): Formula =>
+  read(source, names).run;
+
+/** The same formula as TeX, to show it the way people write it. */
+export const formulaToTex = (source: string, names: string[]): string =>
+  read(source, names).tex;

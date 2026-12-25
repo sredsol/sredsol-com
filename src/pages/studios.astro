@@ -3,7 +3,7 @@ import { PortableText } from "emdash/ui";
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { GridBackground } from "../components/ui/layout";
 import { Button } from "../components/ui/form";
-import { WaysOfExploring } from "../components/sections";
+import { Picture, WaysOfExploring } from "../components/sections";
 import AlgebraTiles from "../components/studios/AlgebraTiles.astro";
 import MovingTriangle from "../components/studios/MovingTriangle.astro";
 import ObserverDrawing from "../components/studios/ObserverDrawing.astro";
@@ -56,6 +56,13 @@ const evidence = [
       </div>
       <PossibilitiesDrawing />
     </div>
+    {
+      intro?.data.picture && (
+        <div class="container intro__picture">
+          <Picture image={intro.data.picture} caption={intro.data.caption} first />
+        </div>
+      )
+    }
   </section>
 
   {
@@ -177,6 +184,11 @@ const evidence = [
     display: grid;
     align-items: center;
     gap: var(--space-2xl);
+  }
+
+  .intro__picture {
+    position: relative;
+    margin-top: var(--space-2xl);
   }
 
   .intro__title {

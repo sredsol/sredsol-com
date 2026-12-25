@@ -1,0 +1,118 @@
+---
+/** Numbered steps from the CMS beside a heading that stays in view. */
+import type { PageStep } from "../../lib/cms";
+
+export interface Props {
+  title: string;
+  lead?: string;
+  steps: PageStep[];
+}
+
+const { title, lead, steps } = Astro.props as Props;
+---
+
+{
+  steps.length > 0 && (
+    <section class="flow py-20">
+      <div class="container flow__inner">
+        <header>
+          <h2>{title}</h2>
+          {lead && <p>{lead}</p>}
+        </header>
+        <ol>
+          {steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .flow {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flow h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .flow p {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .flow__inner {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .flow ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .flow li {
+    position: relative;
+    padding: 0 0 var(--space-xl) 4rem;
+    counter-increment: step;
+  }
+
+  .flow li:last-child {
+    padding-bottom: 0;
+  }
+
+  .flow li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.75rem;
+    bottom: 0.25rem;
+    left: 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .flow h3 {
+    margin: 0;
+    padding-top: 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .flow li p {
+    max-width: 40rem;
+  }
+
+  @media (min-width: 60rem) {
+    .flow__inner {
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    .flow header {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

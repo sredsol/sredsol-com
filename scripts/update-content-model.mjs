@@ -70,7 +70,15 @@ const countPage = db
   .pluck();
 const newPages = seed.content.pages.filter(
   ({ slug }) =>
-    ["studios", "learning-os", "for-schools", "technology"].includes(slug) &&
+    [
+      "studios",
+      "learning-os",
+      "for-schools",
+      "technology",
+      "company",
+      "partnerships",
+      "student-work",
+    ].includes(slug) &&
     countPage.get(slug) === 0,
 );
 // The first studios had their own pages. Their entries stay, but the site no

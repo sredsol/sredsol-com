@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import type { Studio } from "../../lib/studios";
 import { StudioEmblem } from "../ui/data-display";
 import { Button } from "../ui/form";
+import Picture from "./Picture.astro";
 
 export interface Props {
   studios: Studio[];
@@ -20,6 +21,8 @@ const {
   class: className,
 } = Astro.props as Props;
 const ways = studios.filter((studio) => studio.verb);
+// With pictures, a Studio without one gets a panel, so the names line up.
+const withPictures = !compact && ways.some((studio) => studio.picture);
 // Keeps sums such as (x + 2) on one line.
 const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
 ---
@@ -45,7 +48,17 @@ const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
         <ul class="ways">
           {ways.map((studio) => (
             <li class="way">
-              <StudioEmblem name={studio.emblem} />
+              {withPictures ? (
+                studio.picture ? (
+                  <Picture image={studio.picture} width={600} class="way__picture" />
+                ) : (
+                  <div class="way__panel">
+                    <StudioEmblem name={studio.emblem} />
+                  </div>
+                )
+              ) : (
+                <StudioEmblem name={studio.emblem} />
+              )}
               <h3 class="way__verb">{studio.verb}</h3>
               <p class="way__name">{studio.title}</p>
               {studio.question && (
@@ -88,6 +101,20 @@ const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
   .way {
     padding-top: var(--space-lg);
     border-top: 1px solid var(--border);
+  }
+
+  .way__picture :global(img),
+  .way__panel {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .way__panel {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
   }
 
   .way__verb {

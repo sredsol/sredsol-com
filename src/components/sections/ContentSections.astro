@@ -1,6 +1,7 @@
 ---
 /** Sections written in the CMS: each main heading is a band, smaller headings sit side by side. */
 import { PortableText } from "emdash/ui";
+import { mathComponents } from "../math";
 import type { PageSection } from "../../lib/cms";
 
 export interface Props {
@@ -16,14 +17,14 @@ const { sections } = Astro.props as Props;
       <div class="container">
         <header class="content-section__head">
           {section.heading && <h2>{section.heading}</h2>}
-          {section.intro.length > 0 && <PortableText value={section.intro} />}
+          {section.intro.length > 0 && <PortableText value={section.intro} components={mathComponents} />}
         </header>
         {section.groups.length > 0 && (
           <div class="content-section__groups">
             {section.groups.map((group) => (
               <div>
                 <h3>{group.heading}</h3>
-                <PortableText value={group.blocks} />
+                <PortableText value={group.blocks} components={mathComponents} />
               </div>
             ))}
           </div>
@@ -84,6 +85,17 @@ const { sections } = Astro.props as Props;
   .content-section__head :global(ul) {
     margin-top: var(--space-lg);
     font-size: 1.0625rem;
+  }
+
+  .content-section :global(p a) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: var(--primary);
+  }
+
+  .content-section :global(p strong) {
+    color: var(--foreground);
   }
 
   .content-section :global(li::marker) {

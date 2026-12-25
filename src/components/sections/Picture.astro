@@ -1,0 +1,59 @@
+---
+/** A picture from the CMS with its caption. Visitors get a copy that fits their screen. */
+import { Image } from "emdash/ui";
+import type { ImageValue } from "emdash";
+import { cn } from "../../lib/cn";
+
+export interface Props {
+  image: ImageValue;
+  caption?: string;
+  /** Width in pixels where it is largest. */
+  width?: number;
+  /** For a picture that shows as soon as the page opens. */
+  first?: boolean;
+  class?: string;
+}
+
+const {
+  image,
+  caption,
+  width = 1200,
+  first = false,
+  class: className,
+} = Astro.props as Props;
+const height =
+  image.width && image.height
+    ? Math.round((width * image.height) / image.width)
+    : undefined;
+---
+
+<figure class={cn("picture", className)}>
+  <Image
+    image={image}
+    alt={image.alt || caption || ""}
+    width={height && width}
+    height={height}
+    priority={first}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .picture {
+    margin: 0;
+  }
+
+  .picture :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  figcaption {
+    margin-top: var(--space-sm);
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+  }
+</style>

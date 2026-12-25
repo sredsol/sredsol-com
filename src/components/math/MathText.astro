@@ -1,0 +1,16 @@
+---
+/** Text in which $…$ is drawn as math. */
+import { splitMath } from "../../lib/math";
+import Math from "./Math.astro";
+
+interface Props {
+  text?: string;
+  /** Given instead when this draws the text of an article. */
+  node?: { text: string };
+}
+
+const { text, node } = Astro.props;
+const parts = splitMath(text ?? node?.text ?? "");
+---
+
+{parts.map((part) => (part.math ? <Math tex={part.text} /> : part.text))}

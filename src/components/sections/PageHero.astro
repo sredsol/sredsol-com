@@ -1,14 +1,18 @@
 ---
+import type { ImageValue } from "emdash";
 import { cn } from "../../lib/cn";
 import { GridBackground } from "../ui/layout";
+import Picture from "./Picture.astro";
 
 export interface Props {
   title: string;
   lead?: string;
+  picture?: ImageValue;
+  caption?: string;
   class?: string;
 }
 
-const { title, lead, class: className } = Astro.props as Props;
+const { title, lead, picture, caption, class: className } = Astro.props as Props;
 const hasDrawing = Astro.slots.has("drawing");
 ---
 
@@ -22,6 +26,13 @@ const hasDrawing = Astro.slots.has("drawing");
     </div>
     <slot name="drawing" />
   </div>
+  {
+    picture && (
+      <div class="container page-hero__picture">
+        <Picture image={picture} caption={caption} first />
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -63,6 +74,11 @@ const hasDrawing = Astro.slots.has("drawing");
 
   .page-hero__actions:empty {
     display: none;
+  }
+
+  .page-hero__picture {
+    position: relative;
+    margin-top: var(--space-2xl);
   }
 
   @media (min-width: 56rem) {

@@ -107,3 +107,31 @@ test.describe("navigation chrome", () => {
     });
   });
 });
+
+test("footer fits phones, tablets and desktops", async ({ page }) => {
+  await page.goto("/company");
+  const footer = page.locator("footer.footer");
+  for (const [width, columns, linkHeight] of [
+    [320, 2, 44],
+    [375, 2, 44],
+    [768, 3, 44],
+    [1280, 4, 32],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    const found = await footer.evaluate((element) => ({
+      columns: getComputedStyle(
+        element.querySelector(".footer__grid")!,
+      ).gridTemplateColumns.split(" ").length,
+      linkHeight: Math.min(
+        ...[...element.querySelectorAll("li a, .footer__legal a")].map(
+          (link) => link.getBoundingClientRect().height,
+        ),
+      ),
+      overflow: element.scrollWidth - element.clientWidth,
+    }));
+    expect(found.columns, `${width}px`).toBe(columns);
+    expect(found.linkHeight, `${width}px`).toBeGreaterThanOrEqual(linkHeight);
+    expect(found.overflow, `${width}px`).toBe(0);
+    await expect(footer.locator(".logo__name")).toBeVisible();
+  }
+});

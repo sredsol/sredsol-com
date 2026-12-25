@@ -231,21 +231,23 @@ const navLinks = mainNav
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-lg);
+    gap: var(--space-xs);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
+
   .header__item > a,
   .header__dropdown > a {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 0.65rem;
+    padding: 0.4rem 0.5rem;
     border-radius: var(--radius-md);
     color: var(--color-text-secondary);
     text-decoration: none;
     font-weight: 600;
+    white-space: nowrap;
     transition:
       color 0.15s ease,
       background-color 0.15s ease;
@@ -386,6 +388,12 @@ const navLinks = mainNav
   }
 
   /* Hide the keyboard hint where horizontal space is tight. */
+  @media (min-width: 80rem) {
+    .header__list {
+      gap: var(--space-lg);
+    }
+  }
+
   @media (max-width: 30rem) {
     .header__kbd {
       display: none;

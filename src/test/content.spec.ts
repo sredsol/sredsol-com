@@ -55,6 +55,8 @@ test("no page has template wording, invented readings or dead links", async ({
     "/learning-os",
     "/for-schools",
     "/technology",
+    "/company",
+    "/partnerships",
     "/programmes/test-programme",
     "/contact",
     "/privacy",
@@ -83,6 +85,48 @@ test("feeds and llms.txt point at the article's only URL", async ({
       "https://sredsol.com/thinking/test-article",
     );
     expect(text, path).not.toContain("/blog");
+  }
+});
+
+test("only partners who agreed to it are named", async ({ page, request }) => {
+  await page.goto("/partnerships");
+  await expect(page.getByRole("link", { name: "Banyan Test School" })).toHaveAttribute(
+    "href",
+    "https://banyan.test/",
+  );
+  await expect(page.getByText("School · Agreement signed")).toBeVisible();
+  for (const path of ["/partnerships", "/search.json?q=test%20school"]) {
+    const text = await (await request.get(path)).text();
+    expect(text, path).not.toContain("Unconfirmed Test School");
+    expect(text, path).not.toContain("Draft Test School");
+  }
+});
+
+test("each kind of partner reaches the right enquiry form", async ({ page }) => {
+  for (const [link, topic] of [
+    ["Request a proposal for your school", "school"],
+    ["Talk to us about research and teacher education", "research"],
+    ["Propose a partnership", "partnership"],
+  ] as const) {
+    await page.goto("/partnerships");
+    await page.locator(".content-section").getByRole("link", { name: link }).click();
+    await expect(page.getByLabel("What is it about?")).toHaveValue(topic);
+  }
+});
+
+test("old article links lead to the blog", async ({ request }) => {
+  for (const [from, to] of [
+    ["/post/mathart-i", "mathart-i/"],
+    ["/post/mathart-i/", "mathart-i/"],
+    ["/post/mathart-i?ref=x", "mathart-i/?ref=x"],
+    ["/post", ""],
+    ["/post//evil.example", "evil.example/"],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(response.headers().location, from).toBe(
+      `https://blog.sredsol.com/${to}`,
+    );
   }
 });
 
@@ -215,6 +259,17 @@ test("a studio added in the CMS appears everywhere it should", async ({
   expect((await request.get("/thinking/test-draft")).status()).toBe(404);
 });
 
+test("a picture shows with its description, and only where one is set", async ({
+  page,
+}) => {
+  await page.goto("/studios");
+  const pictures = page.locator("#ways figure img");
+  await expect(pictures).toHaveCount(1);
+  await expect(pictures).toHaveAttribute("alt", "A tide pole beside a jetty.");
+  await page.goto("/learning-os");
+  await expect(page.locator(".page-hero figure")).toHaveCount(0);
+});
+
 test("no page embeds a Studio or links to one", async ({ request }) => {
   const problems: string[] = [];
   for (const [path, { html }] of await crawl(request)) {
@@ -253,6 +308,7 @@ test("the menu leads to every main page and a proposal", async ({ page }) => {
     "LearningOS",
     "Studios",
     "For Schools",
+    "Partnerships",
     "Research",
     "Company",
   ]);

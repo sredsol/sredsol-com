@@ -27,12 +27,13 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 1. **EmDash CMS**: *What does SREDSOL know?*
    - Manages content intelligence: studios, programmes, research articles, contact and legal pages, media on Cloudflare R2, and SQLite database storage.
    - Collections and fields are defined in `seed/seed.json`. `scripts/update-content-model.mjs` adds new ones to existing databases at container start, so new fields need nothing else; renames and removals need their own migration.
-   - Never hardcode studio or programme lists. Read them through `src/lib/studios.ts` and `src/lib/programmes.ts`.
+   - Never hardcode studio, programme or partner lists. Read them through `src/lib/studios.ts`, `src/lib/programmes.ts` and `src/lib/partners.ts`. A partner is shown only when its permission box is ticked; never weaken that.
+   - Pictures come from the CMS through `src/components/sections/Picture.astro` and stay hidden while empty. Never use stock or AI pictures, names, or student work without consent.
 2. **Astro**: *How does SREDSOL present it?*
    - Server-rendered output (`@astrojs/node` in Docker/Dokploy) with zero-JS baseline for public content.
    - Enforces design tokens, semantic HTML, WCAG AA accessibility, i18n routing, and site search (`/search.json`, over CMS articles, studios and pages).
 3. **Interactives**: *How do visitors experience it?*
-   - `src/plugins/interactives/` is an EmDash plugin with three blocks for articles: graph with sliders, question, and interactive page. Add a new kind of interactive there, in `index.ts` (the editor's form) and `components.ts` (how it is drawn).
+   - `src/plugins/interactives/` is an EmDash plugin with four blocks for articles: equation, graph with sliders, question, and interactive page. Add a new kind of interactive there, in `index.ts` (the editor's form) and `components.ts` (how it is drawn).
    - Powers lightweight, purposeful interactive canvas scenes in designated spots (Hero node field).
 
 ---
@@ -42,7 +43,7 @@ Components (src/components/ui/**) → Sections (src/components/sections/**) → 
 - `system/globals/` — Canonical design knowledge (colors, typography, spacing, interaction, imagery, effects, responsiveness, accessibility, components, patterns).
 - `devdocs/summary.md` & `devdocs/idea.md` — Detailed transformation blueprint and architectural strategy.
 - `src/config/site.config.ts` — Single source of truth for SREDSOL site metadata and branding tokens.
-- `src/config/nav.config.ts` — Navigation structure: `LearningOS` · `Studios` · `For Schools` · `Research` · `Company` · `[ Request a proposal ]`.
+- `src/config/nav.config.ts` — Navigation structure: `LearningOS` · `Studios` · `For Schools` · `Partnerships` · `Research` · `Company` · `[ Request a proposal ]`.
 - `src/registry.json` — Machine-readable catalog of components, sections, and pages.
 
 ---

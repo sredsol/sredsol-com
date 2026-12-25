@@ -1,4 +1,6 @@
 ---
+import { MathText } from "../../components/math";
+
 /** The frame that every interactive block shares. */
 interface Props {
   title?: string;
@@ -20,7 +22,7 @@ const { title, prompt, simulation } = Astro.props;
       </div>
     )
   }
-  {prompt && <p class="interactive__prompt">{prompt}</p>}
+  {prompt && <p class="interactive__prompt"><MathText text={prompt} /></p>}
   <slot />
 </section>
 

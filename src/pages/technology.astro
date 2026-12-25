@@ -11,7 +11,7 @@ import { getPage, toSections } from "../lib/cms";
 
 const page = await getPage("technology");
 if (!page) return Astro.rewrite("/404");
-const { title, description, hero } = page.data;
+const { title, description, hero, picture, caption } = page.data;
 ---
 
 <MarketingLayout
@@ -20,7 +20,12 @@ const { title, description, hero } = page.data;
   locale="en"
   path="/technology"
 >
-  <PageHero title={hero?.title ?? title} lead={hero?.subtitle}>
+  <PageHero
+    title={hero?.title ?? title}
+    lead={hero?.subtitle}
+    picture={picture}
+    caption={caption}
+  >
     <CampusDrawing slot="drawing" />
   </PageHero>
   <ContentSections sections={toSections(page.content)} />

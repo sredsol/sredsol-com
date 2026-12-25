@@ -16,7 +16,7 @@ const [page, { programmes }] = await Promise.all([
   loadProgrammes(),
 ]);
 if (!page) return Astro.rewrite("/404");
-const { title, description, hero, steps, questions } = page.data;
+const { title, description, hero, steps, questions, picture, caption } = page.data;
 // What a school gets comes first, then how it is installed, then the details.
 const sections = toSections(page.content);
 ---
@@ -27,7 +27,12 @@ const sections = toSections(page.content);
   locale="en"
   path="/for-schools"
 >
-  <PageHero title={hero?.title ?? title} lead={hero?.subtitle}>
+  <PageHero
+    title={hero?.title ?? title}
+    lead={hero?.subtitle}
+    picture={picture}
+    caption={caption}
+  >
     <Button variant="primary" size="lg" href="/contact?about=school#enquiry">
       Request a proposal
     </Button>

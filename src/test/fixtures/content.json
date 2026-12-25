@@ -52,6 +52,46 @@
           "author": "Test Author",
           "content": [
             {
+              "_type": "block",
+              "_key": "m0",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Why $T$ changes"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "m1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A swing of length $L$ has the period $T = 2\\pi\\sqrt{L/g}$. Tickets cost $5 or $10. "
+                },
+                {
+                  "_type": "span",
+                  "text": "$HOME$",
+                  "marks": [
+                    "code"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "equation",
+              "_key": "m2",
+              "tex": "\\int_0^{\\pi} \\sin x \\, dx = \\left[-\\cos x\\right]_0^{\\pi} = 2 \\qquad \\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6} \\qquad \\ce{2H2 + O2 -> 2H2O}",
+              "caption": "The area under one arch, where $0 \\le x \\le \\pi$"
+            },
+            {
+              "_type": "equation",
+              "_key": "m3",
+              "tex": "\\frac{1}{2"
+            },
+            {
               "_type": "interactiveGraph",
               "_key": "graph1",
               "title": "Waves",
@@ -189,7 +229,17 @@
           "question": "How high is the brackwater?",
           "action": "Reads a level that exists only in the browser tests.",
           "student_work": "Tide tables made in the browser tests.",
-          "order": 90
+          "order": 90,
+          "picture": {
+            "id": "test-picture",
+            "provider": "local",
+            "alt": "A tide pole beside a jetty.",
+            "width": 1200,
+            "height": 900,
+            "meta": {
+              "storageKey": "test-picture.png"
+            }
+          }
         }
       },
       {
@@ -200,6 +250,41 @@
           "title": "Hidden Draft Studio",
           "verb": "Hide",
           "order": 91
+        }
+      }
+    ],
+    "partners": [
+      {
+        "id": "test-partner",
+        "slug": "test-partner",
+        "status": "published",
+        "data": {
+          "title": "Banyan Test School",
+          "permission": true,
+          "kind": "School",
+          "stage": "Agreement signed",
+          "summary": "A partner that exists only in the browser tests.",
+          "website": "https://banyan.test/"
+        }
+      },
+      {
+        "id": "test-partner-unconfirmed",
+        "slug": "test-partner-unconfirmed",
+        "status": "published",
+        "data": {
+          "title": "Unconfirmed Test School",
+          "permission": false,
+          "kind": "School"
+        }
+      },
+      {
+        "id": "test-partner-draft",
+        "slug": "test-partner-draft",
+        "status": "draft",
+        "data": {
+          "title": "Draft Test School",
+          "permission": true,
+          "kind": "School"
         }
       }
     ]

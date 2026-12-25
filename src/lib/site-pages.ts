@@ -40,7 +40,14 @@ export const sitePages: SitePage[] = [
   {
     path: "/company",
     title: "Company",
-    description: "SREDSOL's philosophy, principles and mission.",
+    description:
+      "What SREDSOL believes about learning, what it builds and how to work with it.",
+  },
+  {
+    path: "/partnerships",
+    title: "Partnerships",
+    description:
+      "How schools, teacher educators, and technology and content partners can work with SREDSOL.",
   },
   {
     path: "/contact",

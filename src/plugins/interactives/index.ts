@@ -3,6 +3,7 @@ import { definePlugin } from "emdash";
 /**
  * Interactive blocks that editors add to an article from the "/" menu.
  *
+ * - Equation: TeX, drawn as math.
  * - Graph with sliders: a formula the reader can change.
  * - Question: choose an answer, check it, read why.
  * - Interactive page: a complete HTML page, run in a sandbox.
@@ -15,9 +16,30 @@ export function createPlugin() {
     id: "interactives",
     version: "1.0.0",
     displayName: "Interactives",
-    description: "Graphs, questions and interactive pages for articles.",
+    description: "Equations, graphs, questions and interactive pages for articles.",
     admin: {
       portableTextBlocks: [
+        {
+          type: "equation",
+          label: "Equation",
+          description: "Math or chemistry on its own line",
+          category: "Interactives",
+          fields: [
+            {
+              type: "text_input",
+              action_id: "tex",
+              label: "Equation, in TeX",
+              placeholder: "T = 2\\pi\\sqrt{\\frac{L}{g}}",
+              multiline: true,
+            },
+            {
+              type: "text_input",
+              action_id: "caption",
+              label: "Caption (optional)",
+              placeholder: "The period of a small swing",
+            },
+          ],
+        },
         {
           type: "interactiveGraph",
           label: "Graph with sliders",

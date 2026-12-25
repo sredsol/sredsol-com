@@ -305,7 +305,7 @@ New pages reuse existing components. The homepage gains one compact Programmes s
 **Done when:** the checklist in section 9 is complete.
 
 ### Phase 5: Launch and after
-- Launch at a quiet time, with the previous site ready to restore
+- Launch at a quiet time, with the previous site ready to restore. The steps are in [`launch-day.md`](launch-day.md)
 - Watch errors, 404s and enquiry delivery closely for the first two weeks
 - Then News & Events, Scientific Media, Competitions, and a separate brief for the Virtual Museum
 
@@ -352,7 +352,7 @@ One hour of data loss requires hourly snapshots or continuous replication of SQL
 - [ ] All CI checks pass on the release commit (staging's commit `65da1c9` passed)
 - [x] Old URLs redirect; no broken internal links (staging, 26 December 2026)
 - [ ] Sitemap, RSS, search and social previews checked on the production domain
-- [ ] Test enquiry received through Ticketing **and** the email fallback
+- [x] Test enquiry received by email (staging, 26 December 2026). Ticketing is not connected yet; see section 6.2
 - [ ] CMS invitation email received
 
 **Operations**

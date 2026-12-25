@@ -24,6 +24,7 @@ export const mainNav: NavItem[] = [
   { href: "/learning-os", labelKey: "nav.learningOs" },
   { href: "/studios", labelKey: "nav.studios" },
   { href: "/for-schools", labelKey: "nav.forSchools" },
+  { href: "/partnerships", labelKey: "nav.partnerships" },
   { href: "/research", labelKey: "nav.research" },
   { href: "/company", labelKey: "nav.company" },
 ] as const;
@@ -46,6 +47,7 @@ export const footerNav = {
   /** Company links */
   company: [
     { href: "/company", labelKey: "footer.about" },
+    { href: "/partnerships", labelKey: "footer.partnerships" },
     { href: "/research", labelKey: "nav.research" },
     { href: "/contact", labelKey: "footer.contact" },
   ] as const,

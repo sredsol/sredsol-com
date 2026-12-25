@@ -11,9 +11,10 @@ Sign in at `/_emdash/admin`. Changes to published entries go live as soon as you
 | **Studios** | The ways of exploring on `/studios` and the home page |
 | **Programmes** | The list on `/for-schools`, each programme's page and the contact form. The list is hidden until the first one is published |
 | **Posts** | `/research`, each article at `/thinking/…`, the home page |
-| **Pages** | LearningOS, For Schools, Technology, the introduction on `/studios`, Contact, Privacy, Terms, and "About SREDSOL" on the Company page |
+| **Partners** | The list on `/partnerships`. It is hidden until one partner has given permission |
+| **Pages** | LearningOS and its part "What a student submits" (`student-work`), For Schools, Technology, Company, Partnerships, the introduction on `/studios`, Contact, Privacy and Terms |
 
-The home page, the menu, the drawings, the rest of the Studios and Company pages, and a few section titles are still in code. Ask a developer to change those.
+The home page, the menu, the drawings, the rest of the Studios page, and a few section titles are still in code. Ask a developer to change those.
 
 ## Who can do what
 
@@ -33,6 +34,15 @@ Don't give writers the **Author** role: authors can publish their own work witho
 4. No student, teacher or client can be identified unless their consent is recorded. For anyone under 18, a guardian must consent.
 5. Then an Editor publishes. Review published entries once a year.
 
+## Add pictures
+
+- **Pages** have a **Picture at the top** and a caption. It works on LearningOS, Studios, For Schools, Technology, Partnerships and Company, and stays hidden while it is empty.
+- **Studios** have a **Picture** for their card on `/studios`. A Studio without one shows its emblem.
+- Upload the large original. Visitors get a smaller copy that fits their screen.
+- Fill in the **alt text**: say what the picture shows, for people who can't see it.
+- Use a demo account for screenshots. Check that no name, school, message or real reading about a person is visible.
+- Student work needs consent, even without a name. For anyone under 18, a guardian must consent.
+
 ## Change the Studios page
 
 The page shares how students explore. It does not open a Studio or list features.
@@ -45,13 +55,15 @@ The page shares how students explore. It does not open a Studio or list features
 
 **Old studios (not shown)** holds the entries from the first version of the site. The site no longer uses them.
 
-## Change LearningOS, For Schools or Technology
+## Change LearningOS, For Schools, Technology, Company or Partnerships
 
 Open **Pages** and choose the entry.
 
 - In **Content**, each *Heading 2* starts a new band across the page. Each *Heading 3* below it becomes a column. Bulleted lists work too.
 - **Steps** are the seven steps on LearningOS, and the installation phases on For Schools. **What the school does** shows only on For Schools.
 - **Common questions** show on For Schools.
+- On Partnerships, **Steps** are "How a partnership begins". The first *Heading 2* section comes before the partners and the steps. The rest come after.
+- `student-work` is the part "What a student submits" on LearningOS. Say "where the Studio records them" about steps: not every Studio does.
 - On For Schools, the first two *Heading 2* sections come before the installation phases. The rest come after.
 
 Keep to what a school's agreement can support: no prices, response times, guarantees or results, and no school's name without written permission.
@@ -62,13 +74,40 @@ Open **Programmes** and fill in **Name**, **Summary**, **Who it is for** (it fol
 
 Three drafts come with the site: Professional Support, Teacher Development and School Solutions. They are suggestions. Check that each describes what SREDSOL really offers before you publish it.
 
-## Add "About SREDSOL"
+## Add a partner
 
-Open **Pages** and create a page with the slug `company`. Its title and content appear on the Company page, above the principles. Use it for the company's history, people and place.
+Name a partner only after they agree **in writing**. Then open **Partners** and fill in:
+
+- **Name**, **Kind of partner** and **Stage**.
+- **One factual sentence**, such as "Pilot planned for 2027". No results, praise or promises.
+- **Logo**, if they sent one for this use, and their **Website** with `https://`.
+- **We have written permission…**: tick it once you have the message or letter, and keep that on file.
+
+Publish it and check `/partnerships`. Without the tick, a published partner stays hidden. If a partner withdraws, untick the box and publish: the name disappears at once.
 
 ## Add an article
 
 Open **Posts**. Choose a **Type**; visitors can filter `/research` by it. Then set **Publish date** and **Author**, and add a **Description**; search engines and social networks show it. **Tags** is a list in this form: `["LEARNING", "OBSERVATION"]`. **Cover image** and **PDF download** are optional; without a cover image, the site draws one.
+
+## Write math
+
+**In a sentence:** put dollar signs around it. `a period $T = 2\pi\sqrt{L/g}$` is drawn as math. It works in articles, in page sections, and in the questions, answers and prompts of interactives.
+
+**On its own line:** type `/` and choose **Equation**. Long equations scroll sideways on phones.
+
+| To write | Type |
+|---|---|
+| A fraction | `\frac{a}{b}` |
+| Powers and small numbers below | `x^2`, `v_0`, `x^{10}` |
+| A root | `\sqrt{x}` |
+| Greek letters | `\pi`, `\theta`, `\Delta` |
+| Words and units | `9.8\ \text{m/s}^2` |
+| Chemistry | `\ce{2H2 + O2 -> 2H2O}` |
+
+- Don't put a space just inside the dollar signs: `$x$`, not `$ x $`.
+- Prices such as "$5 or $10" stay as they are. If a price is ever drawn as math, type `\$`.
+- Titles and descriptions are plain text, so write "x²" there.
+- If an equation has a mistake, its code is shown instead. **Preview** the article before you publish.
 
 ## Add an interactive to an article
 
@@ -98,7 +137,7 @@ Paste a complete HTML page, or part of one, with its own styles and scripts. Rea
 - Set the height so that the whole interactive fits, and check it on a phone.
 - If it shows readings that aren't from a real instrument, turn on the **SIMULATION** label.
 - Only paste code you trust and are allowed to publish.
-- It works in **Posts** only. The other two blocks also work in Pages and Programmes.
+- It works in **Posts** only. The other blocks also work in Pages and Programmes.
 
 Don't use EmDash's own **HTML** block for interactives: it removes scripts.
 

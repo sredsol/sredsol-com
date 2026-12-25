@@ -1,0 +1,68 @@
+---
+/** An equation on its own line. A long one scrolls inside its own box. */
+import { Math, MathText } from "../../components/math";
+import { renderMath } from "../../lib/math";
+
+interface Props {
+  node: Record<string, unknown>;
+}
+
+const { node } = Astro.props;
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+const tex = text(node.tex).replace(/^\$\$?|\$\$?$/g, "");
+const caption = text(node.caption);
+const ready = renderMath(tex, true) !== null;
+---
+
+<figure class="equation">
+  {
+    ready ? (
+      <div class="equation__math" role="group" aria-label={caption || "Equation"} tabindex="0">
+        <Math tex={tex} display />
+      </div>
+    ) : (
+      <p>
+        This equation can't be drawn yet. Check its brackets and commands.{" "}
+        {tex && <code>{tex}</code>}
+      </p>
+    )
+  }
+  {
+    caption && (
+      <figcaption>
+        <MathText text={caption} />
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .equation {
+    margin-block: var(--space-lg);
+    text-align: center;
+  }
+
+  .equation__math {
+    overflow: auto hidden;
+    padding-block: var(--space-xs);
+    font-size: 1.125em;
+  }
+
+  .equation__math:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .equation__math :global(.katex-display) {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: var(--space-xs);
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+  }
+</style>

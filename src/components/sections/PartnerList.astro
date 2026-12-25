@@ -1,0 +1,101 @@
+---
+/** Partners who agreed in writing to be named. Hidden while there are none. */
+import { Image } from "emdash/ui";
+import type { Partner } from "../../lib/partners";
+
+export interface Props {
+  partners: Partner[];
+}
+
+const { partners } = Astro.props as Props;
+---
+
+{
+  partners.length > 0 && (
+    <section class="partners py-20">
+      <div class="container">
+        <h2>Who we work with</h2>
+        <ul>
+          {partners.map(({ name, kind, stage, summary, logo, website }) => (
+            <li>
+              {logo && (
+                <div class="partners__logo">
+                  <Image image={logo} alt="" />
+                </div>
+              )}
+              <h3>{website ? <a href={website}>{name}</a> : name}</h3>
+              {(kind || stage) && (
+                <p class="partners__about">
+                  {[kind, stage].filter(Boolean).join(" · ")}
+                </p>
+              )}
+              {summary && <p>{summary}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .partners {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .partners h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .partners ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-xl) var(--space-2xl);
+    margin: var(--space-2xl) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Logos are drawn for white paper, so they keep it in dark mode. */
+  .partners__logo {
+    display: grid;
+    place-items: center;
+    height: 7rem;
+    margin-bottom: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: white;
+  }
+
+  .partners__logo :global(img) {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 5rem;
+    object-fit: contain;
+  }
+
+  .partners h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .partners h3 a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .partners p {
+    margin: var(--space-xs) 0 0;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .partners .partners__about {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+</style>

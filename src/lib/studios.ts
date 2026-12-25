@@ -1,6 +1,6 @@
 /** LearningOS Studios as ways of exploring, from the CMS collection "studios". */
-import { getEmDashCollection } from "emdash";
-import { asString, type RawEntry } from "./cms";
+import { getEmDashCollection, type ImageValue } from "emdash";
+import { asImage, asString, type RawEntry } from "./cms";
 
 export interface Studio {
   slug: string;
@@ -10,6 +10,7 @@ export interface Studio {
   question: string;
   action: string;
   emblem: string;
+  picture?: ImageValue;
   /** Themes from school pilots; empty for most studios. */
   studentWork: string;
   credits: string;
@@ -25,6 +26,7 @@ function adaptStudio(entry: RawEntry): Studio {
     question: asString(d.question),
     action: asString(d.action),
     emblem: asString(d.emblem),
+    picture: asImage(d.picture),
     studentWork: asString(d.student_work),
     credits: asString(d.credits),
     order: typeof d.order === "number" ? d.order : Number.MAX_SAFE_INTEGER,

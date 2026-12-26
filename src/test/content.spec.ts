@@ -266,6 +266,8 @@ test("a picture shows with its description, and only where one is set", async ({
   const pictures = page.locator("#ways figure img");
   await expect(pictures).toHaveCount(1);
   await expect(pictures).toHaveAttribute("alt", "A tide pole beside a jetty.");
+  // Our own drawing stands in for a picture on the Math card.
+  await expect(page.locator("#ways .way__panel .tiles")).toHaveCount(1);
   await page.goto("/learning-os");
   await expect(page.locator(".page-hero figure")).toHaveCount(0);
 });

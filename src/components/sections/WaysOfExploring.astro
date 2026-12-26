@@ -1,6 +1,7 @@
 ---
 import { cn } from "../../lib/cn";
 import type { Studio } from "../../lib/studios";
+import AlgebraTiles from "../studios/AlgebraTiles.astro";
 import { StudioEmblem } from "../ui/data-display";
 import { Button } from "../ui/form";
 import Picture from "./Picture.astro";
@@ -53,7 +54,11 @@ const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
                   <Picture image={studio.picture} width={600} class="way__picture" />
                 ) : (
                   <div class="way__panel">
-                    <StudioEmblem name={studio.emblem} />
+                    {studio.emblem === "Math" ? (
+                      <AlgebraTiles />
+                    ) : (
+                      <StudioEmblem name={studio.emblem} />
+                    )}
                   </div>
                 )
               ) : (
@@ -113,6 +118,7 @@ const keepSums = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
     display: grid;
     place-items: center;
     border: 1px solid var(--border);
+    padding: var(--space-md);
     border-radius: var(--radius-lg);
     background: var(--card);
   }

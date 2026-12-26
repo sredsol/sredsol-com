@@ -130,7 +130,7 @@ export const siteConfig: SiteConfig = {
       border: "#e5e5e5",
       ring: "#171717",
     },
-    favicon: "/favicon.svg",
+    favicon: "/icon.svg",
   },
 
   /* i18n configuration (matches i18n.config.ts) */

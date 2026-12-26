@@ -37,7 +37,7 @@ Don't give writers the **Author** role: authors can publish their own work witho
 ## Add pictures
 
 - **Pages** have a **Picture at the top** and a caption. It works on LearningOS, Studios, For Schools, Technology, Partnerships and Company, and stays hidden while it is empty.
-- **Studios** have a **Picture** for their card on `/studios`. A Studio without one shows its emblem.
+- **Studios** have a **Picture** for their card on `/studios`. A Studio without one shows its emblem, and the Math Studio shows our algebra tiles drawing.
 - Upload the large original. Visitors get a smaller copy that fits their screen.
 - Fill in the **alt text**: say what the picture shows, for people who can't see it.
 - Use a demo account for screenshots. Check that no name, school, message or real reading about a person is visible.

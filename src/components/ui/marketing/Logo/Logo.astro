@@ -10,10 +10,10 @@ const { href = "/" } = Astro.props as Props;
 
 <a href={href} class="ui-logo" aria-label={siteConfig.name}>
   <img
-    src="/logo.svg"
+    src={siteConfig.branding.favicon}
     alt=""
-    width="32"
-    height="32"
+    width="26"
+    height="36"
     class="ui-logo__img"
     loading="eager"
     decoding="async"
@@ -30,10 +30,8 @@ const { href = "/" } = Astro.props as Props;
   }
 
   .ui-logo__img {
-    width: 2rem;
-    height: 2rem;
-    object-fit: contain;
-    border-radius: var(--radius-sm);
+    width: auto;
+    height: 2.25rem;
   }
 </style>
 

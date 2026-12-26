@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img"><title>SREDSOL Private Limited</title><defs><linearGradient id="sky" x1="18%" y1="18%" x2="78%" y2="83%"><stop offset="0%" stop-color="#032753"/><stop offset="31%" stop-color="#07588c"/><stop offset="54%" stop-color="#087f91"/><stop offset="80%" stop-color="#60a83c"/><stop offset="100%" stop-color="#9bc94b"/></linearGradient><linearGradient id="crest" x1="0%" y1="60%" x2="98%" y2="20%"><stop offset="0%" stop-color="#07588c"/><stop offset="40%" stop-color="#168fbd"/><stop offset="78%" stop-color="#42b9c8"/><stop offset="100%" stop-color="#8acbd0"/></linearGradient><linearGradient id="fold" x1="14%" y1="45%" x2="90%" y2="23%"><stop offset="0%" stop-color="#40b8cb"/><stop offset="43%" stop-color="#1479b4"/><stop offset="100%" stop-color="#08477d"/></linearGradient><linearGradient id="green" x1="66%" y1="17%" x2="40%" y2="100%"><stop offset="0%" stop-color="#075b35"/><stop offset="34%" stop-color="#168044"/><stop offset="68%" stop-color="#57a63a"/><stop offset="100%" stop-color="#93c344"/></linearGradient><linearGradient id="leaf" x1="50%" y1="14%" x2="38%" y2="86%"><stop offset="0%" stop-color="#a8ce49"/><stop offset="45%" stop-color="#65a83b"/><stop offset="100%" stop-color="#197640"/></linearGradient><linearGradient id="gold" x1="5%" y1="26%" x2="95%" y2="67%"><stop offset="0%" stop-color="#ffe083"/><stop offset="45%" stop-color="#efb629"/><stop offset="100%" stop-color="#df9519"/></linearGradient></defs><g id="brand-symbol" transform="translate(-130 -25) scale(.55)"><g xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="symbol" inkscape:groupmode="layer" inkscape:label="Symbol">
+<path id="lower-ribbon" fill="url(#green)" d="M506 443C774 524 744 762 490 754Q434 750 411 765C586 861 834 750 818 594Q805 429 506 443Z"/>
+<g id="sprout"><path fill="url(#leaf)" d="M382 793C344 694 437 619 535 611Q654 599 675 565C687 655 609 741 483 739Q395 734 382 793Z"/>
+<path fill="#004e12" opacity=".48" d="M382 793Q401 698 550 658Q414 709 395 764Z"/>
+<path fill="#edff91" d="M397 745Q446 683 550 658Q443 691 397 745"/></g>
+<path id="sky-ribbon" fill="url(#sky)" d="M734 177C563 131 401 228 395 333C391 418 509 451 574 466C712 497 827 526 813 659C858 518 766 438 640 392C456 334 502 224 734 177Z"/>
+<path fill="none" stroke="#ffffb0" stroke-width="3" d="M536 457C683 491 831 512 813 659"/>
+<path fill="url(#crest)" d="M395 337C400 229 567 128 734 177C588 175 424 246 395 337"/>
+<path fill="none" stroke="#80faff" stroke-width="2.5" d="M448 265Q548 180 724 177"/>
+<path id="blue-turn" fill="url(#fold)" d="M660 196C522 248 471 340 640 390C763 426 839 500 823 617C818 520 767 477 655 435C475 370 486 258 660 196"/>
+<path fill="none" stroke="#68fbff" stroke-width="3" d="M535 272C493 361 587 411 655 435" opacity=".76"/>
+<path id="guiding-star" fill="url(#gold)" stroke="#ed8e00" stroke-width="2" stroke-linejoin="round" d="M770 98C779 157 786 168 844 180C787 189 779 197 768 249C759 197 750 189 700 179C752 167 760 156 770 98Z"/>
+</g><g xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="science-research-education" inkscape:groupmode="layer" inkscape:label="Science, research and education" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1">
+<g id="science-atom" transform="translate(456 337) rotate(-12) scale(1.15)" stroke="#c5e9f5"><ellipse rx="24" ry="9"/><ellipse rx="24" ry="9" transform="rotate(60)"/><ellipse rx="24" ry="9" transform="rotate(120)"/><circle r="3" fill="#c5e9f5" stroke="none"/></g>
+<g id="research-flask" transform="translate(538 405) rotate(10) scale(1.02)" stroke="#c5e9f5"><path d="M-7-19H7M-5-19V-4L-19 17Q-21 21-16 21H16Q21 21 19 17L5-4V-19M-13 9Q-5 5 2 9T13 9"/><circle cx="-4" cy="14" r="1.5" fill="#c5e9f5" stroke="none"/></g>
+<g id="education-book" transform="translate(766 604) rotate(12) scale(.84)" stroke="#e0f4c8"><path d="M0-13Q-13-22-27-16V14Q-13 8 0 17Q13 8 27 14V-16Q13-22 0-13V17M-21-8Q-12-10-5-5M-21 0Q-12-2-5 3M5-5Q12-10 21-8M5 3Q12-2 21 0"/></g>
+<g id="exploration-rocket" transform="translate(740 686) rotate(30) scale(1.05)" stroke="#e0f4c8"><path d="M0-25C-9-17-12-5-8 9L8 9C12-5 9-17 0-25Z M-8 0L-17 13L-8 10M8 0L17 13L8 10M-5 14L0 24L5 14"/><circle cy="-9" r="4"/></g>
+</g></g><g id="wordmark" fill="none" stroke="#032753" stroke-linecap="round" stroke-linejoin="round" stroke-width="36" transform="translate(300 -460) scale(.76)">
+<path id="S" d="M205 862H134C86 862 86 924 134 924H171C219 924 219 988 171 988H98"/>
+<path id="R" d="M256 988V862H319C373 862 373 941 319 941H256M307 941L357 988"/>
+<path id="E" d="M518 862H446Q406 862 406 902V948Q406 988 446 988H518M406 925H503"/>
+<path id="D" d="M562 862H612C697 862 697 988 612 988H562Z"/>
+<path id="second-S" stroke="#378c00" transform="translate(618 0)" d="M205 862H134C86 862 86 924 134 924H171C219 924 219 988 171 988H98"/>
+<circle id="O" stroke="#378c00" cx="928" cy="926" r="64"/>
+<path stroke="#007c85" stroke-width="11" d="M928 927H1015"/><circle fill="#007c85" stroke="none" cx="928" cy="927" r="22"/>
+<path id="L" stroke="#378c00" d="M1046 862V952Q1046 988 1082 988H1155"/></g>
+<text x="770" y="350" fill="#42484e" font-family="Arial, sans-serif" font-size="32" letter-spacing="9" text-anchor="middle" font-weight="600">PRIVATE LIMITED</text></svg>

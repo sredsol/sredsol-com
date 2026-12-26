@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Computational systems, interactive instruments, and intelligent tools for learning, observation, and creation.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN CONTENT-LICENSE.md",
   "packageManager": "pnpm@10.34.5",
   "type": "module",
   "engines": {

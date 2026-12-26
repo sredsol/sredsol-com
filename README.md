@@ -149,4 +149,4 @@ Detailed deployment instructions are in [`SETUP.md`](SETUP.md).
 
 ## 📄 License
 
-[MIT](LICENSE) © SREDSOL
+The code is under the [MIT licence](LICENSE). The SREDSOL name, logo, text, pictures and other content are not: © SREDSOL, all rights reserved. See [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).

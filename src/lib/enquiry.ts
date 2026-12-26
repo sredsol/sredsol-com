@@ -15,6 +15,7 @@ export const TOPICS: Topic[] = [
   { value: "partnership", label: "Partnership" },
   { value: "research", label: "Research" },
   { value: "studios", label: "Studios and tools" },
+  { value: "upcoming", label: "Upcoming services" },
 ];
 
 export const LIMITS = {

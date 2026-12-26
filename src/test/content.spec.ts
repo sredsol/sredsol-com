@@ -322,6 +322,17 @@ test("the menu leads to every main page and a proposal", async ({ page }) => {
   await expect(page.getByLabel("What is it about?")).toHaveValue("school");
 });
 
+test("planned services are marked as upcoming and lead to the form", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const upcoming = page.locator("#upcoming");
+  await expect(upcoming.getByRole("heading", { level: 3 })).toHaveCount(3);
+  await expect(upcoming).toContainText("None is open yet");
+  await upcoming.getByRole("link", { name: "Tell us you're interested" }).click();
+  await expect(page.getByLabel("What is it about?")).toHaveValue("upcoming");
+});
+
 test("LearningOS shows the seven steps in order", async ({ page }) => {
   await page.goto("/learning-os");
   await expect(page.locator(".flow li h3")).toHaveText([

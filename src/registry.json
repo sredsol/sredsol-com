@@ -290,6 +290,13 @@
       "i18nAware": false
     },
     {
+      "name": "Upcoming",
+      "tier": "section",
+      "path": "src/components/sections/Upcoming.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
       "name": "ThinkingDigest",
       "tier": "section",
       "path": "src/components/sections/ThinkingDigest.astro",

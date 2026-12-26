@@ -1,0 +1,76 @@
+---
+/** Services that are planned but not open yet, from the CMS page "upcoming". Hidden without it. */
+import { PortableText } from "emdash/ui";
+import { getPage, toSections } from "../../lib/cms";
+import { Card } from "../ui/data-display";
+import { Button } from "../ui/form";
+
+// The rest of the page must still show when this part can't be read.
+const page = await getPage("upcoming").catch(() => null);
+const text = page && toSections(page.content)[0];
+---
+
+{
+  page && text && (
+    <section class="upcoming py-20" id="upcoming">
+      <div class="container">
+        <header>
+          <h2>{page.data.title}</h2>
+          <PortableText value={text.intro} />
+        </header>
+        <ul>
+          {text.groups.map((group) => (
+            <li>
+              <Card class="upcoming__card">
+                <h3>{group.heading}</h3>
+                <PortableText value={group.blocks} />
+              </Card>
+            </li>
+          ))}
+        </ul>
+        <Button variant="secondary" size="lg" href="/contact?about=upcoming#enquiry">
+          Tell us you're interested
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .upcoming {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .upcoming header {
+    max-width: 44rem;
+  }
+
+  .upcoming h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .upcoming h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .upcoming :global(p) {
+    margin: var(--space-sm) 0 0;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .upcoming ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-xl);
+    margin: var(--space-2xl) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .upcoming :global(.upcoming__card) {
+    height: 100%;
+  }
+</style>

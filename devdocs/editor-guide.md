@@ -12,7 +12,7 @@ Sign in at `/_emdash/admin`. Changes to published entries go live as soon as you
 | **Programmes** | Our services: the **Services** list on LearningOS, For Schools and Partnerships, each service's page and the contact form. The list is hidden until the first one is published |
 | **Posts** | `/research`, each article at `/thinking/…`, the home page |
 | **Partners** | The list on `/partnerships`. It is hidden until one partner has given permission |
-| **Pages** | LearningOS and its part "What a student submits" (`student-work`), For Schools, Technology, Company, Partnerships, the introduction on `/studios`, Contact, Privacy and Terms |
+| **Pages** | LearningOS and its part "What a student submits" (`student-work`), "Upcoming from SREDSOL" on the home page (`upcoming`), For Schools, Technology, Company, Partnerships, the introduction on `/studios`, Contact, Privacy and Terms |
 
 The home page, the menu, the drawings, the rest of the Studios page, and a few section titles are still in code. Ask a developer to change those.
 
@@ -63,6 +63,7 @@ Open **Pages** and choose the entry.
 - **Steps** are the seven steps on LearningOS, and the installation phases on For Schools. **What the school does** shows only on For Schools.
 - **Common questions** show on For Schools.
 - On Partnerships, **Steps** are "How a partnership begins". The first *Heading 2* section comes before the partners and the steps. The rest come after.
+- `upcoming` lists services that are planned but not open. Give no dates until they are certain. When one opens, remove it here and add it as a service. Unpublish the page to hide the section.
 - `student-work` is the part "What a student submits" on LearningOS. Say "where the Studio records them" about steps: not every Studio does.
 - On For Schools, the first two *Heading 2* sections come before the installation phases. The rest come after.
 

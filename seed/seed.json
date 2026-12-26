@@ -2769,6 +2769,89 @@
         }
       },
       {
+        "id": "upcoming",
+        "slug": "upcoming",
+        "status": "published",
+        "data": {
+          "title": "Upcoming from SREDSOL",
+          "description": "The section about planned services on the home page.",
+          "is_legal": false,
+          "order": 8,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We are planning three ways to explore beyond the schools that use LearningOS. None is open yet. All will be built around Knowledge Studio, where people bring in work from the Studios, explain it and develop it together."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Teacher Development for every teacher"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Explore the Studios, design open tasks and learn with other teachers, whether or not your school uses LearningOS."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Open competitions"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Explorations, not quizzes. Take an open question, follow it your own way and share what you found."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A public gallery museum"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Explore work from the competitions yourself, not just pictures of it. It is shown only with the consent of the people who made it."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
         "id": "contact",
         "slug": "contact",
         "status": "published",

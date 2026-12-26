@@ -78,6 +78,7 @@ const newPages = seed.content.pages.filter(
       "company",
       "partnerships",
       "student-work",
+      "upcoming",
     ].includes(slug) &&
     countPage.get(slug) === 0,
 );

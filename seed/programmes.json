@@ -262,7 +262,7 @@
     "data": {
       "title": "Teacher Development",
       "description": "Workshops, mentoring and time to reflect, for teachers who want their students to explore.",
-      "audience": "teachers and teacher educators",
+      "audience": "schools that use LearningOS",
       "included": [
         {
           "name": "Hands-on sessions in the Studios"
@@ -274,7 +274,7 @@
           "name": "Conversations about real student work"
         },
         {
-          "name": "For schools that use LearningOS, a reflection journal and a printable record of practice in Help Studio"
+          "name": "A reflection journal and a printable record of practice in Help Studio"
         }
       ],
       "steps": [

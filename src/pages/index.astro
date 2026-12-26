@@ -4,6 +4,7 @@ import {
   HeroNodeField,
   ProposalCTA,
   ThinkingDigest,
+  Upcoming,
   WaysOfExploring,
 } from "../components/sections";
 import CampusDrawing from "../components/studios/CampusDrawing.astro";
@@ -102,6 +103,7 @@ const steps = [
     </div>
   </section>
 
+  <Upcoming />
   <ThinkingDigest limit={3} hideEmpty showViewAll />
   <ProposalCTA />
 </MarketingLayout>

@@ -7,9 +7,11 @@
  *   pnpm update-content-model            # shows what would change
  *   pnpm update-content-model --apply    # backs up, then changes it
  *
- * It never edits or removes content or fields that are already there. It only
- * renames the collection that held the first studios, which the site no longer
- * shows, and turns on the Preview button where seed/seed.json has it.
+ * It never edits or removes content or fields that are already there, with one
+ * exception: a published service that still has its first starter summary gets
+ * the text from seed/programmes.json. It also renames the collection that held
+ * the first studios, which the site no longer shows, and turns on the Preview
+ * button where seed/seed.json has it.
  */
 import { execFileSync } from "node:child_process";
 import {
@@ -65,6 +67,25 @@ const isEmpty = (collection) =>
   db.prepare(`SELECT count(*) FROM ec_${collection}`).pluck().get() === 0;
 const needsStudios = isEmpty("studios");
 const needsProgrammes = isEmpty("programmes");
+// Starter summaries that described other services than SREDSOL offers. An entry
+// an editor has given a summary of its own never matches.
+const starterSummaries = {
+  "professional-support":
+    "Help with planning, building and running computational and physical learning systems.",
+  "teacher-development":
+    "Workshops for teachers who want to use simulation, measurement and physical computing in their lessons.",
+};
+const isStarter = needsProgrammes
+  ? null
+  : db
+      .prepare(
+        `SELECT count(*) FROM ec_programmes WHERE slug = ? AND description = ?
+         AND status = 'published' AND deleted_at IS NULL`,
+      )
+      .pluck();
+const starterProgrammes = programmes
+  .filter(({ slug }) => isStarter?.get(slug, starterSummaries[slug] ?? null))
+  .map((programme) => ({ ...programme, status: "published" }));
 const countPage = db
   .prepare("SELECT count(*) FROM ec_pages WHERE slug = ?")
   .pluck();
@@ -103,6 +124,7 @@ if (
   missing.length === 0 &&
   !needsStudios &&
   !needsProgrammes &&
+  starterProgrammes.length === 0 &&
   newPages.length === 0 &&
   needsPreview.length === 0 &&
   !oldStudios
@@ -123,6 +145,10 @@ if (oldStudios)
   console.log('Collection "explorations" to rename: "Old studios (not shown)"');
 if (needsProgrammes)
   console.log("Draft programmes to add: all in seed/programmes.json");
+if (starterProgrammes.length > 0)
+  console.log(
+    `Starter text to replace: ${starterProgrammes.map(({ slug }) => slug).join(", ")}`,
+  );
 if (!apply) {
   db.close();
   console.log("\nNothing changed. Run again with --apply to make the changes.");
@@ -189,6 +215,14 @@ try {
   }
   if (needsProgrammes) {
     runSeed("programmes", { content: { programmes } }, "skip");
+  }
+  if (starterProgrammes.length > 0) {
+    // The CMS keeps the replaced text among the entry's revisions.
+    runSeed(
+      "starter-programmes",
+      { content: { programmes: starterProgrammes } },
+      "update",
+    );
   }
 } catch (error) {
   console.error(`Update failed. The database before it is at ${backup}`);

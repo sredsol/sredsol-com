@@ -5,19 +5,252 @@
     "status": "draft",
     "data": {
       "title": "Professional Support",
-      "description": "Help with planning, building and running computational and physical learning systems.",
-      "audience": "organisations and project teams",
+      "description": "Help from people at SREDSOL with teaching questions, technical problems and work in the Studios.",
+      "audience": "schools that use LearningOS",
       "included": [
-        { "name": "A first conversation about what you need" },
-        { "name": "Technical advice and review" },
-        { "name": "Design and development work" },
-        { "name": "Written handover" }
+        {
+          "name": "Written answers to questions from teachers and technical staff"
+        },
+        {
+          "name": "A live session with a specialist, where your agreement includes it"
+        },
+        {
+          "name": "A written note afterwards, so the advice isn't lost"
+        }
       ],
       "steps": [
-        { "title": "Tell us what you need", "description": "Describe the problem, who it affects and any deadline." },
-        { "title": "Agree the scope", "description": "We write down the work, who does what and the cost before anything starts." },
-        { "title": "Do the work", "description": "You see progress as it happens and can change direction." },
-        { "title": "Hand over", "description": "You receive the results with notes your team can use." }
+        {
+          "title": "Ask",
+          "description": "A teacher writes the question in Help Studio, the part of LearningOS made for teachers. If the internet is down, the question waits and is sent later."
+        },
+        {
+          "title": "Choose what to share",
+          "description": "The teacher decides whether to add an investigation, the recorded steps or their own notes."
+        },
+        {
+          "title": "Hear from a person",
+          "description": "A SREDSOL specialist reads the question and answers in writing."
+        },
+        {
+          "title": "Talk, if it helps",
+          "description": "Where your agreement includes live sessions, the specialist can offer one."
+        },
+        {
+          "title": "Keep the advice",
+          "description": "The teacher has it in writing, to use again or discuss with colleagues."
+        }
+      ],
+      "content": [
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Three kinds of help"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Academic"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Planning an investigation, choosing a good question to ask, or making sense of what students did."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Technical"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The Studios, saving and submitting, devices and displays, and the computers on your campus."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Specialist"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A closer look at one piece of work, with someone who knows the subject or the Studio."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "What you send us"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Everyday work in LearningOS stays on your campus. A question to us leaves it, so it helps to know what goes with it."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "What we receive"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "The teacher's name, the question as it was written, and whatever the teacher chose to add."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "What to leave out"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Students' names and any other details that identify them. We can help without them."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "What we agree first"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Support is separate from the basic training that comes with an installation. We write these points down with you before it starts."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "Which kinds of help are included"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "Who at your school can ask"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "When people are available, and how to reach them"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "Whether live sessions are part of it, and whether any may be recorded"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "How long questions and answers are kept"
+            }
+          ]
+        }
       ],
       "order": 1
     }
@@ -28,17 +261,263 @@
     "status": "draft",
     "data": {
       "title": "Teacher Development",
-      "description": "Workshops for teachers who want to use simulation, measurement and physical computing in their lessons.",
+      "description": "Workshops, mentoring and time to reflect, for teachers who want their students to explore.",
       "audience": "teachers and teacher educators",
       "included": [
-        { "name": "Hands-on sessions" },
-        { "name": "Activities to use in class" },
-        { "name": "Time to adapt them to your own lessons" }
+        {
+          "name": "Hands-on sessions in the Studios"
+        },
+        {
+          "name": "Open tasks that teachers write for their own classes"
+        },
+        {
+          "name": "Conversations about real student work"
+        },
+        {
+          "name": "For schools that use LearningOS, a reflection journal and a printable record of practice in Help Studio"
+        }
       ],
       "steps": [
-        { "title": "Choose a focus", "description": "Agree the subject, the age group and what equipment you have." },
-        { "title": "Work through the activities", "description": "Teachers try each activity as learners first." },
-        { "title": "Adapt and try", "description": "Teachers fit an activity to their own class and share how it went." }
+        {
+          "title": "Explore",
+          "description": "Teachers use a Studio as learners first, with a question of their own."
+        },
+        {
+          "title": "Design",
+          "description": "They write a small, open task for a class they teach."
+        },
+        {
+          "title": "Try it",
+          "description": "They run the task and collect real, varied student work."
+        },
+        {
+          "title": "Look together",
+          "description": "We read the work, the steps and the reflections with them."
+        },
+        {
+          "title": "Reflect",
+          "description": "Teachers note what surprised them, talk it over with colleagues and plan what comes next."
+        }
+      ],
+      "content": [
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Three ways to grow"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Teachers learn by exploring, too."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Workshops"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A group of teachers explores a Studio, then designs tasks for their own subjects and grades."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Mentoring"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A mentor looks at classroom work with a teacher and talks about what to try next."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Reflective practice"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Teachers write down what they noticed and compare it with what colleagues saw."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Support, not inspection"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "No scores"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We don't grade, score or rank teachers. Neither does the AI Observer."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Teachers decide"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "LearningOS can suggest tasks and point out patterns in student work. The teacher chooses what to use."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Care with student work"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "We discuss it only with consent and without details that identify the student."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "What we agree first"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "This goes further than the basic training that comes with an installation. We write these points down with you before it starts."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "The subjects and grades to work on"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "Who takes part"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "Where and when we meet"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "children": [
+            {
+              "_type": "span",
+              "text": "What happens between sessions, and afterwards"
+            }
+          ]
+        }
       ],
       "order": 2
     }
@@ -52,14 +531,29 @@
       "description": "Help for schools that want to set up spaces and tools for exploration, experiment and making.",
       "audience": "schools and school groups",
       "included": [
-        { "name": "A review of your space, equipment and timetable" },
-        { "name": "A plan that fits your curriculum" },
-        { "name": "Set-up and staff introduction" }
+        {
+          "name": "A review of your space, equipment and timetable"
+        },
+        {
+          "name": "A plan that fits your curriculum"
+        },
+        {
+          "name": "Set-up and staff introduction"
+        }
       ],
       "steps": [
-        { "title": "Look at what you have", "description": "We start from your rooms, equipment, staff and goals." },
-        { "title": "Plan", "description": "You get a written plan with choices and costs." },
-        { "title": "Set up", "description": "We set things up with your staff, so they can run them." }
+        {
+          "title": "Look at what you have",
+          "description": "We start from your rooms, equipment, staff and goals."
+        },
+        {
+          "title": "Plan",
+          "description": "You get a written plan with choices and costs."
+        },
+        {
+          "title": "Set up",
+          "description": "We set things up with your staff, so they can run them."
+        }
       ],
       "order": 3
     }

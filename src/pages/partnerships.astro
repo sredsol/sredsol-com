@@ -4,16 +4,19 @@ import {
   ContentSections,
   PageHero,
   PartnerList,
+  ProgrammesGrid,
   StepList,
 } from "../components/sections";
 import { Button } from "../components/ui/form";
 import { siteConfig } from "../config/site.config";
 import { getPage, toSections } from "../lib/cms";
 import { loadPartners } from "../lib/partners";
+import { loadProgrammes } from "../lib/programmes";
 
-const [page, partners] = await Promise.all([
+const [page, partners, { programmes }] = await Promise.all([
   getPage("partnerships"),
   loadPartners(),
+  loadProgrammes(),
 ]);
 if (!page) return Astro.rewrite("/404");
 const { title, description, hero, steps, picture, caption } = page.data;
@@ -45,4 +48,8 @@ const sections = toSections(page.content);
   <PartnerList partners={partners} />
   <StepList title="How a partnership begins" steps={steps} />
   <ContentSections sections={sections.slice(1)} />
+  <ProgrammesGrid
+    programmes={programmes}
+    lead="A partnership can include these, or you can ask for one on its own."
+  />
 </MarketingLayout>

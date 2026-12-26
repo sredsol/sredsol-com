@@ -5,6 +5,7 @@ import { Button } from "../components/ui/form";
 import {
   ContentSections,
   PageHero,
+  ProgrammesGrid,
   ProposalCTA,
   StepList,
 } from "../components/sections";
@@ -12,11 +13,13 @@ import ObserverDrawing from "../components/studios/ObserverDrawing.astro";
 import WorkFileDrawing from "../components/studios/WorkFileDrawing.astro";
 import { siteConfig } from "../config/site.config";
 import { getPage, toSections } from "../lib/cms";
+import { loadProgrammes } from "../lib/programmes";
 
-const [page, work] = await Promise.all([
+const [page, work, { programmes }] = await Promise.all([
   getPage("learning-os"),
   // Its own entry, so sites that already have the page above get it too.
   getPage("student-work"),
+  loadProgrammes(),
 ]);
 if (!page) return Astro.rewrite("/404");
 const { title, description, hero, steps, picture, caption } = page.data;
@@ -83,6 +86,8 @@ const workText = work && toSections(work.content)[0];
   <section class="drawing py-20">
     <div class="container"><ObserverDrawing /></div>
   </section>
+
+  <ProgrammesGrid programmes={programmes} />
 
   <section class="signed-in py-16">
     <div class="container">

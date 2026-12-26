@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
   }
   if (programmes.length > 0) {
     sections.push(
-      `## Programmes\n\n${programmes
+      `## Services\n\n${programmes
         .map((p) => line(p.title, `/programmes/${p.slug}`, p.description))
         .join("\n")}`,
     );

@@ -42,6 +42,7 @@ export const footerNav = {
     { href: "/learning-os", labelKey: "footer.overview" },
     { href: "/studios", labelKey: "nav.studios" },
     { href: "/for-schools", labelKey: "nav.forSchools" },
+    { href: "/for-schools#services", labelKey: "footer.services" },
     { href: "/technology", labelKey: "footer.technology" },
   ] as const,
   /** Company links */

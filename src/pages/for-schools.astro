@@ -17,7 +17,8 @@ const [page, { programmes }] = await Promise.all([
 ]);
 if (!page) return Astro.rewrite("/404");
 const { title, description, hero, steps, questions, picture, caption } = page.data;
-// What a school gets comes first, then how it is installed, then the details.
+// What a school gets comes first, then how it is installed, then
+// teachers' practice beside our services, then the details.
 const sections = toSections(page.content);
 ---
 
@@ -73,9 +74,11 @@ const sections = toSections(page.content);
     )
   }
 
-  <ContentSections sections={sections.slice(2)} />
+  <ContentSections sections={sections.slice(2, 3)} />
 
   <ProgrammesGrid programmes={programmes} />
+
+  <ContentSections sections={sections.slice(3)} />
 
   {
     questions.length > 0 && (

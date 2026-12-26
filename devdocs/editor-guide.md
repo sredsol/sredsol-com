@@ -9,7 +9,7 @@ Sign in at `/_emdash/admin`. Changes to published entries go live as soon as you
 | In the admin | On the site |
 |---|---|
 | **Studios** | The ways of exploring on `/studios` and the home page |
-| **Programmes** | The list on `/for-schools`, each programme's page and the contact form. The list is hidden until the first one is published |
+| **Programmes** | Our services: the **Services** list on LearningOS, For Schools and Partnerships, each service's page and the contact form. The list is hidden until the first one is published |
 | **Posts** | `/research`, each article at `/thinking/…`, the home page |
 | **Partners** | The list on `/partnerships`. It is hidden until one partner has given permission |
 | **Pages** | LearningOS and its part "What a student submits" (`student-work`), For Schools, Technology, Company, Partnerships, the introduction on `/studios`, Contact, Privacy and Terms |
@@ -68,9 +68,9 @@ Open **Pages** and choose the entry.
 
 Keep to what a school's agreement can support: no prices, response times, guarantees or results, and no school's name without written permission.
 
-## Add a programme
+## Add a service
 
-Open **Programmes** and fill in **Name**, **Summary**, **Who it is for** (it follows the word "For", as in "For science teachers"), **What is included** and **How it works**. Publish it, then check `/for-schools`. Visitors can then also choose it in the contact form.
+Open **Programmes** and fill in **Name**, **Summary**, **Who it is for** (it follows the word "For", as in "For science teachers"), **What is included** and **How it works**. In **Full description**, the first main heading and its text appear above **How it works**; the rest appear below **What is included**. Publish it, then check `/for-schools`. Visitors can then also choose it in the contact form.
 
 Three drafts come with the site: Professional Support, Teacher Development and School Solutions. They are suggestions. Check that each describes what SREDSOL really offers before you publish it.
 

@@ -62,7 +62,7 @@ test("a programme's enquiry reaches the company mailbox", async ({ page }) => {
   const stop = await startMailServer(received);
   try {
     await page.goto("/programmes/test-programme");
-    await page.getByRole("link", { name: "Ask about this programme" }).click();
+    await page.getByRole("link", { name: "Ask about this service" }).click();
     await expect(page.getByLabel("What is it about?")).toHaveValue(
       "test-programme",
     );
@@ -74,7 +74,7 @@ test("a programme's enquiry reaches the company mailbox", async ({ page }) => {
     expect(received).toHaveLength(1);
     expect(received[0]).toContain("To: contact@sredsol.com");
     expect(received[0]).toContain("Reply-To: asha@school.org");
-    expect(received[0]).toContain("Programme: Test Workshop");
+    expect(received[0]).toContain("Service: Test Workshop");
     expect(received[0]).toContain("Can you visit our school?");
   } finally {
     await stop();

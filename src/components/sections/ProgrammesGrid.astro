@@ -5,21 +5,24 @@ import { Card } from "../ui/data-display";
 
 export interface Props {
   programmes: Programme[];
+  lead?: string;
   class?: string;
 }
 
-const { programmes, class: className } = Astro.props as Props;
+const {
+  programmes,
+  lead = "People who help you get started and keep going. Each service is agreed separately.",
+  class: className,
+} = Astro.props as Props;
 ---
 
 {
   programmes.length > 0 && (
-    <section class={cn("programmes-section py-20", className)}>
+    <section id="services" class={cn("programmes-section py-20", className)}>
       <div class="container">
         <header class="section-head">
-          <h2 class="section-head__title">Programmes</h2>
-          <p class="section-head__lead">
-            Services for schools, teachers and organisations.
-          </p>
+          <h2 class="section-head__title">Services</h2>
+          <p class="section-head__lead">{lead}</p>
         </header>
         <ul class="programmes">
           {programmes.map((programme) => (

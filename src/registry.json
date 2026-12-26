@@ -265,7 +265,7 @@
       "name": "ProgrammesGrid",
       "tier": "section",
       "path": "src/components/sections/ProgrammesGrid.astro",
-      "props": ["programmes", "class"],
+      "props": ["programmes", "lead", "class"],
       "i18nAware": false
     },
     {

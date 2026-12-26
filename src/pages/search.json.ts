@@ -31,7 +31,7 @@ async function getDocuments(): Promise<SearchDocument[]> {
       path: `/programmes/${item.slug}`,
       title: item.title,
       description: item.description,
-      kind: "Programme" as const,
+      kind: "Service" as const,
       text: [
         item.audience,
         ...item.included,

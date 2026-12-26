@@ -1,137 +1,87 @@
 ---
-import { PortableText } from "emdash/ui";
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
-import { GridBackground } from "../../components/ui/layout";
 import { Button } from "../../components/ui/form";
+import {
+  ContentSections,
+  PageHero,
+  StepList,
+} from "../../components/sections";
 import { siteConfig } from "../../config/site.config";
+import { toSections } from "../../lib/cms";
 import { getProgramme } from "../../lib/programmes";
 
 const { slug } = Astro.params as { slug: string };
 const programme = await getProgramme(slug);
 if (!programme) return Astro.rewrite("/404");
+
+// What it is comes first, then how it works and what is included, then the terms.
+const [first, ...rest] = toSections(programme.content);
+const included = {
+  heading: "What is included",
+  intro: programme.included.map((text) => ({
+    _type: "block",
+    style: "normal",
+    listItem: "bullet",
+    level: 1,
+    children: [{ _type: "span", text }],
+  })),
+  groups: [],
+};
+const ask = `/contact?about=${programme.slug}#enquiry`;
 ---
 
 <MarketingLayout
-  title={`${programme.title} — Programmes — ${siteConfig.name}`}
+  title={`${programme.title} — ${siteConfig.name}`}
   description={programme.description}
   locale="en"
   path={`/programmes/${programme.slug}`}
 >
-  <section class="page-header py-20">
-    <GridBackground variant="crosshairs" glow glowPosition="top" mask="radial" />
-    <div class="container">
-      <h1 class="page-header__title">{programme.title}</h1>
-      <p class="page-header__lead">{programme.description}</p>
-      {
-        programme.audience && (
-          <p class="page-header__lead">For {programme.audience}</p>
-        )
-      }
-    </div>
-  </section>
+  <PageHero title={programme.title} lead={programme.description}>
+    <Button variant="primary" size="lg" href={ask}>Ask about this service</Button>
+    <Button variant="secondary" size="lg" href="/for-schools#services">
+      All services
+    </Button>
+    {
+      programme.audience && (
+        <p class="audience">For {programme.audience}</p>
+      )
+    }
+  </PageHero>
 
-  <section class="py-20">
-    <div class="programme container">
-      {
-        programme.content.length > 0 && (
-          <div class="prose dark:prose-invert">
-            <PortableText value={programme.content} />
-          </div>
-        )
-      }
-      {
-        programme.included.length > 0 && (
-          <div>
-            <h2>What is included</h2>
-            <ul class="programme__list">
-              {programme.included.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
-      {
-        programme.steps.length > 0 && (
-          <div>
-            <h2>How it works</h2>
-            <ol class="programme__list">
-              {programme.steps.map((step) => (
-                <li>
-                  <strong>{step.title}</strong>
-                  {step.description && <p>{step.description}</p>}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )
-      }
-      <div>
-        <Button
-          variant="primary"
-          size="lg"
-          href={`/contact?about=${programme.slug}#enquiry`}
-        >
-          Ask about this programme
-        </Button>
-      </div>
+  {first && <ContentSections sections={[first]} />}
+  <StepList title="How it works" steps={programme.steps.map((step) => ({ ...step, school: "" }))} />
+  {programme.included.length > 0 && <ContentSections sections={[included]} />}
+  <ContentSections sections={rest} />
+
+  <section class="ask py-20">
+    <div class="container">
+      <h2>Tell us what you need</h2>
+      <p>A few sentences are enough. Please leave out details about individual students.</p>
+      <Button variant="primary" size="lg" href={ask}>Write to us</Button>
     </div>
   </section>
 </MarketingLayout>
 
 <style>
-  .page-header {
-    position: relative;
-    border-bottom: 1px solid var(--border);
+  .audience {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted-foreground);
+  }
+
+  .ask {
     text-align: center;
   }
 
-  .page-header__meta {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--space-md);
-  }
-
-  .page-header__title {
+  .ask h2 {
     margin: 0;
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
-    font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--foreground);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
   }
 
-  .page-header__lead {
-    margin: var(--space-md) auto 0;
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
+  .ask p {
+    max-width: 40rem;
+    margin: var(--space-md) auto var(--space-xl);
+    line-height: 1.65;
     color: var(--muted-foreground);
-    line-height: 1.6;
-    max-width: 38rem;
-  }
-
-  .programme {
-    display: grid;
-    gap: var(--space-2xl);
-    max-width: 48rem;
-  }
-
-  .programme h2 {
-    margin: 0;
-    font-size: 1.5rem;
-  }
-
-  .programme__list {
-    display: grid;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
-    padding-left: var(--space-lg);
-  }
-
-  ul.programme__list {
-    list-style: disc;
-  }
-
-  ol.programme__list {
-    list-style: decimal;
   }
 </style>

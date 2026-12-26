@@ -26,7 +26,7 @@ function adaptStudio(entry: RawEntry): Studio {
     question: asString(d.question),
     action: asString(d.action),
     emblem: asString(d.emblem),
-    picture: asImage(d.picture),
+    picture: asImage(d.picture, d.picture_alt),
     studentWork: asString(d.student_work),
     credits: asString(d.credits),
     order: typeof d.order === "number" ? d.order : Number.MAX_SAFE_INTEGER,

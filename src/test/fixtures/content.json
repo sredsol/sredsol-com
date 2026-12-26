@@ -233,13 +233,14 @@
           "picture": {
             "id": "test-picture",
             "provider": "local",
-            "alt": "A tide pole beside a jetty.",
+            "alt": "",
             "width": 1200,
             "height": 900,
             "meta": {
               "storageKey": "test-picture.png"
             }
-          }
+          },
+          "picture_alt": "A tide pole beside a jetty."
         }
       },
       {

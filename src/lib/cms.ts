@@ -71,9 +71,14 @@ function blockText(block: PortableBlock): string {
     .join("");
 }
 
-/** An uploaded picture, or undefined when the field is empty. */
-export function asImage(value: unknown): ImageValue | undefined {
-  return value && typeof value === "object" ? (value as ImageValue) : undefined;
+/**
+ * An uploaded picture, or undefined when the field is empty. `alt` is the
+ * description typed next to it; without one, the picture keeps its own.
+ */
+export function asImage(value: unknown, alt?: unknown): ImageValue | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const image = value as ImageValue;
+  return { ...image, alt: asString(alt).trim() || image.alt };
 }
 
 /** Values of a repeater whose items have a single "name" field. */
@@ -262,7 +267,7 @@ function adaptPage(entry: RawEntry): CmsPage {
       description:
         typeof d.description === "string" ? d.description : undefined,
       hero,
-      picture: asImage(d.hero_image),
+      picture: asImage(d.hero_image, d.hero_alt),
       caption: asString(d.hero_caption),
       isLegal: Boolean(d.is_legal),
       steps: asItems(d.steps, ["title", "description", "school"]),

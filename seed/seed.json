@@ -138,8 +138,13 @@
         },
         {
           "slug": "hero_image",
-          "label": "Picture at the top (wide, at least 2400 pixels; fill in its alt text)",
+          "label": "Picture at the top (wide, at least 2400 pixels)",
           "type": "image"
+        },
+        {
+          "slug": "hero_alt",
+          "label": "What the picture shows (read aloud to people who can't see it)",
+          "type": "string"
         },
         {
           "slug": "hero_caption",
@@ -264,8 +269,13 @@
         },
         {
           "slug": "picture",
-          "label": "Picture (4:3, at least 1200 pixels wide; fill in its alt text)",
+          "label": "Picture (4:3, at least 1200 pixels wide)",
           "type": "image"
+        },
+        {
+          "slug": "picture_alt",
+          "label": "What the picture shows (read aloud to people who can't see it)",
+          "type": "string"
         },
         {
           "slug": "student_work",
